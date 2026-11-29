@@ -420,11 +420,15 @@ function positionBubbles() {
 
         var depth = 0.88 + Math.sin(angle) * 0.12;
 
-        bubbles[i].style.left = x + "px";
-        bubbles[i].style.top = y + "px";
+       bubbles[i].style.left = "0px";
+bubbles[i].style.top = "0px";
 
-        bubbles[i].style.webkitTransform =
-            "scale(" + depth + ")";
+var transform =
+    "translate3d(" + x + "px, " +
+    y + "px, 0px) scale(" + depth + ")";
+
+bubbles[i].style.webkitTransform = transform;
+bubbles[i].style.transform = transform;
 
         bubbles[i].style.transform =
             "scale(" + depth + ")";
