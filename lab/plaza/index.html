@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Plaza | Web Lab</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #edf5f8;
+    color: #344c60;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+header {
+    padding: 25px 10px 10px;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: normal;
+    letter-spacing: 5px;
+    margin: 0;
+}
+
+.subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #6b879a;
+}
+
+#plaza {
+    position: relative;
+    width: 96%;
+    max-width: 900px;
+    height: 360px;
+    margin: 10px auto;
+    overflow: hidden;
+    background: #e5f0f5;
+    background: radial-gradient(ellipse at center,
+        #ffffff, #dcebf2);
+    border-radius: 12px;
+}
+
+.floor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(#b8d0dd 1px, transparent 1px),
+        linear-gradient(90deg, #b8d0dd 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.25;
+}
+
+.orbit {
+    position: absolute;
+    left: 8%;
+    top: 20%;
+    width: 84%;
+    height: 60%;
+    border: 1px dashed #b6cdd9;
+    border-radius: 50%;
+}
+
+.bubble {
+    position: absolute;
+    width: 86px;
+    height: 86px;
+    margin-left: -43px;
+    margin-top: -43px;
+    border: 3px solid white;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 8px 18px rgba(50,80,100,0.2);
+}
+
+.bubble:hover,
+.bubble:focus {
+    border-color: #344c60;
+    outline: 2px solid #344c60;
+}
+
+.symbol {
+    display: block;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.name {
+    display: block;
+    font-size: 10px;
+}
+
+.wiiu {
+    background: #438cc5;
+    left: 50%;
+    top: 20%;
+}
+
+.vb {
+    background: #ad303b;
+    left: 20%;
+    top: 45%;
+}
+
+.jams {
+    background: #cf7868;
+    left: 80%;
+    top: 45%;
+}
+
+.audio {
+    background: #509c86;
+    left: 30%;
+    top: 80%;
+}
+
+.archive {
+    background: #a38b50;
+    left: 70%;
+    top: 80%;
+}
+
+#information {
+    background: white;
+    width: 94%;
+    max-width: 700px;
+    min-height: 110px;
+    margin: 10px auto;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #d4e3eb;
+}
+
+#projectTitle {
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+#description {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.controls {
+    padding: 15px;
+}
+
+.controls button {
+    padding: 10px 15px;
+    margin: 4px;
+    border: 1px solid #b6cdd9;
+    border-radius: 6px;
+    background: white;
+    color: #344c60;
+    cursor: pointer;
+}
+
+#motionStatus {
+    font-size: 11px;
+    color: #6b879a;
+}
+
+footer {
+    padding: 15px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #6b879a;
+}
+
+a {
+    color: #344c60;
+}
+
+@media (max-width: 400px) {
+
+    #plaza {
+        height: 300px;
+    }
+
+    .bubble {
+        width: 72px;
+        height: 72px;
+        margin-left: -36px;
+        margin-top: -36px;
+    }
+
+    .symbol {
+        font-size: 20px;
+    }
+
+    .name {
+        font-size: 9px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>PROJECT PLAZA</h1>
+    <p class="subtitle">
+        15 WEBSTER / EXPERIMENT 001
+    </p>
+</header>
+
+<div id="plaza">
+
+    <div class="floor"></div>
+    <div class="orbit"></div>
+
+    <button class="bubble wiiu"
+        onclick="selectProject(0)">
+        <span class="symbol">&#10023;</span>
+        <span class="name">Wii Chii U</span>
+    </button>
+
+    <button class="bubble vb"
+        onclick="selectProject(1)">
+        <span class="symbol">VB</span>
+        <span class="name">Virtual Boy</span>
+    </button>
+
+    <button class="bubble jams"
+        onclick="selectProject(2)">
+        <span class="symbol">JAM</span>
+        <span class="name">Game Jams</span>
+    </button>
+
+    <button class="bubble audio"
+        onclick="selectProject(3)">
+        <span class="symbol">&#9835;</span>
+        <span class="name">Game Audio</span>
+    </button>
+
+    <button class="bubble archive"
+        onclick="selectProject(4)">
+        <span class="symbol">&#9636;</span>
+        <span class="name">Archives</span>
+    </button>
+
+</div>
+
+<div id="information" aria-live="polite">
+    <h2 id="projectTitle">Welcome to the Plaza</h2>
+    <p id="description">
+        Select a project to investigate.
+    </p>
+</div>
+
+<div class="controls">
+
+    <button onclick="changeSpeed(-0.25)">
+        Slower
+    </button>
+
+    <button id="pauseButton" onclick="toggleMotion()">
+        Pause
+    </button>
+
+    <button onclick="changeSpeed(0.25)">
+        Faster
+    </button>
+
+    <button onclick="resetPlaza()">
+        Reset
+    </button>
+
+    <p id="motionStatus">Motion: 1.00x</p>
+
+</div>
+
+<noscript>
+    <p>Enable JavaScript to experience orbital motion.</p>
+</noscript>
+
+<footer>
+    <p>PROJECT PLAZA v0.1.0</p>
+    <p><a href="../">Return to Web Lab</a></p>
+    <p><a href="/">Return to coolestmusic.ltd</a></p>
+</footer>
+
+<script>
+
+var projects = [
+
+    {
+        title: "Wii Chii U",
+        description: "Original Wii U development. Chii energy, spatial audio and experimental gameplay."
+    },
+
+    {
+        title: "Virtual Boy Development",
+        description: "Stereoscopic graphics, hardware experiments and development for the Virtual Boy."
+    },
+
+    {
+        title: "Game Jams",
+        description: "Collaborative game development, playable experiments and creative discoveries."
+    },
+
+    {
+        title: "Game Audio Laboratory",
+        description: "Sound chips, synthesis, interactive audio and video game music reconstruction."
+    },
+
+    {
+        title: "Development Archives",
+        description: "A growing collection of creative history, experiments and discoveries."
+    }
+
+];
+
+var plaza = document.getElementById("plaza");
+var bubbles = plaza.getElementsByTagName("button");
+
+var phase = -Math.PI / 2;
+var speed = 1;
+var paused = false;
+var hovering = false;
+var lastTime = 0;
+
+var requestFrame =
+    window.requestAnimationFrame ||
+    window.webkitRequestAnimationFrame ||
+    function(callback) {
+        return window.setTimeout(function() {
+            callback(new Date().getTime());
+        }, 33);
+    };
+
+function selectProject(index) {
+
+    document.getElementById("projectTitle").textContent =
+        projects[index].title;
+
+    document.getElementById("description").textContent =
+        projects[index].description;
+
+    paused = true;
+    updateStatus();
+
+}
+
+function changeSpeed(amount) {
+
+    speed = Math.max(0.25, Math.min(3, speed + amount));
+
+    updateStatus();
+
+}
+
+function toggleMotion() {
+
+    paused = !paused;
+    updateStatus();
+
+}
+
+function updateStatus() {
+
+    document.getElementById("pauseButton").textContent =
+        paused ? "Resume" : "Pause";
+
+    document.getElementById("motionStatus").textContent =
+        paused ? "Motion: Paused" :
+        "Motion: " + speed.toFixed(2) + "x";
+
+}
+
+function resetPlaza() {
+
+    phase = -Math.PI / 2;
+    speed = 1;
+    paused = false;
+
+    document.getElementById("projectTitle").textContent =
+        "Welcome to the Plaza";
+
+    document.getElementById("description").textContent =
+        "Select a project to investigate.";
+
+    updateStatus();
+
+}
+
+function positionBubbles() {
+
+    var width = plaza.clientWidth;
+    var height = plaza.clientHeight;
+
+    var radiusX = Math.max(0, width / 2 - 48);
+    var radiusY = height * 0.32;
+
+    for (var i = 0; i < bubbles.length; i++) {
+
+        var angle =
+            phase + i * Math.PI * 2 / bubbles.length;
+
+        var x = width / 2 + Math.cos(angle) * radiusX;
+        var y = height / 2 + Math.sin(angle) * radiusY;
+
+        var depth = 0.88 + Math.sin(angle) * 0.12;
+
+        bubbles[i].style.left = x + "px";
+        bubbles[i].style.top = y + "px";
+
+        bubbles[i].style.webkitTransform =
+            "scale(" + depth + ")";
+
+        bubbles[i].style.transform =
+            "scale(" + depth + ")";
+
+        bubbles[i].style.zIndex = Math.round(y);
+
+    }
+
+}
+
+function animate(now) {
+
+    var elapsed = lastTime ?
+        Math.min(40, now - lastTime) : 16;
+
+    lastTime = now;
+
+    if (!paused && !hovering) {
+
+        phase += elapsed * 0.00022 * speed;
+
+        positionBubbles();
+
+    }
+
+    requestFrame(animate);
+
+}
+
+for (var i = 0; i < bubbles.length; i++) {
+
+    bubbles[i].onmouseover = function() {
+        hovering = true;
+    };
+
+    bubbles[i].onmouseout = function() {
+        hovering = false;
+    };
+
+}
+
+window.addEventListener("resize", positionBubbles);
+
+if (window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+    paused = true;
+
+}
+
+positionBubbles();
+updateStatus();
+requestFrame(animate);
+
+</script>
+
+</body>
+</html>
