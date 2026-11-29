@@ -337,6 +337,8 @@ var speed = 1;
 var paused = false;
 var hovering = false;
 var lastTime = 0;
+var plazaWidth = plaza.clientWidth;
+var plazaHeight = plaza.clientHeight;
 
 var requestFrame =
     window.requestAnimationFrame ||
@@ -404,8 +406,8 @@ function resetPlaza() {
 
 function positionBubbles() {
 
-    var width = plaza.clientWidth;
-    var height = plaza.clientHeight;
+    var width = plazaWidth;
+    var height = plazaHeight;
 
     var radiusX = Math.max(0, width / 2 - 48);
     var radiusY = height * 0.32;
@@ -420,20 +422,15 @@ function positionBubbles() {
 
         var depth = 0.88 + Math.sin(angle) * 0.12;
 
-       bubbles[i].style.left = "0px";
-bubbles[i].style.top = "0px";
+      bubbles[i].style.left = x + "px";
+      bubbles[i].style.top = y + "px";
 
-var transform =
-    "translate(" + x + "px, " +
-    y + "px) scale(" + depth + ")";
+      bubbles[i].style.webkitTransform =
+        "scale(" + depth + ")";
 
-bubbles[i].style.webkitTransform = transform;
-bubbles[i].style.transform = transform;
-
-        bubbles[i].style.transform =
-            "scale(" + depth + ")";
-
-        bubbles[i].style.zIndex = Math.round(y);
+      bubbles[i].style.transform =
+        "scale(" + depth + ")";
+      bubbles[i].style.zIndex = Math.round(y);
 
     }
 
@@ -470,8 +467,14 @@ for (var i = 0; i < bubbles.length; i++) {
 
 }
 
-window.addEventListener("resize", positionBubbles);
+window.addEventListener("resize", function() {
 
+    plazaWidth = plaza.clientWidth;
+    plazaHeight = plaza.clientHeight;
+
+    positionBubbles();
+
+});
 if (window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
