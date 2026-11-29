@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Lab | 15 Webster</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b1422;
+    color: #e8eef7;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+header {
+    padding: 30px 10px 10px;
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 8px;
+    margin: 0;
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #8ba5bf;
+}
+
+.plaza {
+    position: relative;
+    width: 94%;
+    max-width: 600px;
+    height: 340px;
+    margin: 20px auto;
+}
+
+.orbit {
+    position: absolute;
+    left: 10%;
+    top: 12%;
+    width: 80%;
+    height: 76%;
+    border: 1px dashed #34495e;
+    border-radius: 50%;
+}
+
+.bubble {
+    position: absolute;
+    width: 88px;
+    height: 88px;
+    margin-left: -44px;
+    margin-top: -44px;
+    border: 1px solid;
+    border-radius: 50%;
+    background: #132338;
+    color: #d8e7f8;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 1px;
+    -webkit-animation: float 4s ease-in-out infinite;
+    animation: float 4s ease-in-out infinite;
+    -webkit-transition: background 0.3s;
+    transition: background 0.3s;
+}
+
+.bubble:hover,
+.bubble:focus {
+    background: #29435d;
+}
+
+.core {
+    left: 50%;
+    top: 50%;
+    width: 100px;
+    height: 100px;
+    margin-left: -50px;
+    margin-top: -50px;
+    border-color: #d8e7f8;
+    box-shadow: 0 0 25px rgba(180,210,255,0.15);
+}
+
+.plaza-node {
+    left: 20%;
+    top: 25%;
+    color: #7ebcde;
+}
+
+.orbit-node {
+    left: 80%;
+    top: 25%;
+    color: #ac9edc;
+    -webkit-animation-delay: -1s;
+    animation-delay: -1s;
+}
+
+.audio-node {
+    left: 20%;
+    top: 78%;
+    color: #78c9ac;
+    -webkit-animation-delay: -2s;
+    animation-delay: -2s;
+}
+
+.secrets-node {
+    left: 80%;
+    top: 78%;
+    color: #d9b276;
+    -webkit-animation-delay: -3s;
+    animation-delay: -3s;
+}
+
+@-webkit-keyframes float {
+    0%, 100% { -webkit-transform: translateY(0); }
+    50% { -webkit-transform: translateY(-7px); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+#message {
+    width: 85%;
+    max-width: 500px;
+    min-height: 65px;
+    margin: 0 auto;
+    padding: 15px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #b8cce0;
+    border-top: 1px solid #34495e;
+}
+
+footer {
+    padding: 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #7890a8;
+}
+
+a {
+    color: #b8cce0;
+}
+
+@media (max-width: 360px) {
+    .bubble {
+        width: 72px;
+        height: 72px;
+        margin-left: -36px;
+        margin-top: -36px;
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bubble {
+        -webkit-animation: none;
+        animation: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>WEB LAB</h1>
+    <p class="subtitle">15 WEBSTER &middot; R&amp;D</p>
+</header>
+
+<main>
+
+<div class="plaza">
+
+    <div class="orbit"></div>
+
+    <button class="bubble core"
+        onclick="discover('core')">
+        LAB
+    </button>
+
+    <button class="bubble plaza-node"
+        onclick="discover('plaza')">
+        PLAZA
+    </button>
+
+    <button class="bubble orbit-node"
+        onclick="discover('orbit')">
+        ORBIT
+    </button>
+
+    <button class="bubble audio-node"
+        onclick="discover('audio')">
+        AUDIO
+    </button>
+
+    <button class="bubble secrets-node"
+        onclick="discover('secrets')">
+        SECRETS
+    </button>
+
+</div>
+
+<div id="message" aria-live="polite">
+    Select a node to explore.
+</div>
+
+<noscript>
+    <p>Interactive experiments require JavaScript.</p>
+</noscript>
+
+</main>
+
+<footer>
+    <p>EXPERIMENTAL ENVIRONMENT</p>
+    <p>VERSION 0.1.0</p>
+    <p><a href="/">Return to coolestmusic.ltd</a></p>
+</footer>
+
+<script>
+
+var coreClicks = 0;
+var keySequence = "";
+
+function discover(node) {
+
+    var messages = {
+        core: "Welcome to the Web Lab. An experimental environment for creative technology.",
+        plaza: "PLAZA: Experiments in spatial navigation and interactive project galleries.",
+        orbit: "ORBIT: Experiments in constellations, motion and scroll-driven animation.",
+        audio: "AUDIO: Experiments in synthesis, musical instruments and interactive sound.",
+        secrets: "SECRETS: Not everything here is immediately visible."
+    };
+
+    document.getElementById("message").textContent =
+        messages[node];
+
+    if (node === "core") {
+        coreClicks++;
+
+        if (coreClicks === 5) {
+            unlock();
+            coreClicks = 0;
+        }
+    }
+}
+
+function unlock() {
+    document.body.style.backgroundColor = "#210808";
+
+    document.getElementById("message").textContent =
+        "SECRET DISCOVERED. Curiosity is rewarded at 15 Webster.";
+}
+
+document.addEventListener("keydown", function(event) {
+
+    var letter = String.fromCharCode(event.keyCode);
+
+    keySequence = (keySequence + letter).slice(-5);
+
+    if (keySequence === "LEGIT") {
+        unlock();
+        keySequence = "";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
