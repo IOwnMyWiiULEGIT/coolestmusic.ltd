@@ -143,6 +143,23 @@ h1 {
     border-top: 1px solid #34495e;
 }
 
+#merit-panel {
+    margin: 10px auto 20px;
+    padding: 10px;
+    color: #d9b276;
+}
+
+.merit-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+#merit-count {
+    font-size: 28px;
+    letter-spacing: 4px;
+    margin-top: 8px;
+}
+
 footer {
     padding: 20px;
     font-size: 10px;
@@ -244,6 +261,11 @@ a {
     Select a node to explore.
 </div>
 
+<div id="merit-panel" aria-live="polite">
+    <div class="merit-label">MERIT ACQUIRED</div>
+    <div id="merit-count">00</div>
+</div>
+
 <noscript>
     <p>Interactive experiments require JavaScript.</p>
 </noscript>
@@ -252,14 +274,69 @@ a {
 
 <footer>
     <p>EXPERIMENTAL ENVIRONMENT</p>
-    <p>VERSION 0.1.0</p>
+    <p>VERSION 0.2.0</p>
     <p><a href="/">Return to coolestmusic.ltd</a></p>
 </footer>
+
 
 <script>
 
 var coreClicks = 0;
 var keySequence = "";
+var merits = [];
+var meritStorageKey = "weblab_merits";
+
+// MERIT ENGINE v0.1
+
+function loadMerits() {
+    try {
+        var saved = localStorage.getItem(meritStorageKey);
+
+        if (saved) {
+            var parsed = JSON.parse(saved);
+
+            if (Array.isArray(parsed)) {
+                merits = parsed;
+            }
+        }
+    } catch (error) {
+        merits = [];
+    }
+
+    updateMeritDisplay();
+}
+
+function saveMerits() {
+    try {
+        localStorage.setItem(
+            meritStorageKey,
+            JSON.stringify(merits)
+        );
+    } catch (error) {
+        // Continue without persistent storage.
+    }
+}
+
+function updateMeritDisplay() {
+    var count = merits.length;
+
+    document.getElementById("merit-count").textContent =
+        count < 10 ? "0" + count : String(count);
+}
+
+function awardMerit(id) {
+    if (merits.indexOf(id) !== -1) {
+        return false;
+    }
+
+    merits.push(id);
+    saveMerits();
+    updateMeritDisplay();
+
+    return true;
+}
+
+// WEB LAB NAVIGATION
 
 function discover(node) {
 
@@ -278,17 +355,24 @@ function discover(node) {
         coreClicks++;
 
         if (coreClicks === 5) {
-            unlock();
+            unlock("EE-003");
             coreClicks = 0;
         }
     }
 }
 
-function unlock() {
+// SECRET DISCOVERY
+
+function unlock(id) {
+
+    var newMerit = awardMerit(id);
+
     document.body.style.backgroundColor = "#210808";
 
     document.getElementById("message").textContent =
-        "SECRET DISCOVERED. Curiosity is rewarded.";
+        newMerit
+        ? "SECRET DISCOVERED. Merit acquired."
+        : "SECRET REDISCOVERED. Curiosity is rewarded.";
 }
 
 document.addEventListener("keydown", function(event) {
@@ -298,13 +382,16 @@ document.addEventListener("keydown", function(event) {
     keySequence = (keySequence + letter).slice(-5);
 
     if (keySequence === "LEGIT") {
-        unlock();
+        unlock("EE-002");
         keySequence = "";
     }
 
 });
 
+loadMerits();
+
 </script>
+
 
 </body>
 </html>
