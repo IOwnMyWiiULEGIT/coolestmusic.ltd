@@ -95,6 +95,13 @@ h1 {
     left: 20%;
     top: 25%;
     color: #7ebcde;
+    line-height: 86px;
+    text-decoration: none;
+}
+
+.plaza-node:focus {
+    outline: 2px solid #e8eef7;
+    outline-offset: 3px;
 }
 
 .orbit-node {
@@ -179,6 +186,10 @@ a {
         margin-top: -36px;
         font-size: 10px;
     }
+
+    .plaza-node {
+        line-height: 70px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -235,10 +246,7 @@ a {
         LAB
     </button>
 
-    <button class="bubble plaza-node"
-    onclick="window.location.href='plaza/'">
-    PLAZA
-</button>
+    <a class="bubble plaza-node" href="plaza/">PLAZA</a>
 
     <button class="bubble orbit-node"
         onclick="discover('orbit')">
@@ -267,7 +275,7 @@ a {
 </div>
 
 <noscript>
-    <p>Interactive experiments require JavaScript.</p>
+    <p>Plaza navigation works without JavaScript. Interactive experiments require it.</p>
 </noscript>
 
 </main>
