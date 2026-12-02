@@ -7,39 +7,75 @@
 <title>Project Plaza | Web Lab</title>
 
 @media (min-width: 900px) {
+    body {
+        background: #e2f3f9;
+    }
+
     header {
-        padding-top: 36px;
+        padding: 26px 16px 8px;
     }
 
     h1 {
-        font-size: 32px;
+        font-size: clamp(32px, 3vw, 52px);
+        letter-spacing: 0.14em;
+    }
+
+    .subtitle {
+        font-size: 12px;
     }
 
     #plaza {
-        width: 92%;
-        max-width: 1160px;
-        height: 460px;
-        margin: 16px auto;
+        width: calc(100% - 32px);
+        max-width: none;
+        height: 74vh;
+        min-height: 480px;
+        margin: 8px auto 16px;
+        border: 1px solid #a4d7e8;
+        border-radius: 20px;
+        background: radial-gradient(
+            ellipse at 50% 42%,
+            #ffffff 0%,
+            #e5f8ff 38%,
+            #b8e0ef 78%,
+            #9ed2e6 100%
+        );
+        box-shadow: inset 0 0 80px rgba(255, 255, 255, 0.65);
+    }
+
+    .floor {
+        background-size: 64px 64px;
+        opacity: 0.42;
+    }
+
+    .orbit {
+        border-color: #619db6;
     }
 
     .bubble {
-        width: 110px;
-        height: 110px;
-        margin-left: -55px;
-        margin-top: -55px;
+        width: clamp(112px, 9vw, 152px);
+        height: clamp(112px, 9vw, 152px);
+        margin: 0;
+        translate: -50% -50%;
+        box-shadow: 0 12px 28px rgba(34, 86, 115, 0.24);
+    }
+
+    .wiiu {
+        background: #006b98;
+        box-shadow: 0 0 32px rgba(0, 158, 216, 0.48);
     }
 
     .symbol {
-        font-size: 31px;
+        font-size: 36px;
         margin-bottom: 7px;
     }
 
     .name {
-        font-size: 12px;
+        font-size: 14px;
     }
 
     #information {
-        max-width: 780px;
+        max-width: 860px;
+        min-height: 0;
     }
 }
     
@@ -254,9 +290,7 @@ a {
 
 <header>
     <h1>PROJECT PLAZA</h1>
-    <p class="subtitle">
-        15 WEBSTER / EXPERIMENT 001
-    </p>
+    <p class="subtitle">WII U DEVELOPMENT &amp; EXPLORATION</p>
 </header>
 
 <div id="plaza">
