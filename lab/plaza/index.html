@@ -6,6 +6,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Plaza | Web Lab</title>
 
+@media (min-width: 900px) {
+    header {
+        padding-top: 36px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    #plaza {
+        width: 92%;
+        max-width: 1160px;
+        height: 460px;
+        margin: 16px auto;
+    }
+
+    .bubble {
+        width: 110px;
+        height: 110px;
+        margin-left: -55px;
+        margin-top: -55px;
+    }
+
+    .symbol {
+        font-size: 31px;
+        margin-bottom: 7px;
+    }
+
+    .name {
+        font-size: 12px;
+    }
+
+    #information {
+        max-width: 780px;
+    }
+}
+    
 <style>
 
 * {
@@ -225,7 +262,7 @@ a {
 <div id="plaza">
 
     <div class="floor"></div>
-    <div class="orbit"></div>
+    <div class="orbit" id="orbitTrack" aria-hidden="true"></div>
 
     <button class="bubble wiiu"
         onclick="selectProject(0)">
@@ -337,8 +374,32 @@ var speed = 1;
 var paused = false;
 var hovering = false;
 var lastTime = 0;
-var plazaWidth = plaza.clientWidth;
-var plazaHeight = plaza.clientHeight;
+var orbitTrack = document.getElementById("orbitTrack");
+var plazaWidth;
+var plazaHeight;
+var radiusX;
+var radiusY;
+
+function updatePlazaGeometry() {
+    plazaWidth = plaza.clientWidth;
+    plazaHeight = plaza.clientHeight;
+
+    var bubbleRadius = bubbles[0].offsetWidth / 2;
+    var edgePadding = bubbleRadius + 12;
+
+    radiusX = Math.max(0, plazaWidth / 2 - edgePadding);
+    radiusY = Math.max(0, Math.min(
+        plazaHeight * 0.32,
+        plazaHeight / 2 - edgePadding
+    ));
+
+    orbitTrack.style.left = (plazaWidth / 2 - radiusX) + "px";
+    orbitTrack.style.top = (plazaHeight / 2 - radiusY) + "px";
+    orbitTrack.style.width = (radiusX * 2) + "px";
+    orbitTrack.style.height = (radiusY * 2) + "px";
+
+    positionBubbles();
+}
 
 var requestFrame =
     window.requestAnimationFrame ||
@@ -409,9 +470,6 @@ function positionBubbles() {
     var width = plazaWidth;
     var height = plazaHeight;
 
-    var radiusX = Math.max(0, width / 2 - 48);
-    var radiusY = height * 0.32;
-
     for (var i = 0; i < bubbles.length; i++) {
 
         var angle =
@@ -467,22 +525,14 @@ for (var i = 0; i < bubbles.length; i++) {
 
 }
 
-window.addEventListener("resize", function() {
+window.addEventListener("resize", updatePlazaGeometry);
 
-    plazaWidth = plaza.clientWidth;
-    plazaHeight = plaza.clientHeight;
-
-    positionBubbles();
-
-});
 if (window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-
     paused = true;
-
 }
 
-positionBubbles();
+updatePlazaGeometry();
 updateStatus();
 requestFrame(animate);
 
