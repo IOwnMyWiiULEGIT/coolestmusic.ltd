@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wii Universe</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:#091628;color:#eafaff;font:1rem system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+small{letter-spacing:.18em;color:#9bdaf3}
+p{line-height:1.5}
+.action{color:inherit;text-decoration:none;padding:12px 18px;border:1px solid #78c6e9;border-radius:30px;background:#143552}
+.plaza{position:relative;height:100vh;height:100dvh;min-height:350px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(ellipse at 50% 38%,#225773,#091628 75%);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header,footer{position:relative;padding:16px max(18px,4vw);display:flex;align-items:center;justify-content:space-between;gap:12px}
+header h2{margin:0;font-weight:500}
+footer{font-size:.875rem;color:#c5e9f6;justify-content:center;flex-wrap:wrap}
+.classic{color:inherit}
+footer .action{padding:7px 12px}
+.field{position:relative;touch-action:none;user-select:none;cursor:grab}
+.field:active{cursor:grabbing}
+.orb{position:absolute;width:var(--diameter);height:var(--diameter);border-radius:50%;border:1px solid #a3e8ff;background:radial-gradient(circle at 28% 20%,#d2f8ff 0%,var(--glow) 12%,#17405c 46%,#07182c 86%);box-shadow:0 0 24px #66cfff55,inset 0 -5px 15px #87deff66;display:grid;place-content:center;gap:3px;text-align:center;text-shadow:0 1px 4px #000,0 1px 5px #000;font-size:.875rem;font-weight:650;transform-origin:center;padding:5px}
+.orb b{font-size:1.45rem}.orb:focus-visible,.action:focus-visible{outline:3px solid white;outline-offset:4px}
+.panel{position:absolute;z-index:1000;bottom:16px;left:50%;transform:translateX(-50%);width:min(92%,34rem);padding:18px;border:1px solid #70bedc;border-radius:18px;background:#0b2034f5;box-shadow:0 0 50px #061321}
+.panel{max-height:calc(100% - 32px);overflow:auto}
+.panel h2,.panel h3,.panel p{margin:0 0 8px}
+.panel h3{font-size:1rem;color:#a4e3fa}
+.topic{padding:12px 0;border-top:1px solid #78c6e955}
+.topic p:last-child{margin-bottom:0}
+.panel .action{margin-top:10px}
+.orb-label{max-width:calc(var(--diameter)*.78);line-height:1.08;font-size:clamp(.72rem,calc(var(--diameter)*.145),.92rem)}
+</style>
+<main>
+<section class="plaza" id="plaza">
+<canvas id="world" aria-hidden="true"></canvas>
+<header><div><small>WII UNIVERSE</small><h2>Project Plaza</h2></div><a class="action" href="../">Game Development</a></header>
+<div class="field" id="field" aria-label="Wii Universe topics"></div>
+<footer><span>Drag to turn · Select a bubble to explore</span><a class="classic" href="../../lab/plaza/">Classic Plaza</a><button class="action" id="orbitToggle">Pause orbit</button></footer>
+<section class="panel" id="panel" aria-labelledby="title" hidden>
+<h2 id="title"></h2><p id="copy"></p><div id="topics"></div><button class="action" id="back">Back to Plaza</button>
+</section>
+</section>
+</main>
+<script>
+const projects = [
+  {
+    name: 'Wii Chii U', symbol: '✦', glow: '#32bbff',
+    copy: 'Here is your Chii. In a world of darkness, it is your light.',
+    topics: [
+      ['The game', 'An original Wii U game about movement, Chii energy, and spatial sound. The GamePad puts you in the first-person view while the TV shows the action from behind.'],
+      ['Hardware', 'Tested on a Wii U CAT-DEV.'],
+      ['Gallery', 'A space for screenshots from the build and alternate jewel-case covers.']
+    ]
+  },
+  {
+    name: 'Now Playing', symbol: '▶', glow: '#29a38f',
+    copy: 'Current games, the queue, and reflections across Wii U and other platforms.',
+    topics: [
+      ['Playing', 'No current picks listed yet.'],
+      ['Up Next', 'No queue entries listed yet.'],
+      ['Reflections', 'Super Mario 3D World and Ninja Gaiden 3: Razor’s Edge are candidates for longer reflections on the moments that stick with you after a clear.']
+    ]
+  },
+  {
+    name: 'Pocket Party', symbol: '◇', glow: '#b37540',
+    copy: 'A game idea in its earliest stage.',
+    topics: [
+      ['Development', 'Concept notes, sketches, and small experiments will go here as the idea takes shape.']
+    ]
+  },
+  {
+    name: 'Wii U Field Notes', symbol: '▤', glow: '#865fcd',
+    copy: 'A journal for Wii U discoveries, questions, and video updates.',
+    topics: [
+      ['From Project Plaza', 'Can a browser-based plaza feel like a place you can turn and explore with your thumb? The current preview tries that with drag controls, depth, and an idle orbit.']
+    ]
+  },
+  {
+    name: 'Wii U Lab', symbol: '⚙', glow: '#248b98',
+    copy: 'Experiments with Wii U hardware, controls, and sound.',
+    topics: [
+      ['GamePad and TV', 'Explore what happens when the two screens show different views of the same game.'],
+      ['Console playtesting', 'See how movement, aiming, and charged Chii feel on the GamePad and TV.'],
+      ['Spatial audio', 'Experiment with directional sound, speaker targets, and surround playback in Wii Chii U.']
+    ]
+  }
+];
+const byId = id => document.getElementById(id);
+const field = byId('field');
+const panel = byId('panel'), canvas = byId('world');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let yaw = .18, tilt = .48, velocity = 0, active = -1, focusAmount = 0;
+let pointer = null, last = 0;
+let orbitAngle = 0;
+let orbitEnabled = !reduced.matches;
+const orbitToggle = byId('orbitToggle');
+
+function syncOrbitControl() {
+  orbitToggle.textContent = orbitEnabled ? 'Pause orbit' : 'Resume orbit';
+}
+orbitToggle.onclick = () => {
+  orbitEnabled = !orbitEnabled;
+  syncOrbitControl();
+};
+if (reduced.addEventListener) {
+  reduced.addEventListener('change', () => {
+    orbitEnabled = !reduced.matches;
+    syncOrbitControl();
+  });
+}
+syncOrbitControl();
+const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
+const orbs = projects.map(({name, symbol, glow}, index) => {
+  const button = document.createElement('button');
+  button.className = 'orb';
+  button.style.setProperty('--glow', glow);
+  const icon = document.createElement('b');
+  icon.textContent = symbol;
+  icon.setAttribute('aria-hidden','true');
+  const label = document.createElement('span');
+  label.className = 'orb-label';
+  label.textContent = name;
+  button.append(icon, label);
+  button.onclick = () => openProject(index);
+  field.append(button);
+  return button;
+});
+
+function openProject(index) {
+  active = index;
+  velocity = 0;
+  const project = projects[index];
+  byId('title').textContent = project.name;
+  byId('copy').textContent = project.copy;
+  const topics = byId('topics');
+  topics.textContent = '';
+  panel.scrollTop = 0;
+  for (const [title, copy] of project.topics) {
+    const section = document.createElement('section');
+    section.className = 'topic';
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    const paragraph = document.createElement('p');
+    paragraph.textContent = copy;
+    section.append(heading, paragraph);
+    topics.append(section);
+  }
+  panel.hidden = false;
+  orbs.forEach(button => { button.disabled = true; });
+  byId('back').focus();
+}
+function closeProject() {
+  const selected = active;
+  active = -1;
+  panel.hidden = true;
+  orbs.forEach(button => { button.disabled = false; });
+  if (selected >= 0) orbs[selected].focus();
+}
+byId('back').onclick = closeProject;
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && active >= 0) closeProject();
+});
+
+field.onpointerdown = event => {
+  if (!event.isPrimary || event.button !== 0 || active >= 0) return;
+  velocity = 0;
+  pointer = {id:event.pointerId, startX:event.clientX, startY:event.clientY,
+    x:event.clientX,y:event.clientY,time:event.timeStamp,dragged:false};
+};
+field.onpointermove = event => {
+  if (!pointer || event.pointerId !== pointer.id) return;
+  if (!pointer.dragged) {
+    if (Math.hypot(event.clientX-pointer.startX,event.clientY-pointer.startY)<7) return;
+    pointer.dragged = true;
+    field.setPointerCapture(pointer.id);
+  }
+  const delta = (event.clientX-pointer.x)*.009;
+  yaw += delta;
+  tilt = clamp(tilt+(event.clientY-pointer.y)*.006,.25,1.05);
+  velocity = clamp(delta/Math.max(8,event.timeStamp-pointer.time),-.012,.012);
+  Object.assign(pointer,{x:event.clientX,y:event.clientY,time:event.timeStamp});
+};
+field.onpointerup = event => {
+  if (!pointer || event.pointerId !== pointer.id) return;
+  if (!pointer.dragged || event.timeStamp-pointer.time>90 || reduced.matches) velocity=0;
+  pointer = null;
+};
+field.onpointercancel = () => { pointer = null; velocity = 0; };
+window.addEventListener('pointerup', event => {
+  if (pointer && pointer.id === event.pointerId) field.onpointercancel();
+});
+
+function createWorld() {
+  const gl = canvas.getContext('webgl', {alpha:false});
+  if (!gl) return null;
+  const program = gl.createProgram();
+  const sources = [
+    [gl.VERTEX_SHADER,'attribute vec2 point;void main(){gl_Position=vec4(point,0.,1.);}'],
+    [gl.FRAGMENT_SHADER,`
+      precision mediump float;
+      uniform vec2 size;
+      uniform vec2 view;
+      void main(){
+        vec2 uv=(gl_FragCoord.xy-size*.5)/size.y;
+        vec3 ray=normalize(vec3(uv,-.82));
+        float angle=view.y*.35+.22;
+        ray.yz=mat2(cos(angle),sin(angle),-sin(angle),cos(angle))*ray.yz;
+        vec3 color=mix(vec3(.025,.065,.13),vec3(.12,.33,.44),exp(-3.4*length(uv)));
+        if(ray.y<-.015){
+          vec2 floorPoint=ray.xz*(-1.3/ray.y);
+          float a=view.x;
+          floorPoint=mat2(cos(a),sin(a),-sin(a),cos(a))*floorPoint;
+          vec2 line=abs(fract(floorPoint*.64+.5)-.5);
+          float grid=1.-smoothstep(.006,.045,min(line.x,line.y));
+          color+=vec3(.12,.39,.53)*grid*exp(-length(floorPoint)*.12);
+        }
+        gl_FragColor=vec4(color,1.);
+      }`]
+  ];
+  for (const [kind, source] of sources) {
+    const shader = gl.createShader(kind);
+    gl.shaderSource(shader,source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) return null;
+    gl.attachShader(program,shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) return null;
+  gl.useProgram(program);
+  const buffer=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const point=gl.getAttribLocation(program,'point');
+  gl.enableVertexAttribArray(point);
+  gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
+  const size=gl.getUniformLocation(program,'size'), view=gl.getUniformLocation(program,'view');
+  return () => {
+    const ratio=Math.min(devicePixelRatio||1,1.5);
+    const width=Math.max(1,Math.round(canvas.clientWidth*ratio));
+    const height=Math.max(1,Math.round(canvas.clientHeight*ratio));
+    if(canvas.width!==width || canvas.height!==height){
+      canvas.width=width; canvas.height=height;
+    }
+    gl.viewport(0,0,width,height);
+    gl.uniform2f(size,width,height);
+    gl.uniform2f(view,yaw,tilt);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  };
+}
+let drawWorld=null;
+try { drawWorld=createWorld(); } catch (_) {}
+canvas.hidden=!drawWorld;
+canvas.addEventListener('webglcontextlost',()=>{drawWorld=null;canvas.hidden=true;});
+
+function render(now) {
+  const elapsed = last ? Math.min(40,now-last) : 0;
+  last = now;
+  if (!pointer && active < 0 && !reduced.matches) {
+    yaw += velocity*elapsed;
+    velocity *= Math.exp(-elapsed/145);
+  }
+  if (!pointer && active < 0 && orbitEnabled &&
+      !field.querySelector(':focus-visible')) {
+    // Keep the orbit independent of the camera so the floor holds its heading.
+    orbitAngle = (orbitAngle - elapsed * (2 * Math.PI / 54000)) % (2 * Math.PI);
+  }
+  const target = active < 0 ? 0 : 1;
+  focusAmount = reduced.matches ? target : focusAmount+(target-focusAmount)*.18;
+  const width=field.clientWidth, height=field.clientHeight;
+  const diameter=clamp(Math.min(width,height)*.25,66,146);
+  field.style.setProperty('--diameter',diameter+'px');
+  const radiusX=Math.max(0,(width/2-diameter*.69-12)/1.2);
+  const radiusY=Math.max(0,(height/2-diameter*.69-10)/1.2);
+  orbs.forEach((orb,index)=>{
+    const angle=yaw+orbitAngle+index*2*Math.PI/orbs.length;
+    const depth=Math.cos(angle);
+    const perspective=1/(1-depth*.16);
+    const focus=index===active?focusAmount:0;
+    const x=Math.sin(angle)*radiusX*perspective*(1-focus);
+    const y=depth*Math.sin(tilt)*radiusY*perspective*(1-focus)-focus*height*.12;
+    orb.style.left=width/2+x+'px';
+    orb.style.top=height/2+y+'px';
+    orb.style.transform='translate(-50%,-50%) scale('+ (perspective*(1-focus)+1.26*focus) +')';
+    orb.style.zIndex=focus>0?200:Math.round(100+depth*50);
+    orb.style.opacity=1-(index===active?0:focusAmount*.55);
+  });
+  if(drawWorld) drawWorld();
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+</script>
+</html>
