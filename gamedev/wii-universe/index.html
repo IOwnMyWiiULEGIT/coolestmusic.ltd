@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wii Universe</title>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
@@ -10,18 +10,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 small{letter-spacing:.18em;color:#9bdaf3}
 p{line-height:1.5}
 .action{color:inherit;text-decoration:none;padding:12px 18px;border:1px solid #78c6e9;border-radius:30px;background:#143552}
-.plaza{position:relative;height:100vh;height:100dvh;min-height:350px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(ellipse at 50% 38%,#225773,#091628 75%);overflow:hidden}
+.plaza{position:relative;min-height:100vh;background:radial-gradient(ellipse at 50% 38%,#225773,#091628 75%)}
+.plaza.interactive{height:100vh;height:100dvh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-header,footer{position:relative;padding:16px max(18px,4vw);display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{position:relative;padding:16px 18px;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;gap:12px}
 header h2{margin:0;font-weight:500}
-footer{font-size:.875rem;color:#c5e9f6;justify-content:center;flex-wrap:wrap}
+footer{padding-bottom:max(16px,env(safe-area-inset-bottom));font-size:.875rem;color:#c5e9f6;justify-content:center;flex-wrap:wrap}
 .classic{color:inherit}
 footer .action{padding:7px 12px}
-.field{position:relative;touch-action:none;user-select:none;cursor:grab}
+.field{position:relative}
+.interactive .field{margin-left:env(safe-area-inset-left);margin-right:env(safe-area-inset-right);touch-action:none;user-select:none;cursor:grab}
 .field:active{cursor:grabbing}
 .orb{position:absolute;width:var(--diameter);height:var(--diameter);border-radius:50%;border:1px solid #a3e8ff;background:radial-gradient(circle at 28% 20%,#d2f8ff 0%,var(--glow) 12%,#17405c 46%,#07182c 86%);box-shadow:0 0 24px #66cfff55,inset 0 -5px 15px #87deff66;display:grid;place-content:center;gap:3px;text-align:center;text-shadow:0 1px 4px #000,0 1px 5px #000;font-size:.875rem;font-weight:650;transform-origin:center;padding:5px}
 .orb b{font-size:1.45rem}.orb:focus-visible,.action:focus-visible{outline:3px solid white;outline-offset:4px}
-.panel{position:absolute;z-index:1000;bottom:16px;left:50%;transform:translateX(-50%);width:min(92%,34rem);padding:18px;border:1px solid #70bedc;border-radius:18px;background:#0b2034f5;box-shadow:0 0 50px #061321}
+.panel{position:absolute;z-index:1000;bottom:16px;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,34rem);padding:18px;border:1px solid #70bedc;border-radius:18px;background:#0b2034f5;box-shadow:0 0 50px #061321}
 .panel{max-height:calc(100% - 32px);overflow:auto}
 .panel h2,.panel h3,.panel p{margin:0 0 8px}
 .panel h3{font-size:1rem;color:#a4e3fa}
@@ -29,64 +31,144 @@ footer .action{padding:7px 12px}
 .topic p:last-child{margin-bottom:0}
 .panel .action{margin-top:10px}
 .orb-label{max-width:calc(var(--diameter)*.78);line-height:1.08;font-size:clamp(.72rem,calc(var(--diameter)*.145),.92rem)}
+#fallback{max-width:36rem;margin:0 auto;padding:12px 18px}
+#fallback details{padding:12px 0;border-bottom:1px solid #78c6e955}
+#fallback summary{cursor:pointer;font-weight:bold}
+@media (orientation:landscape) and (max-height:480px){
+  header,footer{padding-top:6px;padding-bottom:6px}
+  footer{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  header .action,footer .action{padding:6px 12px}
+  header h2{font-size:1.15rem}
+  .orb b{font-size:1.15rem}
+  .panel{width:calc(100% - 2 * max(18px,env(safe-area-inset-left),env(safe-area-inset-right)));max-width:34rem}
+}
 </style>
 <main>
 <section class="plaza" id="plaza">
-<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="world" aria-hidden="true" hidden></canvas>
 <header><div><small>WII UNIVERSE</small><h2>Project Plaza</h2></div><a class="action" href="../">Game Development</a></header>
-<div class="field" id="field" aria-label="Wii Universe topics"></div>
-<footer><span>Drag to spin the orbit · Select a bubble to explore</span><a class="classic" href="../../lab/plaza/">Classic Plaza</a><button class="action" id="orbitToggle">Pause orbit</button></footer>
+<div class="field" id="field" aria-label="Wii Universe topics"><div id="fallback"><p>Explore Wii Universe topics below, or open <a class="classic" href="../../lab/plaza/">Classic Plaza</a>.</p></div></div>
+<footer><span id="orbitHint" hidden>Drag to spin · Tap to explore</span><a class="classic" href="../../lab/plaza/">Classic Plaza</a><button class="action" id="orbitToggle" hidden>Pause orbit</button></footer>
 <section class="panel" id="panel" aria-labelledby="title" hidden>
 <h2 id="title"></h2><p id="copy"></p><div id="topics"></div><button class="action" id="back">Back to Plaza</button>
 </section>
 </section>
 </main>
-<script>
-const projects = [
+<script type="application/json" id="project-data">
+[
   {
-    name: 'Wii Chii U', symbol: '✦', glow: '#32bbff',
-    copy: 'Here is your Chii. In a world of darkness, it is your light.',
-    topics: [
-      ['The game', 'An original Wii U game about movement, Chii energy, and spatial sound. The GamePad puts you in the first-person view while the TV shows the action from behind.'],
-      ['Hardware', 'Tested on a Wii U CAT-DEV.'],
-      ['Gallery', 'A space for screenshots from the build and alternate jewel-case covers.']
+    "name": "Wii Chii U",
+    "symbol": "✦",
+    "glow": "#32bbff",
+    "copy": "Here is your Chii. In a world of darkness, it is your light.",
+    "topics": [
+      [
+        "The game",
+        "An original Wii U game about movement, Chii energy, and spatial sound. The GamePad puts you in the first-person view while the TV shows the action from behind."
+      ],
+      [
+        "Hardware",
+        "Tested on a Wii U CAT-DEV."
+      ],
+      [
+        "Gallery",
+        "A space for screenshots from the build and alternate jewel-case covers."
+      ]
     ]
   },
   {
-    name: 'Now Playing', symbol: '▶', glow: '#29a38f',
-    copy: 'Current games, the queue, and reflections across Wii U and other platforms.',
-    topics: [
-      ['Playing', 'No current picks listed yet.'],
-      ['Up Next', 'No queue entries listed yet.'],
-      ['Reflections', 'Super Mario 3D World and Ninja Gaiden 3: Razor’s Edge are candidates for longer reflections on the moments that stick with you after a clear.']
+    "name": "Now Playing",
+    "symbol": "▶",
+    "glow": "#29a38f",
+    "copy": "Current games, the queue, and reflections across Wii U and other platforms.",
+    "topics": [
+      [
+        "Playing",
+        "No current picks listed yet."
+      ],
+      [
+        "Up Next",
+        "No queue entries listed yet."
+      ],
+      [
+        "Reflections",
+        "Super Mario 3D World and Ninja Gaiden 3: Razor’s Edge are candidates for longer reflections on the moments that stick with you after a clear."
+      ]
     ]
   },
   {
-    name: 'Pocket Party', symbol: '◇', glow: '#b37540',
-    copy: 'A game idea in its earliest stage.',
-    topics: [
-      ['Development', 'Concept notes, sketches, and small experiments will go here as the idea takes shape.']
+    "name": "Pocket Party",
+    "symbol": "◇",
+    "glow": "#b37540",
+    "copy": "A game idea in its earliest stage.",
+    "topics": [
+      [
+        "Development",
+        "Concept notes, sketches, and small experiments will go here as the idea takes shape."
+      ]
     ]
   },
   {
-    name: 'Wii U Field Notes', symbol: '▤', glow: '#865fcd',
-    copy: 'A journal for Wii U discoveries, questions, and video updates.',
-    topics: [
-      ['From Project Plaza', 'Can a browser-based plaza feel like a place you can turn and explore with your thumb? The current preview tries that with drag controls, depth, and an idle orbit.']
+    "name": "Wii U Field Notes",
+    "symbol": "▤",
+    "glow": "#865fcd",
+    "copy": "A journal for Wii U discoveries, questions, and video updates.",
+    "topics": [
+      [
+        "From Project Plaza",
+        "Can a browser-based plaza feel like a place you can turn and explore with your thumb? The current preview tries that with drag controls, depth, and an idle orbit."
+      ]
     ]
   },
   {
-    name: 'Wii U Lab', symbol: '⚙', glow: '#248b98',
-    copy: 'Experiments with Wii U hardware, controls, and sound.',
-    topics: [
-      ['GamePad and TV', 'Explore what happens when the two screens show different views of the same game.'],
-      ['Console playtesting', 'See how movement, aiming, and charged Chii feel on the GamePad and TV.'],
-      ['Spatial audio', 'Experiment with directional sound, speaker targets, and surround playback in Wii Chii U.']
+    "name": "Wii U Lab",
+    "symbol": "⚙",
+    "glow": "#248b98",
+    "copy": "Experiments with Wii U hardware, controls, and sound.",
+    "topics": [
+      [
+        "GamePad and TV",
+        "Explore what happens when the two screens show different views of the same game."
+      ],
+      [
+        "Console playtesting",
+        "See how movement, aiming, and charged Chii feel on the GamePad and TV."
+      ],
+      [
+        "Spatial audio",
+        "Experiment with directional sound, speaker targets, and surround playback in Wii Chii U."
+      ]
     ]
   }
-];
+]
+</script>
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById('project-data').textContent);
+  var fallback = document.getElementById('fallback');
+  function add(parent, tag, copy) {
+    var element = document.createElement(tag);
+    element.appendChild(document.createTextNode(copy));
+    parent.appendChild(element);
+  }
+  for (var i = 0; i < data.length; i++) {
+    var project = data[i];
+    var entry = document.createElement('details');
+    add(entry, 'summary', project.name);
+    add(entry, 'p', project.copy);
+    for (var j = 0; j < project.topics.length; j++) {
+      add(entry, 'h3', project.topics[j][0]);
+      add(entry, 'p', project.topics[j][1]);
+    }
+    fallback.appendChild(entry);
+  }
+}());
+</script>
+<script>
+const projects = JSON.parse(document.getElementById('project-data').textContent);
 const byId = id => document.getElementById(id);
 const field = byId('field');
+const plaza = byId('plaza');
 const panel = byId('panel'), canvas = byId('world');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let yaw = .18, tilt = .48, velocity = 0, active = -1, focusAmount = 0;
@@ -113,6 +195,7 @@ const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
 const orbs = projects.map(({name, symbol, glow}, index) => {
   const button = document.createElement('button');
   button.className = 'orb';
+  button.hidden = true;
   button.style.setProperty('--glow', glow);
   const icon = document.createElement('b');
   icon.textContent = symbol;
@@ -248,7 +331,7 @@ function createWorld() {
 }
 let drawWorld=null;
 try { drawWorld=createWorld(); } catch (_) {}
-canvas.hidden=!drawWorld;
+
 canvas.addEventListener('webglcontextlost',()=>{drawWorld=null;canvas.hidden=true;});
 
 function render(now) {
@@ -266,7 +349,7 @@ function render(now) {
   const target = active < 0 ? 0 : 1;
   focusAmount = reduced.matches ? target : focusAmount+(target-focusAmount)*.18;
   const width=field.clientWidth, height=field.clientHeight;
-  const diameter=clamp(Math.min(width,height)*.25,66,146);
+  const diameter=clamp(Math.min(width,height)*.25,48,146);
   field.style.setProperty('--diameter',diameter+'px');
   const radiusX=Math.max(0,(width/2-diameter*.69-12)/1.2);
   const radiusY=Math.max(0,(height/2-diameter*.69-10)/1.2);
@@ -276,7 +359,7 @@ function render(now) {
     const perspective=1/(1-depth*.16);
     const focus=index===active?focusAmount:0;
     const x=Math.sin(angle)*radiusX*perspective*(1-focus);
-    const y=depth*Math.sin(tilt)*radiusY*perspective*(1-focus)-focus*height*.12;
+    const y=depth*(.45+.55*Math.sin(tilt))*radiusY*perspective*(1-focus)-focus*height*.12;
     orb.style.left=width/2+x+'px';
     orb.style.top=height/2+y+'px';
     orb.style.transform='translate(-50%,-50%) scale('+ (perspective*(1-focus)+1.26*focus) +')';
@@ -284,8 +367,33 @@ function render(now) {
     orb.style.opacity=1-(index===active?0:focusAmount*.55);
   });
   if(drawWorld) drawWorld();
-  requestAnimationFrame(render);
 }
-requestAnimationFrame(render);
+function tick(now) {
+  render(now);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(now => {
+  if (!window.PointerEvent || !window.CSS || !CSS.supports('display', 'grid') ||
+      !CSS.supports('selector(:focus-visible)')) {
+    orbs.forEach(orb => orb.remove());
+    canvas.hidden = true;
+    return;
+  }
+  plaza.classList.add('interactive');
+  canvas.hidden = !drawWorld;
+  try {
+    render(now);
+  } catch (error) {
+    plaza.classList.remove('interactive');
+    orbs.forEach(orb => orb.remove());
+    canvas.hidden = true;
+    return;
+  }
+  byId('fallback').hidden = true;
+  orbs.forEach(orb => { orb.hidden = false; });
+  byId('orbitHint').hidden = false;
+  orbitToggle.hidden = false;
+  requestAnimationFrame(tick);
+});
 </script>
 </html>
