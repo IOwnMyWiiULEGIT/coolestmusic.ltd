@@ -35,7 +35,7 @@ footer .action{padding:7px 12px}
 <canvas id="world" aria-hidden="true"></canvas>
 <header><div><small>WII UNIVERSE</small><h2>Project Plaza</h2></div><a class="action" href="../">Game Development</a></header>
 <div class="field" id="field" aria-label="Wii Universe topics"></div>
-<footer><span>Drag to turn · Select a bubble to explore</span><a class="classic" href="../../lab/plaza/">Classic Plaza</a><button class="action" id="orbitToggle">Pause orbit</button></footer>
+<footer><span>Drag to spin the orbit · Select a bubble to explore</span><a class="classic" href="../../lab/plaza/">Classic Plaza</a><button class="action" id="orbitToggle">Pause orbit</button></footer>
 <section class="panel" id="panel" aria-labelledby="title" hidden>
 <h2 id="title"></h2><p id="copy"></p><div id="topics"></div><button class="action" id="back">Back to Plaza</button>
 </section>
@@ -199,16 +199,16 @@ function createWorld() {
     [gl.FRAGMENT_SHADER,`
       precision mediump float;
       uniform vec2 size;
-      uniform vec2 view;
+      const vec2 floorView=vec2(.18,.48);
       void main(){
         vec2 uv=(gl_FragCoord.xy-size*.5)/size.y;
         vec3 ray=normalize(vec3(uv,-.82));
-        float angle=view.y*.35+.22;
+        float angle=floorView.y*.35+.22;
         ray.yz=mat2(cos(angle),sin(angle),-sin(angle),cos(angle))*ray.yz;
         vec3 color=mix(vec3(.025,.065,.13),vec3(.12,.33,.44),exp(-3.4*length(uv)));
         if(ray.y<-.015){
           vec2 floorPoint=ray.xz*(-1.3/ray.y);
-          float a=view.x;
+          float a=floorView.x;
           floorPoint=mat2(cos(a),sin(a),-sin(a),cos(a))*floorPoint;
           vec2 line=abs(fract(floorPoint*.64+.5)-.5);
           float grid=1.-smoothstep(.006,.045,min(line.x,line.y));
@@ -233,7 +233,7 @@ function createWorld() {
   const point=gl.getAttribLocation(program,'point');
   gl.enableVertexAttribArray(point);
   gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
-  const size=gl.getUniformLocation(program,'size'), view=gl.getUniformLocation(program,'view');
+  const size=gl.getUniformLocation(program,'size');
   return () => {
     const ratio=Math.min(devicePixelRatio||1,1.5);
     const width=Math.max(1,Math.round(canvas.clientWidth*ratio));
@@ -243,7 +243,6 @@ function createWorld() {
     }
     gl.viewport(0,0,width,height);
     gl.uniform2f(size,width,height);
-    gl.uniform2f(view,yaw,tilt);
     gl.drawArrays(gl.TRIANGLES,0,3);
   };
 }
