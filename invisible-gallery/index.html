@@ -39,6 +39,7 @@
     .concept-stage { grid-column: 1 / -1; }
     .concept-images { display: grid; gap: 1rem; }
     .concept-images img { width: 100%; }
+    .fighter-concept { max-width: 36rem; }
     @media (min-width: 48rem) {
       .stages, .concept-images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -76,20 +77,12 @@
         </section>
         <section class="stage concept-stage" id="fighter-studies" aria-labelledby="fighter-title">
           <h3 id="fighter-title">Fighter studies</h3>
-          <div class="concept-images">
-            <figure>
-              <a href="fighter-wireframe.webp">
-                <img src="fighter-wireframe.webp" width="1448" height="1086" loading="lazy" alt="Red wireframe concept of the stealth fighter, viewed from above with its angular wings, cockpit, and twin tails visible.">
-              </a>
-              <figcaption>Stealth fighter wireframe</figcaption>
-            </figure>
-            <figure>
-              <a href="fighter-sprite-study.webp">
-                <img src="fighter-sprite-study.webp" width="1448" height="1086" loading="lazy" alt="Concept sheet comparing the fighter wireframe with pixel-art treatments, close-up details, and example rotation frames.">
-              </a>
-              <figcaption>Virtual Boy sprite study</figcaption>
-            </figure>
-          </div>
+          <figure class="fighter-concept">
+            <a href="fighter-wireframe.webp">
+              <img src="fighter-wireframe.webp" width="1448" height="1086" loading="lazy" alt="Red wireframe concept of the stealth fighter, viewed from above with its angular wings, cockpit, and twin tails visible.">
+            </a>
+            <figcaption>Stealth fighter wireframe concept</figcaption>
+          </figure>
         </section>
         <section class="stage">
           <h3>Hand redraw</h3>
