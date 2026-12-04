@@ -36,7 +36,12 @@
     figure { margin: 1rem 0 0; }
     figure img { display: block; max-width: 100%; height: auto; }
     figcaption { margin-top: .5rem; color: #edd0ce; }
-    @media (min-width: 48rem) { .stages { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+    .concept-stage { grid-column: 1 / -1; }
+    .concept-images { display: grid; gap: 1rem; }
+    .concept-images img { width: 100%; }
+    @media (min-width: 48rem) {
+      .stages, .concept-images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
@@ -52,10 +57,22 @@
       <h2 id="study-title">Project Unveil</h2>
       <p class="study-note">Seeing things you’re not supposed to see</p>
       <div class="stages">
-        <section class="stage">
+        <section class="stage concept-stage">
           <h3>AI concept</h3>
-          <p>Reference image pending.</p>
-          <!-- When artwork is ready, add a figure with an image, descriptive alt text, and an optional caption. -->
+          <div class="concept-images">
+            <figure>
+              <a href="project-unveil-commando.webp">
+                <img src="project-unveil-commando.webp" width="1672" height="941" alt="A lone commando in a bandolier approaches the eight-eyed colossus along an elevated red roadway.">
+              </a>
+              <figcaption>Ground approach</figcaption>
+            </figure>
+            <figure>
+              <a href="project-unveil-cockpit.webp">
+                <img src="project-unveil-cockpit.webp" width="1672" height="941" alt="Through the canopy of a banking fighter, the same colossus towers over the road and industrial city.">
+              </a>
+              <figcaption>Cockpit view</figcaption>
+            </figure>
+          </div>
         </section>
         <section class="stage">
           <h3>Hand redraw</h3>
