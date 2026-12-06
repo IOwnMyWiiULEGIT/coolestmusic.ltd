@@ -1,4 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Michroma&display=swap");
+@font-face {
+  font-family: Michroma;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("michroma-latin.woff2") format("woff2");
+}
 
 .vcs-card,
 .vcs-page {
