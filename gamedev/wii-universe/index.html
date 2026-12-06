@@ -30,9 +30,12 @@ footer .action{padding:7px 12px}
 .panel h3{font-size:1rem;color:#a4e3fa}
 .topic{padding:12px 0;border-top:1px solid #78c6e955}
 .topic p:last-child{margin-bottom:0}
-.cover-art{max-width:240px;margin:12px auto 0}
-.cover-art img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:8px}
-.cover-art figcaption{margin-top:6px;text-align:center;font-size:.875rem;color:#c5e9f6}
+.project-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:8px}
+.project-intro p:last-child{margin-bottom:0}
+.project-cover{display:block;flex:none;width:56px;height:84px;object-fit:cover;border-radius:5px}
+.gallery-shot{margin:12px 0 0}
+.gallery-shot img{display:block;width:100%;height:auto;border-radius:8px}
+.gallery-shot figcaption{margin-top:6px;font-size:.875rem;color:#c5e9f6}
 .panel .action{margin-top:10px}
 .orb-label{max-width:calc(var(--diameter)*.78);line-height:1.08;font-size:clamp(.72rem,calc(var(--diameter)*.145),.92rem)}
 #fallback{max-width:36rem;margin:0 auto;padding:12px 18px}
@@ -55,7 +58,8 @@ footer .action{padding:7px 12px}
 <footer><span id="orbitHint" hidden>Drag to spin · Tap to explore</span><a class="classic" href="../../lab/plaza/">Classic Plaza</a><button class="action" id="orbitToggle" hidden>Pause orbit</button></footer>
 <div class="panel-backdrop" id="panelBackdrop" aria-hidden="true" hidden></div>
 <section class="panel" id="panel" aria-labelledby="title" tabindex="-1" hidden>
-<h2 id="title"></h2><p id="copy"></p><div id="topics"></div><button class="action" id="back">Back to Plaza</button>
+<div class="project-intro"><div><h2 id="title"></h2><p id="copy"></p></div><img class="project-cover" id="projectCover" alt="" hidden></div>
+<div id="topics"></div><button class="action" id="back">Back to Plaza</button>
 </section>
 </section>
 </main>
@@ -66,6 +70,10 @@ footer .action{padding:7px 12px}
     "symbol": "✦",
     "glow": "#32bbff",
     "copy": "Here is your Chii. In a world of darkness, it is your light.",
+    "cover": {
+      "src": "wii-chii-u-cover-concept.jpg",
+      "alt": "Wii Chii U cover concept"
+    },
     "topics": [
       [
         "The game",
@@ -73,16 +81,27 @@ footer .action{padding:7px 12px}
       ],
       [
         "Hardware",
-        "Tested on a Wii U CAT-DEV."
+        "Tested on Wii U hardware."
       ],
       [
         "Gallery",
-        "A space for screenshots from the build and alternate jewel-case covers.",
-        {
-          "src": "wii-chii-u-cover-concept.jpg",
-          "alt": "Wii Chii U box cover with a blue case and a glowing ring in a surround-sound room",
-          "caption": "Wii Chii U cover concept"
-        }
+        "Gameplay captures, playtests, and diagrams from development.",
+        [
+          {
+            "src": "wii-chii-u-unity-editor.webp",
+            "width": 1966,
+            "height": 1140,
+            "alt": "Unity editor with the test arena and audio sources above a first-person GamePad preview.",
+            "caption": "Unity 2017.1.3p3 · Test arena and GamePad preview"
+          },
+          {
+            "src": "wii-chii-u-development-build.webp",
+            "width": 1012,
+            "height": 1222,
+            "alt": "Wii Chii U in Test Mode on a display above a photo of the game running on a Wii U GamePad.",
+            "caption": "Wii U development build · Test Mode and GamePad view"
+          }
+        ]
       ]
     ]
   },
@@ -153,17 +172,31 @@ footer .action{padding:7px 12px}
 ]
 </script>
 <script>
-function appendCoverArt(parent, cover) {
-  var figure = document.createElement('figure');
-  figure.className = 'cover-art';
-  var image = document.createElement('img');
+function setProjectCover(image, cover) {
+  image.hidden = !cover;
+  if (!cover) return;
   image.alt = cover.alt;
   image.src = cover.src;
-  var caption = document.createElement('figcaption');
-  caption.textContent = cover.caption;
-  figure.appendChild(image);
-  figure.appendChild(caption);
-  parent.appendChild(figure);
+}
+
+function appendGalleryShots(parent, shots) {
+  if (!shots) return;
+  for (var i = 0; i < shots.length; i++) {
+    var shot = shots[i];
+    var figure = document.createElement('figure');
+    figure.className = 'gallery-shot';
+    var image = document.createElement('img');
+    image.alt = shot.alt;
+    image.width = shot.width;
+    image.height = shot.height;
+    image.loading = 'lazy';
+    image.src = shot.src;
+    var caption = document.createElement('figcaption');
+    caption.textContent = shot.caption;
+    figure.appendChild(image);
+    figure.appendChild(caption);
+    parent.appendChild(figure);
+  }
 }
 
 (function () {
@@ -178,11 +211,20 @@ function appendCoverArt(parent, cover) {
     var project = data[i];
     var entry = document.createElement('details');
     add(entry, 'summary', project.name);
-    add(entry, 'p', project.copy);
+    var intro = document.createElement('div');
+    intro.className = 'project-intro';
+    add(intro, 'p', project.copy);
+    if (project.cover) {
+      var cover = document.createElement('img');
+      cover.className = 'project-cover';
+      setProjectCover(cover, project.cover);
+      intro.appendChild(cover);
+    }
+    entry.appendChild(intro);
     for (var j = 0; j < project.topics.length; j++) {
       add(entry, 'h3', project.topics[j][0]);
       add(entry, 'p', project.topics[j][1]);
-      if (project.topics[j][2]) appendCoverArt(entry, project.topics[j][2]);
+      appendGalleryShots(entry, project.topics[j][2]);
     }
     fallback.appendChild(entry);
   }
@@ -240,9 +282,10 @@ function openProject(index) {
   const project = projects[index];
   byId('title').textContent = project.name;
   byId('copy').textContent = project.copy;
+  setProjectCover(byId('projectCover'), project.cover);
   const topics = byId('topics');
   topics.textContent = '';
-  for (const [title, copy, cover] of project.topics) {
+  for (const [title, copy, shots] of project.topics) {
     const section = document.createElement('section');
     section.className = 'topic';
     const heading = document.createElement('h3');
@@ -250,7 +293,7 @@ function openProject(index) {
     const paragraph = document.createElement('p');
     paragraph.textContent = copy;
     section.append(heading, paragraph);
-    if (cover) appendCoverArt(section, cover);
+    appendGalleryShots(section, shots);
     topics.append(section);
   }
   panel.hidden = false;
