@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #fff0ef;
+  background: #0c090a;
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+main { max-width: 70rem; margin: auto; padding: 2rem 1.25rem 5rem; }
+a { color: #ffaaa6; text-underline-offset: .25em; }
+a:focus-visible { outline: 2px solid #ffaaa6; outline-offset: .35em; }
+header {
+  margin-top: 2.5rem;
+  padding: 2.5rem 0 3rem;
+  border-top: 1px solid #76312d;
+  border-bottom: 1px solid #76312d;
+  background: radial-gradient(ellipse at 28% 0%, #2d0d10, transparent 65%);
+}
+h1 { margin: .3em 0; font-size: 3rem; font-size: clamp(2.6rem, 8vw, 6.5rem); line-height: .99; letter-spacing: -.06em; }
+h2 { margin: .35em 0; font-size: 2rem; line-height: 1.15; }
+header p:last-child { max-width: 55ch; }
+article { padding-top: 2.5rem; }
+.study-note { margin: .45rem 0 0; color: #edd0ce; font-size: .875rem; font-style: italic; }
+.collections { padding-left: 1.25rem; }
+.collections li + li { margin-top: .5rem; }
+.collection-section { margin-top: 2rem; }
+.renders { display: grid; gap: 1rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.renders figure { margin: 0; }
+.renders a { display: block; border: 1px solid #65322f; }
+.renders img { display: block; width: 100%; height: auto; }
+.renders figcaption { margin-top: .5rem; color: #edd0ce; }
+@media (min-width: 48rem) {
+  .renders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
