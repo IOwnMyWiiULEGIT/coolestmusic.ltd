@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0c090a">
+  <title>Technical Studies | Project Unveil</title>
+  <link rel="stylesheet" href="../gallery.css">
+  <link rel="stylesheet" href="studies.css">
+  <script src="pursuit.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Gallery navigation">
+      <a href="../">Back to Project Unveil</a> · <a href="../phantom-vector/">Phantom Vector</a>
+    </nav>
+    <header><h1>Technical Studies</h1></header>
+
+    <section class="technical-study" aria-labelledby="transformation-title">
+      <h2 id="transformation-title">TS-001 · Vehicle Transformation</h2>
+      <figure>
+        <svg class="diagram" viewBox="0 0 640 260" role="img" aria-labelledby="transformation-label">
+          <title id="transformation-label">Three side profiles show the PV 86-y moving from wheels to hover</title>
+          <g class="guide">
+            <path d="M24 185H616M216 72v130M424 72v130"/>
+          </g>
+          <g class="outline">
+            <path d="M30 165v-13l26-9 34-27h42l26 19 36 13 9 17H30zM64 143l31-21h35l23 18"/>
+            <circle cx="70" cy="165" r="14" class="solid"/>
+            <circle cx="165" cy="165" r="14" class="solid"/>
+            <path d="M234 151v-12l25-11 34-22h42l26 19 36 11 9 15H234zM272 127l25-15h35l20 14"/>
+            <path d="M260 153l9 16h21l10-16m45 0 9 16h21l10-16"/>
+            <path d="M442 133v-12l25-11 34-22h42l26 19 36 11 9 15H442zM480 109l25-15h35l20 14"/>
+            <path d="M459 134l16 14h106l16-14m-107 21-5 14m35-14v14m31-14 5 14"/>
+          </g>
+          <g class="labels" text-anchor="middle">
+            <text x="112" y="224">Street</text>
+            <text x="320" y="224">Transition</text>
+            <text x="529" y="224">Hover</text>
+          </g>
+        </svg>
+        <figcaption>Three side profiles trace the PV 86-y from street stance to hover stance.</figcaption>
+      </figure>
+    </section>
+
+    <section class="technical-study" aria-labelledby="impacts-title">
+      <h2 id="impacts-title">TS-002 · Cascading Projectile Impacts</h2>
+      <figure>
+        <svg class="diagram" viewBox="0 0 640 320" role="img" aria-labelledby="impacts-label">
+          <title id="impacts-label">A helicopter hangs above a perspective roadway as impact rings grow toward the foreground PV 86-y</title>
+          <g class="guide">
+            <path d="M307 106 24 297M333 106l283 191M318 106v191M89 253h462M173 195h294M235 153h170"/>
+          </g>
+          <g class="outline">
+            <path d="M253 48h128m-64 0v13m-49 19 27-2 11-16h31l23 18-9 14h-46l-12-9-25 1zM305 100h49"/>
+            <ellipse cx="332" cy="125" rx="8" ry="3"/>
+            <ellipse cx="353" cy="148" rx="14" ry="5"/>
+            <ellipse cx="389" cy="182" rx="23" ry="8"/>
+            <ellipse cx="437" cy="227" rx="39" ry="12"/>
+            <ellipse cx="510" cy="282" rx="59" ry="18"/>
+            <path class="solid" d="M169 285l16-15 25-6 15-17h31l16 17 26 6 15 15v11H169z"/>
+            <path d="M214 267l15-14h23l15 14m-77 17h20m62 0h20"/>
+          </g>
+        </svg>
+        <figcaption>The impact rings grow and spread apart as they approach the foreground.</figcaption>
+      </figure>
+    </section>
+
+    <section class="technical-study" aria-labelledby="pursuit-title">
+      <h2 id="pursuit-title">TS-003 · Evasive Pursuit</h2>
+      <figure>
+        <svg class="diagram" viewBox="0 0 640 320" role="img" aria-labelledby="pursuit-label">
+          <title id="pursuit-label">An interactive roadway study showing the advancing impact sequence and the player's lateral position</title>
+          <g class="guide">
+            <path d="M306 55 35 297M334 55l271 242M315 55 220 297M325 55l95 242M90 248h460M148 197h344M206 145h228M261 96h118"/>
+          </g>
+          <g id="pursuit-impacts" class="outline">
+            <ellipse cx="328" cy="96" rx="8" ry="3"/>
+            <ellipse cx="348" cy="131" rx="15" ry="5"/>
+            <ellipse cx="371" cy="169" rx="25" ry="8"/>
+            <ellipse cx="404" cy="213" rx="37" ry="12" visibility="hidden"/>
+            <ellipse cx="446" cy="268" rx="53" ry="17" visibility="hidden"/>
+          </g>
+          <g id="pursuit-vehicle" class="outline" transform="translate(320 273)">
+            <path class="solid" d="M-49 10l10-13 17-4 11-13h22L22-7l17 4 10 13v9h-98z"/>
+            <path d="M-17-6l9-9H8l9 9M-37 9h15m44 0h15"/>
+          </g>
+        </svg>
+        <figcaption>Advance the impact sequence and slide the PV 86-y sideways to test the scene’s readability.</figcaption>
+      </figure>
+      <div class="pursuit-controls" id="pursuit-controls" hidden>
+        <label for="impact-progress">Attack progression
+          <input id="impact-progress" type="range" min="0" max="5" value="3">
+        </label>
+        <label for="vehicle-position">Vehicle position
+          <input id="vehicle-position" type="range" min="-170" max="170" value="0" step="5">
+        </label>
+      </div>
+    </section>
+
+    <section class="technical-study" id="vector-strafe-mode" aria-labelledby="strafe-title">
+      <h2 id="strafe-title">TS-004 · Vector Strafe Mode</h2>
+      <figure>
+        <svg class="diagram" viewBox="0 0 640 300" role="img" aria-labelledby="strafe-label">
+          <title id="strafe-label">An overhead vehicle keeps pointing forward as it translates left or right</title>
+          <defs>
+            <path id="strafe-car" d="M0-45l21 19 8 42-11 23h-36L-29 16l8-42zM-14 4l5-18H9l5 18z"/>
+            <marker id="strafe-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+              <path d="m0 0 10 5-10 5z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g class="guide">
+            <path d="M68 166h504M320 77v158"/>
+            <use href="#strafe-car" transform="translate(136 166)"/>
+            <use href="#strafe-car" transform="translate(504 166)"/>
+          </g>
+          <g class="outline">
+            <use href="#strafe-car" transform="translate(320 166)"/>
+            <path d="M320 113V77" marker-end="url(#strafe-arrow)"/>
+            <path d="M280 166h-98" marker-end="url(#strafe-arrow)"/>
+            <path d="M360 166h98" marker-end="url(#strafe-arrow)"/>
+          </g>
+          <g class="labels" text-anchor="middle">
+            <text x="320" y="58">Forward heading</text>
+            <text x="136" y="248">Strafe left</text>
+            <text x="504" y="248">Strafe right</text>
+          </g>
+        </svg>
+        <figcaption>The PV 86-y travels sideways while keeping its nose pointed forward.</figcaption>
+      </figure>
+      <figure class="study-render">
+        <a href="../phantom-vector/street-to-strafe-mode.webp">
+          <img src="../phantom-vector/street-to-strafe-mode.webp" width="1536" height="1024" loading="lazy" alt="Red concept sheet showing the Phantom Vector in street configuration and Vector Strafe Mode.">
+        </a>
+        <figcaption>Street to Vector Strafe Mode · AI image inspiration</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>
