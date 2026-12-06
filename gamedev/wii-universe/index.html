@@ -23,12 +23,16 @@ footer .action{padding:7px 12px}
 .field:active{cursor:grabbing}
 .orb{position:absolute;width:var(--diameter);height:var(--diameter);border-radius:50%;border:1px solid #a3e8ff;background:radial-gradient(circle at 28% 20%,#d2f8ff 0%,var(--glow) 12%,#17405c 46%,#07182c 86%);box-shadow:0 0 24px #66cfff55,inset 0 -5px 15px #87deff66;display:grid;place-content:center;gap:3px;text-align:center;text-shadow:0 1px 4px #000,0 1px 5px #000;font-size:.875rem;font-weight:650;transform-origin:center;padding:5px}
 .orb b{font-size:1.45rem}.orb:focus-visible,.action:focus-visible{outline:3px solid white;outline-offset:4px}
+.panel-backdrop{position:absolute;inset:0;z-index:999;cursor:pointer}
 .panel{position:absolute;z-index:1000;bottom:16px;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,34rem);padding:18px;border:1px solid #70bedc;border-radius:18px;background:#0b2034f5;box-shadow:0 0 50px #061321}
 .panel{max-height:calc(100% - 32px);overflow:auto}
 .panel h2,.panel h3,.panel p{margin:0 0 8px}
 .panel h3{font-size:1rem;color:#a4e3fa}
 .topic{padding:12px 0;border-top:1px solid #78c6e955}
 .topic p:last-child{margin-bottom:0}
+.cover-art{max-width:240px;margin:12px auto 0}
+.cover-art img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:8px}
+.cover-art figcaption{margin-top:6px;text-align:center;font-size:.875rem;color:#c5e9f6}
 .panel .action{margin-top:10px}
 .orb-label{max-width:calc(var(--diameter)*.78);line-height:1.08;font-size:clamp(.72rem,calc(var(--diameter)*.145),.92rem)}
 #fallback{max-width:36rem;margin:0 auto;padding:12px 18px}
@@ -49,7 +53,8 @@ footer .action{padding:7px 12px}
 <header><div><small>WII UNIVERSE</small><h2>Project Plaza</h2></div><a class="action" href="../">Game Development</a></header>
 <div class="field" id="field" aria-label="Wii Universe topics"><div id="fallback"><p>Explore Wii Universe topics below, or open <a class="classic" href="../../lab/plaza/">Classic Plaza</a>.</p></div></div>
 <footer><span id="orbitHint" hidden>Drag to spin · Tap to explore</span><a class="classic" href="../../lab/plaza/">Classic Plaza</a><button class="action" id="orbitToggle" hidden>Pause orbit</button></footer>
-<section class="panel" id="panel" aria-labelledby="title" hidden>
+<div class="panel-backdrop" id="panelBackdrop" aria-hidden="true" hidden></div>
+<section class="panel" id="panel" aria-labelledby="title" tabindex="-1" hidden>
 <h2 id="title"></h2><p id="copy"></p><div id="topics"></div><button class="action" id="back">Back to Plaza</button>
 </section>
 </section>
@@ -72,7 +77,12 @@ footer .action{padding:7px 12px}
       ],
       [
         "Gallery",
-        "A space for screenshots from the build and alternate jewel-case covers."
+        "A space for screenshots from the build and alternate jewel-case covers.",
+        {
+          "src": "wii-chii-u-cover-concept.jpg",
+          "alt": "Wii Chii U box cover with a blue case and a glowing ring in a surround-sound room",
+          "caption": "Wii Chii U cover concept"
+        }
       ]
     ]
   },
@@ -143,6 +153,19 @@ footer .action{padding:7px 12px}
 ]
 </script>
 <script>
+function appendCoverArt(parent, cover) {
+  var figure = document.createElement('figure');
+  figure.className = 'cover-art';
+  var image = document.createElement('img');
+  image.alt = cover.alt;
+  image.src = cover.src;
+  var caption = document.createElement('figcaption');
+  caption.textContent = cover.caption;
+  figure.appendChild(image);
+  figure.appendChild(caption);
+  parent.appendChild(figure);
+}
+
 (function () {
   var data = JSON.parse(document.getElementById('project-data').textContent);
   var fallback = document.getElementById('fallback');
@@ -159,6 +182,7 @@ footer .action{padding:7px 12px}
     for (var j = 0; j < project.topics.length; j++) {
       add(entry, 'h3', project.topics[j][0]);
       add(entry, 'p', project.topics[j][1]);
+      if (project.topics[j][2]) appendCoverArt(entry, project.topics[j][2]);
     }
     fallback.appendChild(entry);
   }
@@ -170,6 +194,7 @@ const byId = id => document.getElementById(id);
 const field = byId('field');
 const plaza = byId('plaza');
 const panel = byId('panel'), canvas = byId('world');
+const panelBackdrop = byId('panelBackdrop');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let yaw = .18, tilt = .48, velocity = 0, active = -1, focusAmount = 0;
 let pointer = null, last = 0;
@@ -217,8 +242,7 @@ function openProject(index) {
   byId('copy').textContent = project.copy;
   const topics = byId('topics');
   topics.textContent = '';
-  panel.scrollTop = 0;
-  for (const [title, copy] of project.topics) {
+  for (const [title, copy, cover] of project.topics) {
     const section = document.createElement('section');
     section.className = 'topic';
     const heading = document.createElement('h3');
@@ -226,20 +250,25 @@ function openProject(index) {
     const paragraph = document.createElement('p');
     paragraph.textContent = copy;
     section.append(heading, paragraph);
+    if (cover) appendCoverArt(section, cover);
     topics.append(section);
   }
   panel.hidden = false;
+  panelBackdrop.hidden = false;
   orbs.forEach(button => { button.disabled = true; });
-  byId('back').focus();
+  panel.focus();
+  panel.scrollTop = 0;
 }
 function closeProject() {
   const selected = active;
   active = -1;
   panel.hidden = true;
+  panelBackdrop.hidden = true;
   orbs.forEach(button => { button.disabled = false; });
   if (selected >= 0) orbs[selected].focus();
 }
 byId('back').onclick = closeProject;
+panelBackdrop.onclick = closeProject;
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && active >= 0) closeProject();
 });
