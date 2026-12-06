@@ -33,9 +33,17 @@ footer .action{padding:7px 12px}
 .project-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:8px}
 .project-intro p:last-child{margin-bottom:0}
 .project-cover{display:block;flex:none;width:56px;height:84px;object-fit:cover;border-radius:5px}
+.image-link{display:block;flex:none;border-radius:5px;cursor:zoom-in}
+.image-link:focus-visible{outline:3px solid white;outline-offset:4px}
 .gallery-shot{margin:12px 0 0}
 .gallery-shot img{display:block;width:100%;height:auto;border-radius:8px}
 .gallery-shot figcaption{margin-top:6px;font-size:.875rem;color:#c5e9f6}
+.image-viewer{display:none;position:fixed;inset:0;box-sizing:border-box;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:70px 16px 16px;border:0;background:transparent;color:inherit}
+.image-viewer[open]{display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center}
+.image-viewer::backdrop{background:#061321ed}
+.image-viewer img{display:block;max-width:100%;max-height:calc(100vh - 86px);max-height:calc(100dvh - 86px);border-radius:8px;object-fit:contain}
+.image-viewer img.is-cover{width:min(420px,100%,calc(66.667vh - 58px));width:min(420px,100%,calc(66.667dvh - 58px));aspect-ratio:2/3;object-fit:cover}
+.image-viewer .action{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}
 .panel .action{margin-top:10px}
 .orb-label{max-width:calc(var(--diameter)*.78);line-height:1.08;font-size:clamp(.72rem,calc(var(--diameter)*.145),.92rem)}
 #fallback{max-width:36rem;margin:0 auto;padding:12px 18px}
@@ -58,11 +66,15 @@ footer .action{padding:7px 12px}
 <footer><span id="orbitHint" hidden>Drag to spin · Tap to explore</span><a class="classic" href="../../lab/plaza/">Classic Plaza</a><button class="action" id="orbitToggle" hidden>Pause orbit</button></footer>
 <div class="panel-backdrop" id="panelBackdrop" aria-hidden="true" hidden></div>
 <section class="panel" id="panel" aria-labelledby="title" tabindex="-1" hidden>
-<div class="project-intro"><div><h2 id="title"></h2><p id="copy"></p></div><img class="project-cover" id="projectCover" alt="" hidden></div>
+<div class="project-intro"><div><h2 id="title"></h2><p id="copy"></p></div><a class="image-link" id="projectCover" hidden><img class="project-cover" alt=""></a></div>
 <div id="topics"></div><button class="action" id="back">Back to Plaza</button>
 </section>
 </section>
 </main>
+<dialog class="image-viewer" id="imageViewer" aria-label="Enlarged image">
+<button class="action" id="closeImage" autofocus>Close image</button>
+<img id="enlargedImage" alt="">
+</dialog>
 <script type="application/json" id="project-data">
 [
   {
@@ -172,12 +184,38 @@ footer .action{padding:7px 12px}
 ]
 </script>
 <script>
-function setProjectCover(image, cover) {
-  image.hidden = !cover;
-  if (!cover) return;
-  image.alt = cover.alt;
-  image.src = cover.src;
+var imageViewer = document.getElementById('imageViewer');
+var enlargedImage = document.getElementById('enlargedImage');
+
+function openImage(event) {
+  if (typeof imageViewer.showModal !== 'function' ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  var image = this.firstElementChild;
+  enlargedImage.className = image.className === 'project-cover' ? 'is-cover' : '';
+  enlargedImage.alt = image.alt;
+  enlargedImage.src = this.href;
+  imageViewer.showModal();
 }
+
+function setImageLink(link, image, art) {
+  image.alt = art.alt;
+  image.src = art.src;
+  link.href = art.src;
+  link.setAttribute('aria-label', 'Enlarge image: ' + art.alt);
+  link.onclick = openImage;
+}
+
+function setProjectCover(link, cover) {
+  link.hidden = !cover;
+  if (!cover) return;
+  setImageLink(link, link.firstElementChild, cover);
+}
+
+document.getElementById('closeImage').onclick = function () { imageViewer.close(); };
+imageViewer.onclick = function (event) {
+  if (event.target === imageViewer) imageViewer.close();
+};
 
 function appendGalleryShots(parent, shots) {
   if (!shots) return;
@@ -185,15 +223,17 @@ function appendGalleryShots(parent, shots) {
     var shot = shots[i];
     var figure = document.createElement('figure');
     figure.className = 'gallery-shot';
+    var link = document.createElement('a');
+    link.className = 'image-link';
     var image = document.createElement('img');
-    image.alt = shot.alt;
     image.width = shot.width;
     image.height = shot.height;
     image.loading = 'lazy';
-    image.src = shot.src;
+    setImageLink(link, image, shot);
+    link.appendChild(image);
     var caption = document.createElement('figcaption');
     caption.textContent = shot.caption;
-    figure.appendChild(image);
+    figure.appendChild(link);
     figure.appendChild(caption);
     parent.appendChild(figure);
   }
@@ -215,10 +255,13 @@ function appendGalleryShots(parent, shots) {
     intro.className = 'project-intro';
     add(intro, 'p', project.copy);
     if (project.cover) {
+      var coverLink = document.createElement('a');
+      coverLink.className = 'image-link';
       var cover = document.createElement('img');
       cover.className = 'project-cover';
-      setProjectCover(cover, project.cover);
-      intro.appendChild(cover);
+      coverLink.appendChild(cover);
+      setProjectCover(coverLink, project.cover);
+      intro.appendChild(coverLink);
     }
     entry.appendChild(intro);
     for (var j = 0; j < project.topics.length; j++) {
@@ -313,7 +356,7 @@ function closeProject() {
 byId('back').onclick = closeProject;
 panelBackdrop.onclick = closeProject;
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && active >= 0) closeProject();
+  if (event.key === 'Escape' && !imageViewer.open && active >= 0) closeProject();
 });
 
 field.onpointerdown = event => {
