@@ -61,9 +61,8 @@
   line-height: 1.5;
 }
 
-/* Each band rises 30px over 52px, for a 30-degree bend. */
+/* Ease each band from horizontal into the 30-degree rise. */
 .vcs-stripe {
-  --bend-width: 52px;
   display: block;
   position: relative;
   height: 48px;
@@ -81,8 +80,23 @@
   inset: var(--band-top) 0 0;
   background: var(--band-color);
   clip-path: polygon(
-    0 30px, calc(100% - var(--bend-width)) 30px, 100% 0,
-    100% 6px, calc(100% - var(--bend-width)) 36px, 0 36px
+    0 30px, calc(100% - 80px) 30px, calc(100% - 66px) 29px,
+    calc(100% - 52.5px) 26.25px, calc(100% - 39px) 21.5px,
+    calc(100% - 26px) 15px, 100% 0,
+    100% 6px, calc(100% - 26px) 21px, calc(100% - 39px) 27.5px,
+    calc(100% - 52.5px) 32.25px, calc(100% - 66px) 35px,
+    calc(100% - 80px) 36px, 0 36px
+  );
+  clip-path: shape(
+    from 0 30px,
+    hline to calc(100% - 80px),
+    curve to calc(100% - 26px) 15px with calc(100% - 52px) 30px,
+    line to 100% 0,
+    vline to 6px,
+    line to calc(100% - 26px) 21px,
+    curve to calc(100% - 80px) 36px with calc(100% - 52px) 36px,
+    hline to 0,
+    close
   );
 }
 
@@ -106,7 +120,7 @@
     content: "";
     position: absolute;
     left: 0;
-    bottom: 3px;
+    bottom: 0;
     width: 6px;
     height: 6px;
     border-radius: 50%;
@@ -123,8 +137,12 @@
   @keyframes vcs-signal {
     0% { opacity: 0; left: 4px; }
     12% { opacity: 1; }
-    82% { opacity: 1; left: calc(100% - 55px); transform: translateY(0); }
-    100% { opacity: 0; left: calc(100% - 6px); transform: translateY(-28px); }
+    72% { opacity: 1; left: calc(100% - 83px); transform: translateY(0); }
+    78% { left: calc(100% - 69px); transform: translateY(-1px); }
+    84% { left: calc(100% - 55.5px); transform: translateY(-3.75px); }
+    90% { left: calc(100% - 42px); transform: translateY(-8.5px); }
+    95% { opacity: 1; left: calc(100% - 29px); transform: translateY(-15px); }
+    100% { opacity: 0; left: calc(100% - 6px); transform: translateY(-28.25px); }
   }
 }
 
