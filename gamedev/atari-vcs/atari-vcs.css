@@ -80,21 +80,19 @@
   inset: var(--band-top) 0 0;
   background: var(--band-color);
   clip-path: polygon(
-    0 30px, calc(100% - 80px) 30px, calc(100% - 66px) 29px,
-    calc(100% - 52.5px) 26.25px, calc(100% - 39px) 21.5px,
-    calc(100% - 26px) 15px, 100% 0,
-    100% 6px, calc(100% - 26px) 21px, calc(100% - 39px) 27.5px,
-    calc(100% - 52.5px) 32.25px, calc(100% - 66px) 35px,
-    calc(100% - 80px) 36px, 0 36px
+    0 30px, calc(100% - 120px) 30px, calc(100% - 87px) 28.125px,
+    calc(100% - 56px) 22.5px, calc(100% - 27px) 13.125px,
+    calc(100% - 13.25px) 7.031px, 100% 0,
+    100% 6px, calc(100% - 13.25px) 13.031px, calc(100% - 27px) 19.125px,
+    calc(100% - 56px) 28.5px, calc(100% - 87px) 34.125px,
+    calc(100% - 120px) 36px, 0 36px
   );
   clip-path: shape(
     from 0 30px,
-    hline to calc(100% - 80px),
-    curve to calc(100% - 26px) 15px with calc(100% - 52px) 30px,
-    line to 100% 0,
+    hline to calc(100% - 120px),
+    curve to 100% 0 with calc(100% - 52px) 30px,
     vline to 6px,
-    line to calc(100% - 26px) 21px,
-    curve to calc(100% - 80px) 36px with calc(100% - 52px) 36px,
+    curve to calc(100% - 120px) 36px with calc(100% - 52px) 36px,
     hline to 0,
     close
   );
@@ -137,11 +135,11 @@
   @keyframes vcs-signal {
     0% { opacity: 0; left: 4px; }
     12% { opacity: 1; }
-    72% { opacity: 1; left: calc(100% - 83px); transform: translateY(0); }
-    78% { left: calc(100% - 69px); transform: translateY(-1px); }
-    84% { left: calc(100% - 55.5px); transform: translateY(-3.75px); }
-    90% { left: calc(100% - 42px); transform: translateY(-8.5px); }
-    95% { opacity: 1; left: calc(100% - 29px); transform: translateY(-15px); }
+    62% { opacity: 1; left: calc(100% - 123px); transform: translateY(0); }
+    73% { left: calc(100% - 90px); transform: translateY(-1.875px); }
+    83% { left: calc(100% - 59px); transform: translateY(-7.5px); }
+    92% { left: calc(100% - 30px); transform: translateY(-16.875px); }
+    96% { opacity: 1; left: calc(100% - 16.25px); transform: translateY(-22.969px); }
     100% { opacity: 0; left: calc(100% - 6px); transform: translateY(-28.25px); }
   }
 }
