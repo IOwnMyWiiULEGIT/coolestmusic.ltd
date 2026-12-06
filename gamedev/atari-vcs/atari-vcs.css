@@ -1,0 +1,183 @@
+@font-face {
+  font-family: Michroma;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("michroma-latin.woff2") format("woff2");
+}
+
+.vcs-card,
+.vcs-page {
+  --vcs-charcoal: #171614;
+  --vcs-ivory: #f2e7d7;
+  --vcs-brick: #a44432;
+  --vcs-walnut: #795033;
+  --vcs-gold: #c99a2e;
+  --vcs-border: #665444;
+  color: var(--vcs-ivory);
+  background-color: var(--vcs-charcoal);
+}
+
+.vcs-display {
+  font-family: Michroma, "Trebuchet MS", sans-serif;
+  font-weight: 400;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+.vcs-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin-top: 16px;
+  padding: 24px 24px 54px;
+  border: 1px solid var(--vcs-border);
+  border-radius: 10px;
+  text-align: left;
+}
+
+.vcs-card:hover,
+.vcs-card:focus {
+  border-color: var(--vcs-gold);
+  text-decoration: none;
+}
+
+.vcs-card:focus-visible,
+.vcs-page a:focus-visible {
+  outline: 2px solid var(--vcs-ivory);
+  outline-offset: 4px;
+}
+
+.vcs-card-title {
+  display: block;
+  font-size: 1.35rem;
+}
+
+.vcs-card-tagline {
+  display: block;
+  margin-top: 8px;
+  color: #deceba;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+/* Each band rises 30px over 52px, for a 30-degree bend. */
+.vcs-stripe {
+  --bend-width: 52px;
+  display: block;
+  position: relative;
+  height: 48px;
+  pointer-events: none;
+}
+
+.vcs-card .vcs-stripe {
+  position: absolute;
+  inset: auto 0 0;
+}
+
+.vcs-stripe > span {
+  display: block;
+  position: absolute;
+  inset: var(--band-top) 0 0;
+  background: var(--band-color);
+  clip-path: polygon(
+    0 30px, calc(100% - var(--bend-width)) 30px, 100% 0,
+    100% 6px, calc(100% - var(--bend-width)) 36px, 0 36px
+  );
+}
+
+.vcs-stripe > span:nth-child(1) {
+  --band-top: 0px;
+  --band-color: var(--vcs-brick);
+}
+
+.vcs-stripe > span:nth-child(2) {
+  --band-top: 6px;
+  --band-color: var(--vcs-walnut);
+}
+
+.vcs-stripe > span:nth-child(3) {
+  --band-top: 12px;
+  --band-color: var(--vcs-gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vcs-card .vcs-stripe::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--vcs-ivory);
+    box-shadow: 0 0 9px var(--vcs-ivory);
+    opacity: 0;
+  }
+
+  .vcs-card:hover .vcs-stripe::after,
+  .vcs-card:focus-visible .vcs-stripe::after {
+    animation: vcs-signal 950ms linear;
+  }
+
+  @keyframes vcs-signal {
+    0% { opacity: 0; left: 4px; }
+    12% { opacity: 1; }
+    82% { opacity: 1; left: calc(100% - 55px); transform: translateY(0); }
+    100% { opacity: 0; left: calc(100% - 6px); transform: translateY(-28px); }
+  }
+}
+
+.vcs-page {
+  margin: 0;
+  min-height: 100vh;
+  background-image: radial-gradient(ellipse at top right, #302219, transparent 60%);
+  font: 1rem/1.65 Helvetica, Arial, sans-serif;
+}
+
+.vcs-layout {
+  width: min(58rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+}
+
+.vcs-page a {
+  color: #ecc875;
+  text-underline-offset: .2em;
+}
+
+.vcs-back {
+  display: inline-block;
+  margin-bottom: 2rem;
+}
+
+.vcs-hero {
+  overflow: hidden;
+  border: 1px solid var(--vcs-border);
+  border-radius: 10px;
+  background: linear-gradient(125deg, #211c17, var(--vcs-charcoal) 70%);
+}
+
+.vcs-hero h1 {
+  margin: 0;
+  padding: clamp(1.25rem, 6vw, 3.75rem) clamp(1rem, 5vw, 3rem) .5rem;
+  font-size: clamp(1.7rem, 7vw, 4.6rem);
+  line-height: 1.2;
+}
+
+.vcs-tagline {
+  margin: 0;
+  padding: 0 clamp(1rem, 5vw, 3rem) clamp(1.25rem, 5vw, 2.75rem);
+  color: #deceba;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+}
+
+.vcs-experiment {
+  max-width: 39rem;
+  margin-top: 2.75rem;
+}
+
+.vcs-experiment h2 {
+  margin: 0 0 .75rem;
+  font-size: 1.35rem;
+}
