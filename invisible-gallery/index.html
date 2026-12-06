@@ -6,43 +6,7 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0c090a">
   <title>Invisible Gallery | Virtual Boy Development</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: #fff0ef;
-      background: #0c090a;
-      font: 1rem/1.6 system-ui, sans-serif;
-    }
-    main { max-width: 70rem; margin: auto; padding: 2rem 1.25rem 5rem; }
-    a { color: #ffaaa6; text-underline-offset: .25em; }
-    a:focus-visible { outline: 2px solid #ffaaa6; outline-offset: .35em; }
-    header {
-      margin-top: 2.5rem;
-      padding: 2.5rem 0 3rem;
-      border-top: 1px solid #76312d;
-      border-bottom: 1px solid #76312d;
-      background: radial-gradient(ellipse at 28% 0%, #2d0d10, transparent 65%);
-    }
-    h1 { margin: .3em 0; font-size: 3rem; font-size: clamp(2.6rem, 8vw, 6.5rem); line-height: .99; letter-spacing: -.06em; }
-    h2 { margin: .35em 0; font-size: 2rem; line-height: 1.15; }
-    header p:last-child, article > p { max-width: 55ch; }
-    article { padding-top: 2.5rem; }
-    .study-note { margin: .45rem 0 0; color: #edd0ce; font-size: .875rem; font-style: italic; }
-    .stages { display: grid; gap: 1rem; margin-top: 1.5rem; }
-    .stage { padding: 1.25rem; border: 1px solid #65322f; background: #1b1012; }
-    .stage h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
-    .stage p { margin: 0; color: #edd0ce; }
-    figure { margin: 1rem 0 0; }
-    figure img { display: block; max-width: 100%; height: auto; }
-    figcaption { margin-top: .5rem; color: #edd0ce; }
-    .concept-stage { grid-column: 1 / -1; }
-    .concept-images { display: grid; gap: 1rem; }
-    .concept-images img { width: 100%; }
-    @media (min-width: 48rem) {
-      .stages, .concept-images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-  </style>
+  <link rel="stylesheet" href="gallery.css">
 </head>
 <body>
   <main>
@@ -56,51 +20,10 @@
     <article aria-labelledby="study-title">
       <h2 id="study-title">Project Unveil</h2>
       <p class="study-note">Seeing things you’re not supposed to see</p>
-      <p><a href="yo0oo0oy/">YO0oo0OY</a></p>
-      <div class="stages">
-        <section class="stage concept-stage">
-          <h3>AI concept</h3>
-          <div class="concept-images">
-            <figure>
-              <a href="project-unveil-commando.webp">
-                <img src="project-unveil-commando.webp" width="1672" height="941" alt="A lone commando in a bandolier approaches the eight-eyed colossus along an elevated red roadway.">
-              </a>
-              <figcaption>Ground approach</figcaption>
-            </figure>
-            <figure>
-              <a href="project-unveil-cockpit.webp">
-                <img src="project-unveil-cockpit.webp" width="1672" height="941" alt="Through the canopy of a banking fighter, the same colossus towers over the road and industrial city.">
-              </a>
-              <figcaption>Cockpit view · <a href="#fighter-studies">Fighter studies</a></figcaption>
-            </figure>
-          </div>
-        </section>
-        <section class="stage concept-stage" id="fighter-studies" aria-labelledby="fighter-title">
-          <h3 id="fighter-title">Fighter studies</h3>
-          <div class="concept-images">
-            <figure>
-              <a href="fighter-wireframe.webp">
-                <img src="fighter-wireframe.webp" width="1448" height="1086" loading="lazy" alt="Red wireframe concept of the stealth fighter, viewed from above with its angular wings, cockpit, and twin tails visible.">
-              </a>
-              <figcaption>Stealth fighter wireframe</figcaption>
-            </figure>
-            <figure>
-              <a href="fighter-sprite-study.webp">
-                <img src="fighter-sprite-study.webp" width="1448" height="1086" loading="lazy" alt="Concept sheet comparing the fighter wireframe with pixel-art treatments, close-up details, and example rotation frames.">
-              </a>
-              <figcaption>Virtual Boy sprite study</figcaption>
-            </figure>
-          </div>
-        </section>
-        <section class="stage">
-          <h3>Hand redraw</h3>
-          <p>The same scene, traced back to the shapes that stay with you.</p>
-        </section>
-        <section class="stage">
-          <h3>Virtual Boy pixel study</h3>
-          <p>Reduce the scene to four values and see what still reads.</p>
-        </section>
-      </div>
+      <ul class="collections">
+        <li><a href="yo0oo0oy/">YO0oo0OY</a></li>
+        <li><a id="fighter-studies" href="bloodline/">-0° Bloodline</a></li>
+      </ul>
     </article>
   </main>
 </body>
