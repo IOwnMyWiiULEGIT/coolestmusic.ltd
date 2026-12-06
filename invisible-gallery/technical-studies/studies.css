@@ -10,6 +10,3 @@
 .pursuit-controls label { flex: 1 1 15rem; }
 .pursuit-controls input { display: block; width: 100%; accent-color: #ff645c; }
 .pursuit-controls input:focus-visible { outline: 2px solid #ffaaa6; outline-offset: .25rem; }
-.technical-study .study-render { margin-top: 2rem; }
-.study-render a { display: block; border: 1px solid #65322f; }
-.study-render img { display: block; width: 100%; height: auto; }
