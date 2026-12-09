@@ -130,6 +130,72 @@
         <figcaption>The PV 86-y travels sideways while keeping its nose pointed forward.</figcaption>
       </figure>
     </section>
+
+    <section class="technical-study" id="od-95" aria-labelledby="od95-title">
+      <h2 id="od95-title">TS-005 · OD-95 — Predictive Interception</h2>
+      <figure>
+        <svg class="diagram" viewBox="0 0 340 250" role="img" aria-label="Comparison of direct pursuit and predictive interception">
+          <defs><marker id="od-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#ff3030"/></marker></defs>
+          <path d="M40 30V222M80 30V222M120 30V222M160 30V222M200 30V222M240 30V222M280 30V222M320 30V222M15 40H325M15 80H325M15 120H325M15 160H325M15 200H325" stroke="#230808" stroke-width=".6" fill="none"/>
+          <g fill="none" marker-end="url(#od-arrow)">
+            <path d="M75 65H260" stroke="#e03030" stroke-dasharray="5 5"/>
+            <path d="M70 200Q80 135 78 78" stroke="#9b2525" stroke-dasharray="4 5"/>
+            <path d="M70 200L260 65" stroke="#ff3535" stroke-width="1.8"/>
+          </g>
+          <g transform="translate(75 65)"><path d="M-12-6L12 0-12 6-6 0Z" stroke="#ff3030" fill="#420000"/></g>
+          <g transform="translate(70 200) rotate(45)"><path d="M-8-16H8L13-8V14H-13V-8Z" fill="#250000" stroke="#ff3030"/><path d="M-19-13h7v11h-7zM12-13h7v11h-7zM-19 4h7v11h-7zM12 4h7v11h-7z" fill="#420000" stroke="#e03030"/><path d="M-7 12H7" stroke="#ff3030" stroke-width="3"/></g>
+          <g stroke="#ff3030" fill="none"><circle cx="260" cy="65" r="15"/><circle cx="260" cy="65" r="7"/><path d="M240 65H280M260 45V85" stroke-width=".7"/></g>
+          <g fill="#ff3030" font-family="monospace" font-size="9">
+            <text x="12" y="17">PV 86-y // INTERCEPTION STUDY</text>
+            <text x="75" y="48" text-anchor="middle">TARGET</text>
+            <text x="260" y="38" text-anchor="middle" font-size="8">INTERCEPT POINT</text>
+            <text x="20" y="123" fill="#ad4040">PURSUIT</text><text x="20" y="134" fill="#ad4040">PATH</text>
+            <text x="171" y="148" transform="rotate(-35 171 148)">INTERCEPTION VECTOR</text>
+            <text x="70" y="234" text-anchor="middle">PV 86-y</text>
+          </g>
+        </svg>
+        <figcaption>OD-95 draws inspiration from dragonfly interception behavior. Conceptual comparison of pursuit and predicted interception.</figcaption>
+      </figure>
+    </section>
+    <section class="technical-study" id="od-95-interactive" aria-labelledby="od95-motion-title">
+      <h2 id="od95-motion-title">TS-006 · OD-95 — Interactive Interception Study</h2>
+      <figure>
+        <svg class="diagram" viewBox="0 0 340 215" role="img" aria-label="Two moving objects converge at a projected point">
+          <path d="M40 30V222M80 30V222M120 30V222M160 30V222M200 30V222M240 30V222M280 30V222M320 30V222M15 40H325M15 80H325M15 120H325M15 160H325M15 200H325" stroke="#280909" stroke-width=".6" fill="none"/>
+          <path d="M45 55H295M65 185L295 55" stroke="#852020" stroke-dasharray="4 5" fill="none"/>
+          <path id="od-remaining" d="M132.5 55H295M145.5 139.5L295 55" stroke="#ff3030" stroke-width="1.3" stroke-dasharray="3 4" fill="none"/>
+          <g id="od-target" transform="translate(132.5 55)"><path d="M-12-6L12 0-12 6-6 0Z" stroke="#ff3030" fill="#420000"/></g>
+          <g id="od-car" transform="translate(145.5 139.5) rotate(60)"><path d="M-8-16H8L13-8V14H-13V-8Z" fill="#250000" stroke="#ff3030"/><path d="M-19-13h7v11h-7zM12-13h7v11h-7zM-19 4h7v11h-7zM12 4h7v11h-7z" fill="#420000" stroke="#e03030"/><path d="M-7 12H7" stroke="#ff3030" stroke-width="3"/></g>
+          <g fill="none" stroke="#ff3030"><circle cx="295" cy="55" r="14"/><path d="M275 55H315M295 35V75" stroke-width=".7"/></g>
+          <text x="295" y="25" fill="#ff3030" font-family="monospace" font-size="8" text-anchor="middle">PROJECTED POINT</text>
+          <text id="od-status" x="12" y="205" fill="#b03030" font-family="monospace" font-size="9">PREDICTIVE TRACKING</text>
+        </svg>
+        <figcaption>Illustrative movement experiment using predetermined paths, not a live prediction algorithm.</figcaption>
+      </figure>
+      <div class="pursuit-controls" id="od-controls" hidden>
+        <label for="od-progress">Movement progression <output id="od-value" for="od-progress">35%</output>
+          <input id="od-progress" type="range" min="0" max="100" value="35">
+        </label>
+        <button type="button" id="od-reset">Reset study</button>
+      </div>
+      <script>
+        (function () {
+          var slider = document.getElementById('od-progress');
+          function draw() {
+            var t = Number(slider.value)/100, x = 45+250*t, a = 65+230*t, b = 185-130*t;
+            document.getElementById('od-target').setAttribute('transform','translate('+x+' 55)');
+            document.getElementById('od-car').setAttribute('transform','translate('+a+' '+b+') rotate(60)');
+            document.getElementById('od-remaining').setAttribute('d','M'+x+' 55H295M'+a+' '+b+'L295 55');
+            document.getElementById('od-status').textContent = t===1?'INTERCEPTION COMPLETE':'PREDICTIVE TRACKING';
+            document.getElementById('od-value').textContent = slider.value+'%';
+          }
+          slider.addEventListener('input',draw);
+          document.getElementById('od-reset').addEventListener('click',function(){slider.value=0;draw();});
+          draw();
+          document.getElementById('od-controls').hidden=false;
+        }());
+      </script>
+    </section>
   </main>
 </body>
 </html>
