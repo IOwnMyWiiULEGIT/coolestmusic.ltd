@@ -85,7 +85,7 @@ h2 { font-size: 1.35rem; }
   font-size: 0.78rem;
 }
 
-.displays, .hardware-notes {
+.displays {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem;
@@ -179,12 +179,65 @@ button:disabled {
 
 .notice { margin-top: 1rem; }
 
-.hardware { margin-top: clamp(2rem, 5vw, 3.25rem); }
-.hardware-notes { margin-top: 1rem; }
-.hardware-notes > div { border-top: 1px solid #39364b; padding: 0.85rem 0; }
-.hardware h3 { font-size: 1.04rem; }
-.hardware p { margin-top: 0.5rem; color: #d0ccdf; line-height: 1.6; }
+.build-log {
+  margin-top: clamp(2rem, 5vw, 3.25rem);
+}
+
+.build-log h2 {
+  margin-bottom: 1rem;
+}
+
+.build-log details {
+  border-top: 1px solid #39364b;
+}
+
+.build-log details:last-child {
+  border-bottom: 1px solid #39364b;
+}
+
+.build-log summary {
+  padding: 0.85rem 0.15rem;
+  cursor: pointer;
+}
+
+.build-log summary:hover {
+  color: #e0d2ff;
+}
+
+.build-log summary:focus-visible {
+  outline: 2px solid #e0d2ff;
+  outline-offset: 3px;
+}
+
+.log-topic {
+  font-weight: bold;
+}
+
+.log-headline {
+  display: block;
+  margin: 0.3rem 0 0 1.2rem;
+  color: #c3bfd2;
+  font-size: 0.9rem;
+}
+
+.log-entry {
+  max-width: 43rem;
+  padding: 0 0.3rem 1rem 1.35rem;
+  color: #d0ccdf;
+  line-height: 1.6;
+}
+
+.log-entry time {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #c3bfd2;
+  font-size: 0.85rem;
+}
+
+.log-entry p + p {
+  margin-top: 0.55rem;
+}
 
 @media (max-width: 38rem) {
-  .displays, .hardware-notes { grid-template-columns: minmax(0, 1fr); }
+  .displays { grid-template-columns: minmax(0, 1fr); }
 }

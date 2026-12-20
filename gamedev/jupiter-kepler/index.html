@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Try Jupiter / Kepler, a two-display arcade hardware experiment.">
   <title>Jupiter / Kepler | Game Development</title>
-  <link rel="stylesheet" href="duo.css">
+  <link rel="stylesheet" href="duo.css?v=2">
   <script src="duo.js" defer></script>
 </head>
 <body>
@@ -54,18 +54,40 @@
       <p class="notice" id="display-notice">Enable JavaScript to try the display cues.</p>
     </section>
 
-    <section class="hardware" aria-labelledby="hardware-title">
-      <h2 id="hardware-title">From the bench</h2>
-      <div class="hardware-notes">
-        <div>
-          <h3>Jupiter on the Alpha Clock Five</h3>
-          <p>The physical five-character LED display has run custom firmware and responded to USB serial. Its perimeter animation inspired the attract mode above.</p>
+    <section class="build-log" aria-labelledby="log-title">
+      <h2 id="log-title">Build log</h2>
+
+      <details>
+        <summary>
+          <span class="log-topic">Hardware updates</span>
+          <span class="log-headline">Jupiter’s brightness test</span>
+        </summary>
+        <div class="log-entry">
+          <time datetime="2026-12-20">December 20, 2026</time>
+          <p>Jupiter’s Alpha Clock Five has run custom firmware and responded to USB serial. In the latest bench test, the display looked stable and bright enough at level 11 on Jupiter 0.5.1. The physical perimeter animation inspired the attract mode above.</p>
         </div>
-        <div>
-          <h3>Kepler and the shared hardware</h3>
-          <p>Kepler is the planned second station. A Raspberry Pi 3 and Kaimana Khameleon breakout board are being explored for the arcade controls and lighting. The shared player and round cues here are ideas you can try in the browser.</p>
+      </details>
+
+      <details>
+        <summary>
+          <span class="log-topic">Build progress</span>
+          <span class="log-headline">From one display to an arcade duo</span>
+        </summary>
+        <div class="log-entry">
+          <p>Kepler is the planned second station. The proposed breakout board would bring together a Raspberry Pi 3, the Kaimana Khameleon, and the Alpha Clock Five. A breadboard prototype is the next step to explore when the hardware work resumes.</p>
+          <p>The browser bench is a place to try ideas for shared player and round cues as the physical setup takes shape.</p>
         </div>
-      </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="log-topic">Reflections</span>
+          <span class="log-headline">The beautiful mess of a first prototype</span>
+        </summary>
+        <div class="log-entry">
+          <p>A tangle of wires on the bench is worth photographing the moment it does what you imagined. Each working stage has a look of its own, and the next revision can erase it. The build log gives those moments somewhere to live.</p>
+        </div>
+      </details>
     </section>
   </main>
 </body>
