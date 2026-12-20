@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try Jupiter / Kepler, a two-display arcade hardware experiment.">
+  <title>Jupiter / Kepler | Game Development</title>
+  <link rel="stylesheet" href="duo.css">
+  <script src="duo.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <nav aria-label="Site navigation">
+      <a href="../">← Game Development</a>
+      <a href="../../lab/">Web Lab</a>
+    </nav>
+
+    <header class="intro">
+      <h1>Jupiter <span>/</span> Kepler</h1>
+      <p>Two arcade stations. One experiment in bringing player cues off the screen and onto the hardware.</p>
+    </header>
+
+    <section class="bench" aria-labelledby="bench-title">
+      <div class="bench-header">
+        <h2 id="bench-title">Display bench</h2>
+        <span class="simulation-label">Browser simulation</span>
+      </div>
+      <div class="displays">
+        <section class="station jupiter" aria-labelledby="jupiter-title">
+          <h3 id="jupiter-title">Jupiter</h3>
+          <p class="station-name">Player 1</p>
+          <div class="bezel">
+            <canvas id="jupiter-display" width="450" height="118" aria-hidden="true"></canvas>
+            <span class="display-fallback">P1 HI</span>
+          </div>
+        </section>
+        <section class="station kepler" aria-labelledby="kepler-title">
+          <h3 id="kepler-title">Kepler</h3>
+          <p class="station-name">Player 2</p>
+          <div class="bezel">
+            <canvas id="kepler-display" width="450" height="118" aria-hidden="true"></canvas>
+            <span class="display-fallback">P2 HI</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="controls" id="controls" hidden>
+        <button type="button" data-cue="idle" aria-pressed="true">Attract mode</button>
+        <button type="button" data-cue="ready" aria-pressed="false">Players ready</button>
+        <button type="button" data-cue="round" aria-pressed="false">Round start</button>
+        <button type="button" id="motion" aria-pressed="false">Animate perimeter</button>
+        <p id="cue-status" role="status">Attract mode · Jupiter shows P1 HI. Kepler shows P2 HI.</p>
+      </div>
+      <p class="notice" id="display-notice">Enable JavaScript to try the display cues.</p>
+    </section>
+
+    <section class="hardware" aria-labelledby="hardware-title">
+      <h2 id="hardware-title">From the bench</h2>
+      <div class="hardware-notes">
+        <div>
+          <h3>Jupiter on the Alpha Clock Five</h3>
+          <p>The physical five-character LED display has run custom firmware and responded to USB serial. Its perimeter animation inspired the attract mode above.</p>
+        </div>
+        <div>
+          <h3>Kepler and the shared hardware</h3>
+          <p>Kepler is the planned second station. A Raspberry Pi 3 and Kaimana Khameleon breakout board are being explored for the arcade controls and lighting. The shared player and round cues here are ideas you can try in the browser.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

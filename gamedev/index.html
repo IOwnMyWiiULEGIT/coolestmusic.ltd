@@ -49,6 +49,50 @@
       text-decoration: underline;
     }
 
+    .duo-entry {
+      text-align: left;
+      border: 1px solid #36334a;
+      background: radial-gradient(ellipse at top right, #282039, transparent 70%), #15151c;
+      box-shadow: none;
+    }
+
+    .duo-entry h2 {
+      margin: 0.5rem 0;
+    }
+
+    .duo-entry p {
+      color: #d0cdd9;
+      line-height: 1.55;
+    }
+
+    .duo-entry a {
+      display: inline-block;
+      padding: 0.65rem 0;
+      color: #dfd1ff;
+      font-weight: bold;
+    }
+
+    .duo-entry a:focus-visible {
+      outline: 2px solid #dfd1ff;
+      outline-offset: 4px;
+    }
+
+    .duo-entry-lights {
+      display: flex;
+      gap: 5px;
+    }
+
+    .duo-entry-lights span {
+      width: 24px;
+      height: 3px;
+      border-radius: 3px;
+      background: #c9f49e;
+    }
+
+    .duo-entry-lights span + span {
+      background: #cbb5ff;
+    }
+
     .footer {
       margin-top: 3rem;
       font-size: 0.9rem;
@@ -211,6 +255,13 @@
       </span>
     </a>
   </div>
+
+  <section class="section duo-entry" aria-labelledby="duo-heading">
+    <div class="duo-entry-lights" aria-hidden="true"><span></span><span></span></div>
+    <h2 id="duo-heading">Jupiter / Kepler</h2>
+    <p>A custom arcade duo exploring how physical LED displays can respond to players and game events.</p>
+    <a href="./jupiter-kepler/">Try the display demo</a>
+  </section>
 
   <div class="section">
     <h2>itch.io Projects</h2>
