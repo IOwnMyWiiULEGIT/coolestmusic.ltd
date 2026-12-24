@@ -3,58 +3,126 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Try Jupiter / Kepler, a two-display arcade hardware experiment.">
-  <title>Jupiter / Kepler | Game Development</title>
-  <link rel="stylesheet" href="duo.css?v=3">
-  <script src="duo.js" defer></script>
+  <meta name="theme-color" content="#050608">
+  <meta name="description" content="Play the illuminated Jupiter and Kepler arcade stick concepts and see the Alpha Clock Five and Kaimana Khameleon hardware on the workbench.">
+  <title>Jupiter / Kepler Duo | Game Development</title>
+  <link rel="preload" href="live-edge-duo.webp" as="image">
+  <link rel="stylesheet" href="duo.css?v=4">
+  <script src="duo.js?v=4" defer></script>
 </head>
 <body>
-  <main class="layout">
-    <nav aria-label="Site navigation">
-      <a href="../">← Game Development</a>
-      <a href="../../lab/">Web Lab</a>
-    </nav>
+  <div class="sky" aria-hidden="true"><canvas id="stars"></canvas></div>
+  <nav class="layout" aria-label="Site navigation">
+    <a class="home" href="../"><span class="orbit" aria-hidden="true"></span>Game Development</a>
+    <a href="#hardware">Hardware</a>
+    <a href="#build-log">Build log</a>
+    <a class="lab" href="../../lab/">Web Lab</a>
+  </nav>
 
+  <main class="layout">
     <header class="intro">
-      <h1>Jupiter <span>/</span> Kepler</h1>
-      <p>Two arcade stations. One experiment in bringing player cues off the screen and onto the hardware.</p>
+      <h1>Jupiter <span class="slash">/</span> Kepler</h1>
+      <p id="hint">Press a button or drag either joystick to try the simulated displays.</p>
+      <noscript><p>Enable JavaScript to play the two arcade stick concepts.</p></noscript>
     </header>
 
-    <section class="bench" aria-labelledby="bench-title">
-      <div class="bench-header">
-        <h2 id="bench-title">Display bench</h2>
-        <span class="simulation-label">Browser simulation</span>
-      </div>
+    <section class="bench" aria-label="Interactive arcade stick concepts" aria-describedby="hint">
       <div class="displays">
-        <section class="station jupiter" aria-labelledby="jupiter-title">
-          <h3 id="jupiter-title">Jupiter</h3>
-          <p class="station-name">Player 1</p>
-          <div class="bezel">
-            <canvas id="jupiter-display" width="450" height="118" aria-hidden="true"></canvas>
-            <span class="display-fallback">P1 HI</span>
+        <section class="station jupiter" aria-label="Jupiter, player 1">
+          <div class="deck">
+            <div class="screen">
+              <canvas id="jupiter-display" width="1180" height="224" aria-hidden="true"></canvas>
+              <span class="fallback">JUPTR</span>
+            </div>
+            <div class="inputs"></div>
           </div>
+          <output class="sr-only" aria-live="polite" aria-atomic="true">Jupiter displays JUPTR</output>
         </section>
-        <section class="station kepler" aria-labelledby="kepler-title">
-          <h3 id="kepler-title">Kepler</h3>
-          <p class="station-name">Player 2</p>
-          <div class="bezel">
-            <canvas id="kepler-display" width="450" height="118" aria-hidden="true"></canvas>
-            <span class="display-fallback">P2 HI</span>
+        <section class="station kepler" aria-label="Kepler, player 2">
+          <div class="deck">
+            <div class="screen">
+              <canvas id="kepler-display" width="1180" height="224" aria-hidden="true"></canvas>
+              <span class="fallback">KEPLR</span>
+            </div>
+            <div class="inputs"></div>
           </div>
+          <output class="sr-only" aria-live="polite" aria-atomic="true">Kepler displays KEPLR</output>
         </section>
       </div>
-
       <div class="controls" id="controls" hidden>
-        <button type="button" data-cue="idle" aria-pressed="true">Attract mode</button>
-        <button type="button" data-cue="ready" aria-pressed="false">Players ready</button>
-        <button type="button" data-cue="round" aria-pressed="false">Round start</button>
-        <button type="button" id="motion" aria-pressed="false">Animate perimeter</button>
-        <p id="cue-status" role="status">Attract mode · Jupiter shows P1 HI. Kepler shows P2 HI.</p>
+        <div class="cues" role="group" aria-label="Display cues for both players">
+          <button type="button" data-cue="idle" aria-pressed="true">Attract mode</button>
+          <button type="button" data-cue="ready" aria-pressed="false">Players ready</button>
+          <button type="button" data-cue="round" aria-pressed="false">Round start</button>
+        </div>
+        <div class="options">
+          <button type="button" id="motion" aria-pressed="false"><span class="switch" aria-hidden="true"></span>Perimeter lights</button>
+          <button type="button" id="help" aria-haspopup="dialog"><span class="keyboard" aria-hidden="true"></span>Controls</button>
+        </div>
       </div>
-      <p class="notice" id="display-notice">Enable JavaScript to try the display cues.</p>
     </section>
 
-    <section class="build-log" aria-labelledby="log-title">
+    <section class="hardware" id="hardware" aria-labelledby="hardware-title">
+      <div class="section-head">
+        <h2 id="hardware-title">Hardware photos</h2>
+        <div class="filters" role="group" aria-label="Show photos of a board" hidden>
+          <button type="button" aria-controls="alpha" aria-pressed="true">Alpha Clock Five</button>
+          <button type="button" aria-controls="kaimana" aria-pressed="false">Kaimana Khameleon</button>
+        </div>
+      </div>
+      <section class="album" id="alpha" aria-label="Alpha Clock Five">
+        <h3>Alpha Clock Five</h3>
+        <div class="photos">
+          <a href="photos/ac5-chronodot.webp" data-caption="The round ChronoDot V2.1 sits above the DC jack. The Rev. D marking is visible below the buzzer.">
+            <span class="frame"><img src="photos/ac5-chronodot-small.webp" alt="Alpha Clock Five with the blue ChronoDot, J2 header and power jack" loading="lazy" width="520" height="390"></span>
+            <span class="caption">ChronoDot & power</span>
+          </a>
+          <a href="photos/ac5-controller.webp" data-caption="The board from U1 to the fifth character. J5 is just below the rightmost driver.">
+            <span class="frame"><img src="photos/ac5-controller-small.webp" alt="The three chips marked U1, U2 and U3 on the back of the display" loading="lazy" width="520" height="390"></span>
+            <span class="caption">Controller & drivers</span>
+          </a>
+          <a href="photos/ac5-u1.webp" data-caption="The ATmega644PA at U1, with the labeled port pads along both edges of the chip.">
+            <span class="frame"><img src="photos/ac5-u1-small.webp" alt="Close view of U1, the crystal and the Time/Settings switch" loading="lazy" width="390" height="520"></span>
+            <span class="caption">ATmega644PA</span>
+          </a>
+          <a href="photos/ac5-j2.webp" data-caption="The six right-angle pins at J2 sit beside a second row of pads. The signal labels are printed on the board.">
+            <span class="frame"><img src="photos/ac5-j2-small.webp" alt="J2 pins beside the RTS, TX, RX, USB5V, CTS and GND labels" loading="lazy" width="390" height="520"></span>
+            <span class="caption">J2 serial header</span>
+          </a>
+          <a href="photos/ac5-j5.webp" data-caption="The unpopulated J5 footprint beside Character 5. The white triangle points to the square pad.">
+            <span class="frame"><img src="photos/ac5-j5-small.webp" alt="J5 and the adjacent holes at the end of the Alpha Clock Five board" loading="lazy" width="390" height="520"></span>
+            <span class="caption">J5 breakout</span>
+          </a>
+        </div>
+      </section>
+      <section class="album" id="kaimana" aria-label="Kaimana Khameleon">
+        <h3>Kaimana Khameleon</h3>
+        <div class="photos">
+          <a href="photos/khameleon-connector.webp" data-caption="The white socket on the left edge of the Kaimana Khameleon is circled in red.">
+            <span class="frame"><img src="photos/khameleon-connector-small.webp" alt="Component side of the Kaimana Khameleon with its four-pin socket circled" loading="lazy" width="520" height="327"></span>
+            <span class="caption">Four-pin socket</span>
+          </a>
+          <a href="photos/khameleon-led.webp" data-caption="The button LED board and the Khameleon side by side. The two four-pin housings have different profiles.">
+            <span class="frame"><img src="photos/khameleon-led-small.webp" alt="The two white connector housings photographed next to each other" loading="lazy" width="390" height="520"></span>
+            <span class="caption">LED board comparison</span>
+          </a>
+          <a href="photos/khameleon-width.webp" data-caption="A ruler along the long edge gives a sense of the space the board takes inside a stick.">
+            <span class="frame"><img src="photos/khameleon-width-small.webp" alt="The Khameleon with a wooden ruler below its pin headers" loading="lazy" width="390" height="520"></span>
+            <span class="caption">Board width</span>
+          </a>
+          <a href="photos/khameleon-height.webp" data-caption="A second view with the ruler along the short edge, including the pins that project past the board.">
+            <span class="frame"><img src="photos/khameleon-height-small.webp" alt="A ruler set alongside the short edge of the Khameleon" loading="lazy" width="390" height="520"></span>
+            <span class="caption">Board depth</span>
+          </a>
+          <a href="photos/khameleon-reverse.webp" data-caption="The underside shows the 4P and 20P riser sockets, with a dollar bill for scale.">
+            <span class="frame"><img src="photos/khameleon-reverse-small.webp" alt="Reverse side of the Kaimana board below a dollar bill" loading="lazy" width="390" height="520"></span>
+            <span class="caption">Riser sockets</span>
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <section class="build-log" id="build-log" aria-labelledby="log-title">
       <h2 id="log-title">Build log</h2>
 
       <details>
@@ -129,5 +197,32 @@
       </details>
     </section>
   </main>
+
+  <dialog id="instructions" aria-labelledby="instruction-title">
+    <div class="dialog-head">
+      <h2 id="instruction-title">Controls</h2>
+      <button class="close" type="button" aria-label="Close controls" autofocus></button>
+    </div>
+    <p>Try either stick independently. Hold a button to see its move, then release it to bring the name back. Press the side button to flash COIN.</p>
+    <p>For keyboard play, tab to a stick. Use the arrow keys for directions and the number keys for its buttons.</p>
+    <ol class="keymap"></ol>
+    <p id="pad-help" hidden>With a compatible gamepad, press a button to join. Use the left stick or D-pad and the first eight buttons. A second controller takes Kepler.</p>
+    <p class="fine">This is a browser simulation. The hardware photos and workshop video show the actual build in progress.</p>
+  </dialog>
+
+  <dialog id="viewer" aria-labelledby="photo-title" aria-describedby="photo-info">
+    <div class="dialog-head">
+      <h2 id="photo-title"></h2>
+      <button class="close" type="button" aria-label="Close photo" autofocus></button>
+    </div>
+    <div class="photo-stage"><img alt=""></div>
+    <p id="photo-info" aria-live="polite"></p>
+    <div class="viewer-tools">
+      <button type="button" data-step="-1">Previous</button>
+      <span id="photo-count"></span>
+      <button type="button" data-step="1">Next</button>
+      <a id="full" target="_blank" rel="noopener">Full size</a>
+    </div>
+  </dialog>
 </body>
 </html>
