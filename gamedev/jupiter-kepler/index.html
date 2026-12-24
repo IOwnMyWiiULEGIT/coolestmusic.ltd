@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Try Jupiter / Kepler, a two-display arcade hardware experiment.">
   <title>Jupiter / Kepler | Game Development</title>
-  <link rel="stylesheet" href="duo.css?v=2">
+  <link rel="stylesheet" href="duo.css?v=3">
   <script src="duo.js" defer></script>
 </head>
 <body>
@@ -56,6 +56,45 @@
 
     <section class="build-log" aria-labelledby="log-title">
       <h2 id="log-title">Build log</h2>
+
+      <details>
+        <summary>
+          <span class="log-topic">Hardware updates</span>
+          <span class="log-headline">Mapping the Alpha Clock Five's second serial port</span>
+        </summary>
+        <div class="log-entry">
+          <time datetime="2026-12-23">December 23, 2026</time>
+          <p>Tonight's bench session was about finding usable connections on the Rev. D Alpha Clock Five, without soldering or changing its firmware. The clock was unpowered during the continuity checks.</p>
+          <dl class="pin-checks">
+            <div><dt>J2 · second row</dt><dd>Continuity to the existing TTL serial header. These are duplicate connections to UART0, not a third independent serial port.</dd></div>
+            <div><dt>J5 · pin 1</dt><dd>Continuity to J2 ground.</dd></div>
+            <div><dt>J5 · pins 2, 3, 6</dt><dd>Each adjacent breakout hole has continuity to its corresponding header pad.</dd></div>
+            <div><dt>J5 · pin 3 / Reg_5V</dt><dd>No continuity detected. Do not assume this pin supplies power.</dd></div>
+            <div><dt>J5 · pin 4 / PD3</dt><dd>Continuity confirmed to the ATmega644PA's TXD1 signal.</dd></div>
+            <div><dt>J5 · pin 5 / PD2</dt><dd>Continuity confirmed to the ATmega644PA's RXD1 signal.</dd></div>
+          </dl>
+          <p>J5 is the second hardware UART (UART1), documented by Evil Mad Scientist for clock-to-clock daisy chaining. The continuity results confirm the signal paths on this particular board; live serial communication and logic levels have not yet been tested.</p>
+          <p><strong>Next experiment:</strong> verify voltage levels and firmware support before connecting a second FTDI interface via RX, TX and ground. Keep the AC5 independently powered and leave the adapter's power and reset connections disconnected. Never tie two active transmitter outputs together on J2. The other labeled microcontroller pads (PA5, PA7, PB4, PC3–PC7 and PD4) are candidates for future investigation, not confirmed spare GPIO.</p>
+          <p class="bench-reference">References: <a href="https://wiki.evilmadscientist.com/Alpha_Clock_Serial_v2">Alpha Clock serial documentation</a> · <a href="https://www.evilmadscientist.com/2013/alphagps/">GPS expansion example</a> · <a href="https://bcdn.evilmadscientist.com/source/alphafive/fiveletter_RevC.pdf">Rev. C schematic</a> (earlier board revision).</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="log-topic">Workshop footage</span>
+          <span class="log-headline">Jupiter FX on the real Alpha Clock Five</span>
+        </summary>
+        <div class="log-entry">
+          <p>Jupiter Display Studio 0.9 is also becoming a tool for designing animated segment effects. Here is an excerpt from the workbench, showing changing intensity across the five red LED characters on the physical display rather than a browser simulation.</p>
+          <figure class="bench-video">
+            <video controls playsinline preload="metadata" width="720" height="406" aria-label="Jupiter's actual Alpha Clock Five displaying an animated red LED segment effect">
+              <source src="jupiter-bench.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="jupiter-bench.mp4">Open the video file.</a>
+            </video>
+            <figcaption>Actual hardware · 19-second silent excerpt. Contains rapidly changing LED illumination.</figcaption>
+          </figure>
+        </div>
+      </details>
 
       <details>
         <summary>

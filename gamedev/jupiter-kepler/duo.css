@@ -241,3 +241,39 @@ button:disabled {
 @media (max-width: 38rem) {
   .displays { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Bench findings and original hardware footage */
+.pin-checks {
+  margin: 0.9rem 0;
+  border: 1px solid #39364b;
+  border-radius: 0.4rem;
+  overflow: hidden;
+}
+.pin-checks > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.8fr) minmax(0, 1.7fr);
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 0.75rem;
+}
+.pin-checks > div + div { border-top: 1px solid #39364b; }
+.pin-checks dt {
+  font: 0.8rem/1.5 ui-monospace, Consolas, monospace;
+  color: #e0d2ff;
+  overflow-wrap: anywhere;
+}
+.pin-checks dd { margin: 0; font-size: 0.9rem; }
+.bench-video { margin: 1rem 0 0; }
+.bench-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 406;
+  background: #08090d;
+  border: 1px solid #39364b;
+  border-radius: 0.45rem;
+}
+.bench-video figcaption, .bench-reference { color: #c3bfd2; font-size: 0.8rem; }
+.bench-video figcaption { margin-top: 0.4rem; }
+@media (max-width: 38rem) {
+  .pin-checks > div { grid-template-columns: 1fr; gap: 0.15rem; }
+}
