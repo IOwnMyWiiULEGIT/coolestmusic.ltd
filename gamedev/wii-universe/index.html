@@ -67,7 +67,7 @@ footer .action{padding:7px 12px}
 <div class="panel-backdrop" id="panelBackdrop" aria-hidden="true" hidden></div>
 <section class="panel" id="panel" aria-labelledby="title" tabindex="-1" hidden>
 <div class="project-intro"><div><h2 id="title"></h2><p id="copy"></p></div><a class="image-link" id="projectCover" hidden><img class="project-cover" alt=""></a></div>
-<div id="topics"></div><button class="action" id="back">Back to Plaza</button>
+<div id="topics"></div><a class="action" id="wiiChiiControls" href="controls.html" hidden>Wii Chii U — Playtest controls</a><button class="action" id="back">Back to Plaza</button>
 </section>
 </section>
 </main>
@@ -90,6 +90,10 @@ footer .action{padding:7px 12px}
       [
         "The game",
         "An original Wii U game about movement, Chii energy, and spatial sound. The GamePad puts you in the first-person view while the TV shows the action from behind."
+      ],
+      [
+        "Controls",
+        "Keyboard, mouse, and CAT-DEV GamePad playtest mappings. Open the Playtest controls reference below for mode switching and Arrange Mode instructions."
       ],
       [
         "Hardware",
@@ -326,6 +330,7 @@ function openProject(index) {
   byId('title').textContent = project.name;
   byId('copy').textContent = project.copy;
   setProjectCover(byId('projectCover'), project.cover);
+  byId('wiiChiiControls').hidden = project.name !== 'Wii Chii U';
   const topics = byId('topics');
   topics.textContent = '';
   for (const [title, copy, shots] of project.topics) {
