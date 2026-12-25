@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wii Chii U — Controls | Project Plaza</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#194962,#071522 65%);color:#e9f7fb;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(960px,calc(100% - 36px));margin:0 auto;padding:28px 0 80px}
+a{color:#9bdef9}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.eyebrow{font-size:.75rem;letter-spacing:.21em;color:#93cfe5;text-transform:uppercase}
+h1{font-size:clamp(2rem,6vw,3.3rem);letter-spacing:-.04em;margin:.25rem 0 .4rem}
+h2{font-size:1.25rem;margin:0 0 14px}h3{font-size:1rem;margin:16px 0 8px;color:#b4e5f5}
+p{margin:7px 0 12px}.lead{color:#bad7e4;max-width:68ch}
+.tag{display:inline-block;border:1px solid #426a81;border-radius:20px;padding:3px 10px;color:#b7dcec;font-size:.75rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin:24px 0}
+.panel{border:1px solid #32637c;background:#0a2234df;border-radius:15px;padding:20px;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:9px 4px;border-bottom:1px solid #315165;text-align:left;vertical-align:top}th{color:#9ed3e7;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+kbd{display:inline-block;border:1px solid #61879a;border-bottom-width:2px;border-radius:5px;padding:1px 7px;background:#172f40;font:600 .91em system-ui}
+.note{color:#bfd8e4}.warning{border-left:3px solid #e2bd7f;padding-left:12px;color:#f1ddbb}
+footer{border-top:1px solid #32546b;margin-top:30px;padding-top:16px;color:#9dbdcb;font-size:.85rem}
+</style>
+</head>
+<body><main>
+<nav><div class="eyebrow">Wii Universe / Project Plaza</div><a href="./">← Back to Project Plaza</a></nav>
+<header><h1>Wii Chii U — Controls</h1><p class="lead">Quick reference for playtesting the current Unity development build and proposed CAT-DEV GamePad mappings.</p><span class="tag">Workshop 003 · Arrange Mode 1.0</span> <span class="tag">Updated December 24, 2026</span></header>
+<section class="grid">
+<div class="panel"><h2>Unity Editor · Keyboard &amp; Mouse</h2>
+<table><thead><tr><th>Input</th><th>Action</th></tr></thead><tbody>
+<tr><td><kbd>W A S D</kbd></td><td>Move</td></tr>
+<tr><td>Mouse</td><td>Look around</td></tr>
+<tr><td>Left mouse · Game / Test</td><td>Fire, rapid-fire, charge or plant depending on projectile type</td></tr>
+<tr><td><kbd>E</kbd> / <kbd>Tab</kbd></td><td>Next projectile type</td></tr>
+<tr><td><kbd>Q</kbd></td><td>Previous projectile type</td></tr>
+<tr><td><kbd>Space</kbd></td><td>Charged Chii / LaunChii launch action</td></tr>
+<tr><td><kbd>F6</kbd></td><td>Enter Arrange; press again to return to Test</td></tr>
+<tr><td><kbd>Backspace</kbd></td><td>Game ↔ Test; from Arrange enter Game</td></tr>
+<tr><td>Left mouse · Arrange</td><td>Hold to grab targeted speaker; release to place</td></tr>
+<tr><td><kbd>F7</kbd> · Arrange</td><td>Reset speaker arrangement</td></tr>
+<tr><td><kbd>R</kbd></td><td>Restart after win / loss</td></tr>
+<tr><td><kbd>T</kbd></td><td>Return to Test after win / loss</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Title screen placeholder after win / loss</td></tr>
+</tbody></table></div>
+<div class="panel"><h2>CAT-DEV · Wii U GamePad</h2>
+<p class="note">Mappings from the reviewed input bridge and game loop. Hardware behavior has not all been verified.</p>
+<table><thead><tr><th>Input</th><th>Action</th></tr></thead><tbody>
+<tr><td>Left stick</td><td>Move</td></tr><tr><td>Right stick</td><td>Look around</td></tr>
+<tr><td><kbd>ZL</kbd></td><td>Left-side firing / charge input</td></tr>
+<tr><td><kbd>ZR</kbd></td><td>Right-side firing / launch input</td></tr>
+<tr><td><kbd>Y</kbd></td><td>Next projectile type</td></tr><tr><td><kbd>X</kbd></td><td>Previous projectile type</td></tr>
+<tr><td><kbd>A</kbd></td><td>Charge / special input exposed by bridge; actual use depends on caller</td></tr>
+<tr><td><kbd>B</kbd></td><td>Game ↔ Test (normal play); return to Test after win / loss</td></tr>
+<tr><td><kbd>L</kbd> · Arrange</td><td>Hold to grab / release to place — mapped in bridge; CAT-DEV test pending</td></tr>
+<tr><td><kbd>R</kbd> after win / loss</td><td>Restart</td></tr>
+<tr><td><kbd>−</kbd> after win / loss</td><td>Return to Test</td></tr>
+<tr><td><kbd>+</kbd> after win / loss</td><td>Title screen placeholder</td></tr>
+</tbody></table>
+<p class="warning">GamePad entry into Arrange Mode and Reset Arrangement are <strong>not assigned yet</strong>. The L-button pickup mapping is pending hardware verification.</p>
+</div>
+</section>
+<section class="panel"><h2>Mode transitions · Current prototype</h2>
+<table><thead><tr><th>Starting mode</th><th>Unity control</th><th>Result</th></tr></thead><tbody>
+<tr><td>Test or Game</td><td><kbd>F6</kbd></td><td>Arrange Mode</td></tr>
+<tr><td>Arrange</td><td><kbd>F6</kbd></td><td>Test Mode</td></tr>
+<tr><td>Arrange</td><td><kbd>Backspace</kbd></td><td>Game Mode</td></tr>
+<tr><td>Test</td><td><kbd>Backspace</kbd></td><td>Game Mode</td></tr>
+<tr><td>Game</td><td><kbd>Backspace</kbd></td><td>Test Mode</td></tr>
+</tbody></table>
+<h3>Fast Arrange Mode test</h3><p><kbd>F6</kbd> → face a speaker → hold left mouse → move with WASD and mouse-look → release to place → <kbd>F7</kbd> to reset → <kbd>Backspace</kbd> to play.</p></section>
+<footer>Development reference, not a final retail control guide. Controls may change as Wii Chii U evolves. An in-game GamePad control screen is a planned feature, not yet implemented.</footer>
+</main></body></html>
