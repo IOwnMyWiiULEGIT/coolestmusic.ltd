@@ -35,6 +35,12 @@ footer .action{padding:7px 12px}
 .project-links a:hover{text-decoration:underline}
 .project-links a:focus-visible{outline:3px solid white;outline-offset:3px}
 .project-links img{display:block;width:34px;height:28px;object-fit:contain;border-radius:3px}
+.topic .project-links{margin:10px 0 0}
+.game-forecast summary{min-height:44px;padding:12px 0;cursor:pointer;font-weight:bold}
+.game-forecast summary:focus-visible{outline:3px solid white;outline-offset:3px}
+.game-forecast ul{margin:0;padding-left:1.4rem}
+.game-forecast li{padding:4px 0;line-height:1.4}
+.game-forecast span{display:block;color:#c5e9f6;font-size:.875rem}
 .project-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:8px}
 .project-intro p:last-child{margin-bottom:0}
 .project-cover{display:block;flex:none;width:56px;height:84px;object-fit:cover;border-radius:5px}
@@ -52,8 +58,8 @@ footer .action{padding:7px 12px}
 .panel .action{margin-top:10px}
 .orb-label{max-width:calc(var(--diameter)*.78);line-height:1.08;font-size:clamp(.72rem,calc(var(--diameter)*.145),.92rem)}
 #fallback{max-width:36rem;margin:0 auto;padding:12px 18px}
-#fallback details{padding:12px 0;border-bottom:1px solid #78c6e955}
-#fallback summary{cursor:pointer;font-weight:bold}
+#fallback > details{padding:12px 0;border-bottom:1px solid #78c6e955}
+#fallback > details > summary{cursor:pointer;font-weight:bold}
 @media (orientation:landscape) and (max-height:480px){
   header,footer{padding-top:6px;padding-bottom:6px}
   footer{padding-bottom:max(6px,env(safe-area-inset-bottom))}
@@ -130,12 +136,8 @@ footer .action{padding:7px 12px}
     "name": "Now Playing",
     "symbol": "▶",
     "glow": "#29a38f",
-    "copy": "Browse games I’ve beaten or have in progress, plus reviews and reflections, on Backloggery. Find Wii U updates on X and past posts in my Miiverse archive.",
+    "copy": "Follow my Wii U updates on X or revisit past posts in my Miiverse archive.",
     "links": [
-      {
-        "label": "Backloggery",
-        "href": "https://www.backloggery.com/IOwnMyWiiULEGIT"
-      },
       {
         "label": "IOwnMyWiiULEGIT on X",
         "href": "https://x.com/IOwnMyWiiULEGIT",
@@ -150,11 +152,43 @@ footer .action{padding:7px 12px}
     "topics": [
       [
         "Up Next",
-        "No queue entries listed yet."
+        "My original 2026 forecast.",
+        null,
+        {
+          "forecast": {
+            "title": "2026 Prospective Games to Beat",
+            "games": [
+              ["Adventure Island", "NES on Analogue NT Mini Noir"],
+              ["Forsaken 64", "N64 on Analogue 3D"],
+              ["Metroid Prime Hunters", "DS on Wii U"],
+              ["Xenoblade Chronicles 3D", "New 3DS XL"],
+              ["Super Mario Advance 4 (Super Mario Bros. 3), all levels", "GBA on Wii U"],
+              ["My Life As King", "Wii"],
+              ["F-Zero", "SNES on Wii, on Wii U"],
+              ["Double Dragon II (supreme master)", "NES on Wii, on Wii U"],
+              ["Paper Mario Color Splash", "Wii U"],
+              ["Mega Man 1", "NES on New 3DS XL"],
+              ["Rampage World Tour", "Arcade on GameCube"],
+              ["Eternal Darkness", "GameCube"],
+              ["Full Blast", "Wii U"],
+              ["World of Goo", "Wii"],
+              ["Fight Knight", "PC"]
+            ]
+          }
+        }
       ],
       [
         "Reflections",
-        "Super Mario 3D World and Ninja Gaiden 3: Razor’s Edge are candidates for longer reflections on the moments that stick with you after a clear."
+        "Find games I’ve beaten or have in progress, plus reviews and reflections, on Backloggery. Super Mario 3D World and Ninja Gaiden 3: Razor’s Edge are candidates for longer reflections.",
+        null,
+        {
+          "links": [
+            {
+              "label": "Backloggery",
+              "href": "https://www.backloggery.com/IOwnMyWiiULEGIT"
+            }
+          ]
+        }
       ]
     ]
   },
@@ -258,6 +292,31 @@ function appendProjectLinks(parent, links) {
   parent.appendChild(group);
 }
 
+function appendTopicDetails(parent, details) {
+  if (!details) return;
+  appendProjectLinks(parent, details.links);
+  if (!details.forecast) return;
+
+  var forecast = document.createElement('details');
+  forecast.className = 'game-forecast';
+  var summary = document.createElement('summary');
+  summary.textContent = details.forecast.title;
+  forecast.appendChild(summary);
+
+  var list = document.createElement('ul');
+  for (var i = 0; i < details.forecast.games.length; i++) {
+    var game = details.forecast.games[i];
+    var item = document.createElement('li');
+    var platform = document.createElement('span');
+    item.textContent = game[0];
+    platform.textContent = game[1];
+    item.appendChild(platform);
+    list.appendChild(item);
+  }
+  forecast.appendChild(list);
+  parent.appendChild(forecast);
+}
+
 function appendGalleryShots(parent, shots) {
   if (!shots) return;
   for (var i = 0; i < shots.length; i++) {
@@ -307,9 +366,13 @@ function appendGalleryShots(parent, shots) {
     entry.appendChild(intro);
     appendProjectLinks(entry, project.links);
     for (var j = 0; j < project.topics.length; j++) {
-      add(entry, 'h3', project.topics[j][0]);
-      add(entry, 'p', project.topics[j][1]);
-      appendGalleryShots(entry, project.topics[j][2]);
+      var topic = project.topics[j];
+      var section = document.createElement('section');
+      add(section, 'h3', topic[0]);
+      add(section, 'p', topic[1]);
+      appendGalleryShots(section, topic[2]);
+      appendTopicDetails(section, topic[3]);
+      entry.appendChild(section);
     }
     fallback.appendChild(entry);
   }
@@ -372,7 +435,7 @@ function openProject(index) {
   const topics = byId('topics');
   topics.textContent = '';
   appendProjectLinks(topics, project.links);
-  for (const [title, copy, shots] of project.topics) {
+  for (const [title, copy, shots, details] of project.topics) {
     const section = document.createElement('section');
     section.className = 'topic';
     const heading = document.createElement('h3');
@@ -381,6 +444,7 @@ function openProject(index) {
     paragraph.textContent = copy;
     section.append(heading, paragraph);
     appendGalleryShots(section, shots);
+    appendTopicDetails(section, details);
     topics.append(section);
   }
   panel.hidden = false;
