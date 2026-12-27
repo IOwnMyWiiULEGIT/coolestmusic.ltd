@@ -158,6 +158,25 @@ h1 {
     margin: 0;
 }
 
+#miiverseArchive {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 12px;
+    border: 1px solid #b6cdd9;
+    border-radius: 6px;
+}
+
+#miiverseArchive[hidden] {
+    display: none;
+}
+
+#miiverseArchive img {
+    width: 44px;
+    height: auto;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
 .controls {
     padding: 15px;
 }
@@ -330,6 +349,10 @@ a {
     <p id="description">
         Select a project to investigate.
     </p>
+    <a id="miiverseArchive" href="https://archiverse.pretendo.network/users/IOwnMyWiiULEGIT" hidden>
+        <img src="../../x/miiverse.webp" width="2048" height="1365" alt="">
+        Miiverse archive
+    </a>
 </div>
 
 <div class="controls">
@@ -447,6 +470,8 @@ function selectProject(index) {
     document.getElementById("description").textContent =
         projects[index].description;
 
+    document.getElementById("miiverseArchive").hidden = index !== projects.length - 1;
+
     paused = true;
     updateStatus();
 
@@ -490,6 +515,7 @@ function resetPlaza() {
     document.getElementById("description").textContent =
         "Select a project to investigate.";
 
+    document.getElementById("miiverseArchive").hidden = true;
     updateStatus();
 
 }

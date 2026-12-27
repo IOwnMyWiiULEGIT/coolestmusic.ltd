@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find Livin’ The Dream®, IDDQD™, and IOwnMyWiiULEGIT on X, or visit the archived Miiverse profile.">
+  <title>X &amp; Miiverse | coolestmusic.ltd</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Helvetica, Arial, sans-serif;
+      color: #f5f2ef;
+      background: #111113;
+    }
+
+    body { margin: 0; }
+
+    main {
+      width: min(52rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.75rem 0 3rem;
+    }
+
+    h1 {
+      margin: 1.5rem 0 1.25rem;
+      font-size: clamp(2rem, 6vw, 3.35rem);
+      letter-spacing: -0.035em;
+    }
+
+    a { color: inherit; text-underline-offset: 0.2em; }
+    a:focus-visible { outline: 3px solid #a4ddfa; outline-offset: 4px; }
+
+    .back {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      color: #d6d0cf;
+    }
+
+    .profiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .profile {
+      display: block;
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid #504e56;
+      border-radius: 0.6rem;
+      background: #202023;
+      text-decoration: none;
+      box-sizing: border-box;
+    }
+
+    .profile:hover,
+    .profile:focus-visible { border-color: #a4ddfa; background: #292931; }
+
+    .profile:hover strong,
+    .profile:focus-visible strong { text-decoration: underline; }
+
+    .art {
+      display: grid;
+      place-items: center;
+      height: clamp(9rem, 30vw, 13rem);
+      background: #161619;
+    }
+
+    .art-ltd { background: #2b0a09; }
+    .art-iddqd { background: #ebeae6; }
+    .art-legit { background: #171b3b; }
+    .art-miiverse { background: #eee; }
+
+    .art img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+    }
+
+    .art-legit img { width: 128px; height: 128px; }
+
+    .label { display: block; padding: 0.85rem 1rem 1rem; }
+    .label strong, .label span { display: block; overflow-wrap: anywhere; }
+    .label strong { margin-bottom: 0.3rem; }
+    .label span { color: #d6d0cf; line-height: 1.45; font-size: 0.9rem; }
+
+    @media (max-width: 38rem) {
+      .profiles { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../">← coolestmusic.ltd</a>
+    <h1>X &amp; Miiverse</h1>
+    <ul class="profiles">
+      <li>
+        <a class="profile" href="https://x.com/LivinTheDream16">
+          <span class="art art-ltd"><img src="livin-the-dream.webp" width="1196" height="1214" alt=""></span>
+          <span class="label"><strong>Livin’ The Dream®</strong><span>@LivinTheDream16 on X</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="profile" href="https://x.com/IDDQDisG0DM0D3">
+          <span class="art art-iddqd"><img src="iddqd.webp" width="600" height="200" alt=""></span>
+          <span class="label"><strong>IDDQD™</strong><span>@IDDQDisG0DM0D3 on X</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="profile" href="https://x.com/IOwnMyWiiULEGIT">
+          <span class="art art-legit"><img src="legit-mii.webp" width="128" height="128" alt=""></span>
+          <span class="label"><strong>IOwnMyWiiULEGIT</strong><span>Now playing and Wii U updates on X</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="profile" href="https://archiverse.pretendo.network/users/IOwnMyWiiULEGIT">
+          <span class="art art-miiverse"><img src="miiverse.webp" width="2048" height="1365" alt=""></span>
+          <span class="label"><strong>Miiverse archive</strong><span>IOwnMyWiiULEGIT on Pretendo’s Archiverse</span></span>
+        </a>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>
