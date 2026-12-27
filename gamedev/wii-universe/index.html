@@ -30,6 +30,11 @@ footer .action{padding:7px 12px}
 .panel h3{font-size:1rem;color:#a4e3fa}
 .topic{padding:12px 0;border-top:1px solid #78c6e955}
 .topic p:last-child{margin-bottom:0}
+.project-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.project-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border:1px solid #78c6e9;border-radius:8px;color:inherit;background:#143552;text-decoration:none}
+.project-links a:hover{text-decoration:underline}
+.project-links a:focus-visible{outline:3px solid white;outline-offset:3px}
+.project-links img{display:block;width:34px;height:28px;object-fit:contain;border-radius:3px}
 .project-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:8px}
 .project-intro p:last-child{margin-bottom:0}
 .project-cover{display:block;flex:none;width:56px;height:84px;object-fit:cover;border-radius:5px}
@@ -125,12 +130,20 @@ footer .action{padding:7px 12px}
     "name": "Now Playing",
     "symbol": "▶",
     "glow": "#29a38f",
-    "copy": "Current games, the queue, and reflections across Wii U and other platforms.",
+    "copy": "Follow what I’m playing and my Wii U updates on X, or revisit my original Miiverse profile.",
+    "links": [
+      {
+        "label": "IOwnMyWiiULEGIT on X",
+        "href": "https://x.com/IOwnMyWiiULEGIT",
+        "image": "../../x/legit-mii.webp"
+      },
+      {
+        "label": "Miiverse archive",
+        "href": "https://archiverse.pretendo.network/users/IOwnMyWiiULEGIT",
+        "image": "../../x/miiverse.webp"
+      }
+    ],
     "topics": [
-      [
-        "Playing",
-        "No current picks listed yet."
-      ],
       [
         "Up Next",
         "No queue entries listed yet."
@@ -221,6 +234,24 @@ imageViewer.onclick = function (event) {
   if (event.target === imageViewer) imageViewer.close();
 };
 
+function appendProjectLinks(parent, links) {
+  if (!links) return;
+  var group = document.createElement('div');
+  group.className = 'project-links';
+  for (var i = 0; i < links.length; i++) {
+    var item = links[i];
+    var link = document.createElement('a');
+    link.href = item.href;
+    var image = document.createElement('img');
+    image.src = item.image;
+    image.alt = '';
+    link.appendChild(image);
+    link.appendChild(document.createTextNode(item.label));
+    group.appendChild(link);
+  }
+  parent.appendChild(group);
+}
+
 function appendGalleryShots(parent, shots) {
   if (!shots) return;
   for (var i = 0; i < shots.length; i++) {
@@ -268,6 +299,7 @@ function appendGalleryShots(parent, shots) {
       intro.appendChild(coverLink);
     }
     entry.appendChild(intro);
+    appendProjectLinks(entry, project.links);
     for (var j = 0; j < project.topics.length; j++) {
       add(entry, 'h3', project.topics[j][0]);
       add(entry, 'p', project.topics[j][1]);
@@ -333,6 +365,7 @@ function openProject(index) {
   byId('wiiChiiControls').hidden = project.name !== 'Wii Chii U';
   const topics = byId('topics');
   topics.textContent = '';
+  appendProjectLinks(topics, project.links);
   for (const [title, copy, shots] of project.topics) {
     const section = document.createElement('section');
     section.className = 'topic';
