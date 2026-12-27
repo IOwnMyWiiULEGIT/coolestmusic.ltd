@@ -31,10 +31,96 @@ body[data-skin="laboratory"] .top h1,body[data-skin="laboratory"] .top a,body[da
 @media(max-width:760px) and (orientation:portrait){.shell{padding:8px}.top{gap:4px}.top h1{font-size:22px}.top .sub,.foot{display:none}.top a{font-size:11px}.top-actions{width:100%;gap:5px}.top-actions button,.top-actions select{flex:1;min-height:36px;padding:5px;font-size:12px;max-width:none}.work{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,47%) minmax(0,1fr);gap:8px}.scope{padding:6px}.bezel{padding:4px}.readout{padding:5px 0 0;font-size:11px;gap:4px}.help{font-size:11px;line-height:1.3;padding-top:4px;margin-top:4px}.bank{padding:9px 10px}.bank section+section{margin-top:12px;padding-top:10px}}
 @media(max-height:520px) and (orientation:landscape){.shell{padding:6px}.top{margin-bottom:5px}.top .sub,.foot,.help{display:none}.top h1{font-size:20px}.top-actions button,.top-actions select{min-height:34px;padding:5px 9px;font-size:12px}.work{grid-template-columns:minmax(0,1.45fr) minmax(235px,1fr);gap:7px}.scope,.bank{padding:7px}.readout{font-size:11px}.bank{display:block}}
 #instrument:fullscreen{overflow:hidden;padding:12px}
+
+/* Distinct industrial design languages; the instrument geometry and controls stay functional. */
+.shell{position:relative}.top{position:relative}.bank section{position:relative}.bank h2{line-height:1.2}
+.scope .bezel{position:relative}
+.control input[type=range]{appearance:none;-webkit-appearance:none;background:transparent;height:32px;cursor:ew-resize;touch-action:pan-y}
+.control input[type=range]::-webkit-slider-runnable-track{height:7px;border:1px solid var(--line);border-radius:2px;background:var(--range-track,#0a1510);box-shadow:inset 0 2px 3px #0006}
+.control input[type=range]::-moz-range-track{height:7px;border:1px solid var(--line);border-radius:2px;background:var(--range-track,#0a1510);box-shadow:inset 0 2px 3px #0006}
+.control input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:21px;height:22px;margin-top:-8px;border:1px solid var(--thumb-rim,var(--line));border-radius:var(--thumb-radius,3px);background:var(--thumb,#a5c3a0);box-shadow:0 2px 5px #0007;cursor:grab}
+.control input[type=range]::-moz-range-thumb{width:21px;height:22px;border:1px solid var(--thumb-rim,var(--line));border-radius:var(--thumb-radius,3px);background:var(--thumb,#a5c3a0);box-shadow:0 2px 5px #0007}
+.control input[type=range]:active::-webkit-slider-thumb{cursor:grabbing;box-shadow:0 0 8px var(--beam-glow)}
+/* GREEN / FIELD — ruggedized olive-drab test equipment, recessed panels and stencilled legends. */
+body[data-skin=green]{--case-a:#5a6240;--case-b:#424a2e;--case-c:#29321e;--case-border:#858969;--panel:#283324;--line:#6c7951;--green:#c2f1a5;--cyan:#c7da98;--muted:#aebd9d;--screen-bg:#07140a;--screen-glow:#142d12;--grid-rgb:143,191,95;--scope-border:#171d13;--bezel:#131b10;--beam:158,255,111;--beam2:216,237,134;--tip:237,255,221;--beam-glow:#a7f97b;--range-track:#151d11;--thumb-rim:#171d10;--thumb-radius:2px;--thumb:repeating-linear-gradient(90deg,#69764d 0 3px,#b8c4a1 3px 5px,#69764d 5px 8px);background:radial-gradient(ellipse at top,#333c26,#141a10 74%)}
+body[data-skin=green] .shell{border:3px solid #252d20;border-radius:6px;background:repeating-linear-gradient(135deg,#ffffff05 0 1px,transparent 1px 5px),linear-gradient(155deg,var(--case-a),var(--case-b) 50%,var(--case-c));box-shadow:0 0 0 2px #687253,inset 0 0 0 2px #8b9173,0 17px 35px #000a}
+body[data-skin=green] .top{padding:6px 8px;border-bottom:2px solid #242d1c;background:linear-gradient(#3f4a30,#343e28);box-shadow:inset 0 1px #7a8564}
+body[data-skin=green] .top h1{font-family:'Arial Black',Impact,'Courier New',monospace;letter-spacing:.04em;color:#e3e5cd;text-transform:uppercase}
+body[data-skin=green] .scope{border-radius:4px;border:2px solid #151b11;box-shadow:inset 0 0 0 2px #64734e,0 1px 1px #8b9474}
+body[data-skin=green] .bezel{border-radius:5px;border:5px solid #101709;box-shadow:0 0 0 2px #7a8660,inset 0 0 0 2px #030803}
+body[data-skin=green] .screen{border-radius:4px}
+body[data-skin=green] .bank{border:2px solid #192215;border-radius:3px;box-shadow:inset 0 0 0 1px #677551}
+body[data-skin=green] .bank h2{color:#d6dfb8;font-weight:900;letter-spacing:.13em;font-size:14px}
+body[data-skin=green] .bank .section-head{background:#172115;border-left:3px solid #93ab6a;padding:6px 8px}
+body[data-skin=green] button,body[data-skin=green] select{border-radius:2px;box-shadow:inset 0 1px #7c894f,0 2px 0 #131b10;text-transform:uppercase;font-weight:bold}
+/* AMBER / INDUSTRIAL — black-and-amber maintenance analyzer with rubberized keys. */
+body[data-skin=amber]{--case-a:#d6a039;--case-b:#a3731f;--case-c:#5a3a10;--case-border:#f0c26e;--panel:#2c2520;--line:#78603d;--green:#ffd88d;--cyan:#ffbf57;--muted:#d1b78e;--screen-bg:#150d04;--screen-glow:#392407;--grid-rgb:240,168,58;--scope-border:#24201a;--bezel:#110e0a;--beam:255,191,70;--beam2:255,121,56;--tip:255,242,204;--beam-glow:#ffd579;--range-track:#15110c;--thumb-rim:#e8b85f;--thumb-radius:50%;--thumb:radial-gradient(circle at 50% 40%,#fff0cb 0 12%,#d8a146 15% 48%,#765321 52% 58%,#d8a146 60%)}
+body[data-skin=amber] .shell{border-radius:20px;border:5px solid #28251e;background:linear-gradient(120deg,#ecd280,#bd8b32 40%,#775119);box-shadow:0 0 0 1px #a88342,inset 0 0 0 2px #deb66a,0 14px 40px #000b}
+body[data-skin=amber] .top{padding:5px 8px 9px;border-bottom:4px solid #28231a;background:repeating-linear-gradient(135deg,#171712 0 6px,#e1aa3e 6px 12px) bottom/100% 4px no-repeat}
+body[data-skin=amber] .top h1,body[data-skin=amber] .top a,body[data-skin=amber] .top .sub,body[data-skin=amber] .foot{color:#241c14}
+body[data-skin=amber] .scope,body[data-skin=amber] .bank{border-radius:11px;border:2px solid #1c1a15;box-shadow:inset 0 1px #907343}
+body[data-skin=amber] .bezel{border:5px solid #181612;border-radius:12px;box-shadow:inset 0 0 0 1px #776343,0 1px 3px #000}
+body[data-skin=amber] .bank .section-head{border-bottom:1px solid #8c6b30;padding:0 0 6px}
+body[data-skin=amber] button,body[data-skin=amber] select{border:1px solid #b18b46;border-radius:6px;background:linear-gradient(#40352a,#211e19);box-shadow:0 2px 0 #0e0d0b;color:#ffd88d}
+body[data-skin=amber] button[aria-pressed=true],body[data-skin=amber] button:active{background:#ffca62;color:#262018}
+/* RED / VECTOR — sculpted black electronic display, vivid red raster-free beam. */
+body[data-skin=vector]{--case-a:#202020;--case-b:#121212;--case-c:#060608;--case-border:#a32335;--panel:#140f14;--line:#6d2737;--green:#ff8792;--cyan:#ffb0b7;--muted:#c8a7ac;--screen-bg:#100006;--screen-glow:#2d020b;--grid-rgb:224,34,58;--scope-border:#99273b;--bezel:#080408;--beam:255,28,51;--beam2:255,137,90;--tip:255,205,205;--beam-glow:#ff3248;--range-track:#090609;--thumb-rim:#c34250;--thumb-radius:1px;--thumb:linear-gradient(90deg,#5b1725 0 28%,#ff5b68 28% 50%,#b62b40 50% 72%,#5b1725 72%)}
+body[data-skin=vector] .shell{border-radius:22px 22px 12px 12px;border:2px solid #ad263b;background:linear-gradient(145deg,#292428,#101013 35%,#07080b);box-shadow:inset 0 0 0 3px #35141e,0 0 22px #df163440,0 18px 40px #000b}
+body[data-skin=vector] .top{border-bottom:1px solid #bd2038;padding:4px 5px 8px}
+body[data-skin=vector] .top h1{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-style:italic;letter-spacing:-.03em;color:#ff6876}
+body[data-skin=vector] .scope{border-radius:16px 16px 8px 8px;box-shadow:inset 0 0 14px #340510}
+body[data-skin=vector] .bezel{border:5px solid #070509;border-radius:17px;box-shadow:inset 0 0 0 1px #4f1826,0 0 0 1px #a72238}
+body[data-skin=vector] .screen{border-radius:13px;box-shadow:inset 0 0 25px #000,0 0 10px #b30a1740}
+body[data-skin=vector] .bank{border-radius:12px 12px 5px 5px;background:linear-gradient(#191319,#110d13)}
+body[data-skin=vector] .bank h2{font-family:Arial,Helvetica,sans-serif;letter-spacing:.09em;font-weight:900}
+body[data-skin=vector] button,body[data-skin=vector] select{border-radius:12px 4px 12px 4px;border-color:#95253a;background:linear-gradient(#341521,#140a11);box-shadow:inset 0 1px #c2334930}
+body[data-skin=vector] button[aria-pressed=true],body[data-skin=vector] button:active{background:#ff6374;box-shadow:0 0 8px #f82e4a;color:#1d0910}
+/* BLUE / CRYO — precision-machined aluminum, luminous ice-blue controls. */
+body[data-skin=ice]{--case-a:#b5c6d0;--case-b:#6c879a;--case-c:#3b4d61;--case-border:#e1f3ff;--panel:#142b3a;--line:#4e7f97;--green:#a2e5ff;--cyan:#e1f5ff;--muted:#b1d0e0;--screen-bg:#020d19;--screen-glow:#082f4b;--grid-rgb:90,177,235;--scope-border:#8aabbf;--bezel:#081c2c;--beam:73,208,255;--beam2:167,152,255;--tip:225,254,255;--beam-glow:#5fdcff;--range-track:#09222e;--thumb-rim:#a5dffe;--thumb-radius:50%;--thumb:radial-gradient(circle at 35% 25%,#e9f9ff,#639eb8 37%,#1b4861 70%,#7fbfdc)}
+body[data-skin=ice] .shell{border:1px solid #dcf3ff;border-radius:5px;background:repeating-linear-gradient(90deg,#f0faff12 0 1px,#00132412 1px 3px),linear-gradient(135deg,#bbceda,#657e91 50%,#3b4d61);box-shadow:inset 0 0 0 2px #8fa9bb,0 0 0 1px #253b4a,0 18px 35px #0009}
+body[data-skin=ice] .top{border-bottom:1px solid #d6e5ec;padding:4px 5px 7px}
+body[data-skin=ice] .top a,body[data-skin=ice] .top h1,body[data-skin=ice] .top .sub{color:#081c2b}
+body[data-skin=ice] .top h1{font-family:Arial,Helvetica,sans-serif;letter-spacing:.06em;font-weight:400}
+body[data-skin=ice] .scope,body[data-skin=ice] .bank{border-radius:4px;box-shadow:inset 0 0 0 1px #94bac93b}
+body[data-skin=ice] .bezel{border-radius:3px;border:3px solid #101d27;box-shadow:0 0 0 1px #a6d4f4}
+body[data-skin=ice] .screen{border-radius:2px}
+body[data-skin=ice] .bank .section-head{border-bottom:1px solid #4e7e98;padding-bottom:5px}
+body[data-skin=ice] button,body[data-skin=ice] select{border-radius:3px;background:linear-gradient(#1f4056,#102332);border-color:#86b5c9}
+body[data-skin=ice] button[aria-pressed=true],body[data-skin=ice] button:active{background:#8de1ff;box-shadow:0 0 11px #8de1ff7a;color:#152b38}
+/* LAB / SCHEMATIC — original 468-inspired pale steel/teal casing, labelled control blocks and drafting-paper panel. */
+body[data-skin=laboratory]{--case-a:#e5e6da;--case-b:#bac6c7;--case-c:#688b92;--case-border:#a8bbbd;--panel:#e3e6df;--line:#6c8d96;--green:#123d50;--cyan:#155c7a;--muted:#435f69;--ink:#1e3a44;--screen-bg:#06161a;--screen-glow:#10343b;--grid-rgb:93,209,192;--scope-border:#526d76;--bezel:#263434;--beam:118,255,217;--beam2:122,197,255;--tip:222,255,247;--beam-glow:#76ffe0;--range-track:#b9c9ca;--thumb-rim:#365c69;--thumb-radius:50%;--thumb:conic-gradient(#e0ebea 0 10deg,#2b667b 10deg 20deg,#e0ebea 20deg 50deg,#97b3b8 75deg 180deg,#d2deda 270deg,#f5f7ef)}
+body[data-skin=laboratory] .shell{border:2px solid #587b82;border-radius:7px;background:linear-gradient(150deg,#e3e5dd,#b9c8c8 75%,#71949d);box-shadow:inset 0 0 0 2px #f3f4e9,0 0 0 1px #2f525d,0 18px 39px #000a}
+body[data-skin=laboratory] .top{border-bottom:2px solid #698b94;padding:5px 7px 8px;background:linear-gradient(90deg,#e3e6dd,#d2dcda)}
+body[data-skin=laboratory] .top h1{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.015em;color:#213f48}
+body[data-skin=laboratory] .scope{border:1px solid #637b7e;border-radius:3px;background:#c2cdca;box-shadow:inset 0 0 0 1px #f3f5ed}
+body[data-skin=laboratory] .bezel{border:5px solid #3a484a;border-radius:3px;box-shadow:0 0 0 1px #556a6c,inset 0 0 0 1px #081a1e}
+body[data-skin=laboratory] .screen{border-radius:2px;border:1px solid #8db3ac;background-image:linear-gradient(rgba(var(--grid-rgb),.09) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--grid-rgb),.09) 1px,transparent 1px),linear-gradient(rgba(var(--grid-rgb),.27) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--grid-rgb),.27) 1px,transparent 1px),radial-gradient(ellipse at center,var(--screen-glow),var(--screen-bg) 80%);background-size:2% 2.5%,2% 2.5%,10% 12.5%,10% 12.5%,100% 100%}
+body[data-skin=laboratory] .screen-hud span{color:#b5f9e7}
+body[data-skin=laboratory] .bank{border:1px solid #7896a0;border-radius:2px;background-color:#e5e9e2;background-image:linear-gradient(#5a859516 1px,transparent 1px),linear-gradient(90deg,#5a859516 1px,transparent 1px);background-size:12px 12px;box-shadow:inset 0 0 0 1px #f2f4ed}
+body[data-skin=laboratory] .bank section{border:1px solid #77959e;padding:9px;margin-top:0;box-shadow:inset 0 0 0 1px #fff8;background:#e8ebe4bb}
+body[data-skin=laboratory] .bank section+section{margin-top:9px}
+body[data-skin=laboratory] .bank .section-head{border-bottom:1px solid #8aa4ad;padding:0 0 5px}
+body[data-skin=laboratory] .bank h2{font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;letter-spacing:.06em;color:#1c5069}
+body[data-skin=laboratory] .control label{color:#193944;font-weight:bold}
+body[data-skin=laboratory] .control output{color:#185b78}
+body[data-skin=laboratory] .control input{accent-color:#396d81}
+body[data-skin=laboratory] .readout{color:#284d59}
+body[data-skin=laboratory] .help{color:#385a64;border-color:#829b9f}
+body[data-skin=laboratory] button,body[data-skin=laboratory] select{color:#153e51;border:1px solid #7895a0;border-radius:2px;background:linear-gradient(#fcfdf5,#bfcfce);box-shadow:inset 0 1px #fff,0 1px 1px #637d7e}
+body[data-skin=laboratory] button[aria-pressed=true],body[data-skin=laboratory] button:active{background:#375f72;color:#fff;box-shadow:inset 0 1px #264758}
+body[data-skin=laboratory] .led{background:#ca262e;box-shadow:0 0 6px #dd30366b}
+body[data-skin=laboratory] .paused .led{background:#bf9130}
+body[data-skin=laboratory] .file-control input::file-selector-button{color:#163e51;background:#dbe3df}
+@media(max-width:760px) and (orientation:portrait){body[data-skin=green] .shell,body[data-skin=amber] .shell{border-width:2px}body[data-skin=green] .top,body[data-skin=amber] .top,body[data-skin=vector] .top,body[data-skin=ice] .top,body[data-skin=laboratory] .top{padding:3px 4px 5px}body[data-skin=green] .bezel,body[data-skin=amber] .bezel,body[data-skin=vector] .bezel,body[data-skin=laboratory] .bezel{border-width:3px}}
+
+/* Hardware detailing, without obstructing any touch targets. */
+body[data-skin=green] .scope,body[data-skin=green] .bank{background-image:radial-gradient(circle at 6px 6px,#bbbca0 0 1px,#161e12 1.5px 2.5px,transparent 3px),radial-gradient(circle at calc(100% - 6px) 6px,#bbbca0 0 1px,#161e12 1.5px 2.5px,transparent 3px),radial-gradient(circle at 6px calc(100% - 6px),#bbbca0 0 1px,#161e12 1.5px 2.5px,transparent 3px),radial-gradient(circle at calc(100% - 6px) calc(100% - 6px),#bbbca0 0 1px,#161e12 1.5px 2.5px,transparent 3px)}
+body[data-skin=laboratory] .bank section::before{content:'';position:absolute;left:-5px;top:11px;width:7px;height:7px;border:1px solid #547d8c;border-radius:50%;background:#e5e9e2;pointer-events:none}
+body[data-skin=laboratory] .bank section::after{content:'';position:absolute;right:-5px;top:14px;width:4px;height:1px;background:#547d8c;pointer-events:none}
 </style>
 </head><body>
 <main class="shell" id="instrument">
-<header class="top"><div><a href="../#tools">TECH BENCH / INSTRUMENTATION</a><h1>XY PHOSPHOR LAB</h1><p class="sub">Virtual signal experiment · inspired by the Tektronix 468</p></div><div class="top-actions"><select id="skin" class="skin-select" aria-label="Oscilloscope skin"><option value="green">Phosphor green</option><option value="amber">Amber terminal</option><option value="vector">Red vector</option><option value="ice">Ice blue</option><option value="laboratory">Laboratory</option></select><button id="expand">FULL SCREEN</button><button id="reset">RESET</button></div></header>
+<header class="top"><div><a href="../#tools">TECH BENCH / INSTRUMENTATION</a><h1>XY PHOSPHOR LAB</h1><p class="sub">Virtual signal experiment · inspired by the Tektronix 468</p></div><div class="top-actions"><select id="skin" class="skin-select" aria-label="Oscilloscope skin"><option value="green">Green / Field</option><option value="amber">Amber / Industrial</option><option value="vector">Red / Vector</option><option value="ice">Blue / Cryo</option><option value="laboratory">Lab / Schematic</option></select><button id="expand">FULL SCREEN</button><button id="reset">RESET</button></div></header>
 <div class="work">
 <section class="scope" aria-label="Virtual oscilloscope">
 <div class="bezel"><div class="screen" id="screen"><canvas id="trace" tabindex="0" aria-label="XY chaos pad. Drag to change frequency ratio and phase. Arrow keys change ratio and phase."></canvas><div class="screen-hud"><span id="modeHud">X–Y / CH 1 × CH 2</span><span id="beamHud">BEAM LIVE</span></div></div></div>
