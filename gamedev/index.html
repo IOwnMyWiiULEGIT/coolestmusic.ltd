@@ -49,6 +49,22 @@
       text-decoration: underline;
     }
 
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 0.9rem;
+      border: 1px solid #35434b;
+      border-radius: 8px;
+      background: #1e1e1e;
+      color: #a3e8ff;
+    }
+
+    .home-link:focus-visible {
+      outline: 2px solid #a3e8ff;
+      outline-offset: 4px;
+    }
+
     .duo-entry {
       text-align: left;
       border: 1px solid #30333a;
@@ -101,6 +117,7 @@
   </style>
 </head>
 <body>
+  <a class="home-link" href="/">← coolestmusic.ltd</a>
   <h1>Game Development</h1>
   <div class="subhead">Making games MY way.</div>
 

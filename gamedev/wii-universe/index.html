@@ -130,8 +130,12 @@ footer .action{padding:7px 12px}
     "name": "Now Playing",
     "symbol": "▶",
     "glow": "#29a38f",
-    "copy": "Follow what I’m playing and my Wii U updates on X, or revisit my original Miiverse profile.",
+    "copy": "Browse games I’ve beaten or have in progress, plus reviews and reflections, on Backloggery. Find Wii U updates on X and past posts in my Miiverse archive.",
     "links": [
+      {
+        "label": "Backloggery",
+        "href": "https://www.backloggery.com/IOwnMyWiiULEGIT"
+      },
       {
         "label": "IOwnMyWiiULEGIT on X",
         "href": "https://x.com/IOwnMyWiiULEGIT",
@@ -242,10 +246,12 @@ function appendProjectLinks(parent, links) {
     var item = links[i];
     var link = document.createElement('a');
     link.href = item.href;
-    var image = document.createElement('img');
-    image.src = item.image;
-    image.alt = '';
-    link.appendChild(image);
+    if (item.image) {
+      var image = document.createElement('img');
+      image.src = item.image;
+      image.alt = '';
+      link.appendChild(image);
+    }
     link.appendChild(document.createTextNode(item.label));
     group.appendChild(link);
   }
