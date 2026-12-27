@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find Livin’ The Dream®, IDDQD™, and WHIPLASHER™ on Bandcamp.">
+  <title>Bandcamp | coolestmusic.ltd</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Helvetica, Arial, sans-serif;
+      color: #f5f2ef;
+      background: #111113;
+    }
+
+    body { margin: 0; }
+
+    main {
+      width: min(52rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.75rem 0 3rem;
+    }
+
+    h1 {
+      margin: 1.5rem 0 1.25rem;
+      font-size: clamp(2rem, 6vw, 3.35rem);
+      letter-spacing: -0.035em;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.2em;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #e6cb9c;
+      outline-offset: 4px;
+    }
+
+    .back {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      color: #d1c9c3;
+    }
+
+    .projects {
+      display: grid;
+      gap: 1.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .project {
+      display: block;
+      overflow: hidden;
+      border: 1px solid #514747;
+      border-radius: 0.6rem;
+      background: #202023;
+      text-decoration: none;
+    }
+
+    .project:hover,
+    .project:focus-visible {
+      border-color: #e6cb9c;
+      background: #2a2728;
+    }
+
+    .project:hover .name,
+    .project:focus-visible .name {
+      text-decoration: underline;
+    }
+
+    .project img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #080809;
+    }
+
+    .label {
+      display: block;
+      padding: 0.8rem 1rem 0.95rem;
+    }
+
+    .name {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .description {
+      color: #d1c9c3;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../">← coolestmusic.ltd</a>
+    <h1>Bandcamp</h1>
+    <ul class="projects">
+      <li>
+        <a class="project" href="https://livinthedream1.bandcamp.com/" aria-labelledby="ltd-name" aria-describedby="ltd-description">
+          <img src="livin-the-dream.webp" width="975" height="180" alt="">
+          <span class="label">
+            <span class="name" id="ltd-name">Livin’ The Dream®</span>
+            <span class="description" id="ltd-description">Originals</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="project" href="https://1ddqd.bandcamp.com/" aria-labelledby="iddqd-name" aria-describedby="iddqd-description">
+          <img src="iddqd.webp" width="1024" height="460" alt="">
+          <span class="label">
+            <span class="name" id="iddqd-name">IDDQD™</span>
+            <span class="description" id="iddqd-description">Video game OST covers, DAW reconstructions, and custom arrangements</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="project" href="https://whiplasher.bandcamp.com/" aria-labelledby="whiplasher-name" aria-describedby="whiplasher-description">
+          <img src="whiplasher.webp" width="975" height="180" alt="">
+          <span class="label">
+            <span class="name" id="whiplasher-name">WHIPLASHER™</span>
+            <span class="description" id="whiplasher-description">Thrash metal covers and DAW reconstructions</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>
