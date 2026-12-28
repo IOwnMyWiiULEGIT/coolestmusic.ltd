@@ -201,7 +201,7 @@ body[data-skin=ice] .foot{color:#37566c}
 
 .bank #fineHz{grid-column:2;width:105px;min-height:37px;cursor:text;background:var(--screen-bg);color:rgb(var(--beam));padding:4px 6px;border:1px solid var(--line);font:16px/1.3 Menlo,monospace;border-radius:3px}
 body:is([data-skin=ice],[data-skin=laboratory]) .bank .info{color:#294e61}
-</style>
+.axis-note{font-size:11px;color:var(--green);padding:3px 0;line-height:1.25}.lesson-tip{font-size:12px;color:var(--ink);line-height:1.3;min-height:2.6em;margin-top:3px}.noise-switch{display:block;font-size:13px;margin:8px 0;color:var(--green)}.noise-switch input{accent-color:var(--green)}@media(max-height:520px){.lesson-tip{font-size:10px;min-height:2.6em}}</style>
 </head><body>
 <main class="shell" id="instrument">
 <header class="top"><div><a href="../#tools">TECH BENCH / INSTRUMENTATION</a><h1>XY PHOSPHOR LAB</h1><p class="sub">Virtual signal experiment · inspired by the Tektronix 468</p></div><div class="top-actions"><select id="skin" class="skin-select" aria-label="Oscilloscope skin"><option value="green">Green / Field</option><option value="amber">Amber / Industrial</option><option value="vector">Red / Vector</option><option value="ice">Blue / Med Lab</option><option value="laboratory">Lab / Schematic</option></select><button id="expand">FULL SCREEN</button><button id="reset">RESET</button></div></header>
@@ -209,7 +209,7 @@ body:is([data-skin=ice],[data-skin=laboratory]) .bank .info{color:#294e61}
 <section class="scope" aria-label="Virtual oscilloscope">
 <div class="bezel"><div class="screen" id="screen"><canvas id="trace" tabindex="0" aria-label="XY chaos pad. Drag to change frequency ratio and phase. Arrow keys change ratio and phase."></canvas><div class="screen-hud"><span id="modeHud">X–Y / CH 1 × CH 2</span><span id="beamHud">BEAM LIVE</span></div></div></div>
 <div class="readout"><span class="status" id="status"><i class="led"></i><span id="statusText">TRACE RUNNING</span></span><b id="sweepRead" hidden></b><span>CH 1 : CH 2 <b id="ratioRead">3.00 : 2.00</b></span><span>PHASE <b id="phaseRead">60°</b></span></div>
-<p class="help" id="hint">One finger: ratio / phase. Two fingers: pinch to resize, twist to rotate. Controls scroll independently.</p>
+<div class="axis-note" id="axisNote"></div><div class="lesson-tip" id="lessonTip" role="status" aria-live="polite">Try changing volume or pitch to explore the signal.</div><p class="help" id="hint">One finger: ratio / phase. Two fingers: pinch to resize, twist to rotate. Controls scroll independently.</p>
 </section>
 <aside class="bank" aria-label="Oscilloscope controls">
 <section><div class="section-head"><h2>Display mode</h2><button id="soundToggle" aria-pressed="false">TONE OFF</button></div><div class="seg three"><button id="xy" aria-pressed="true">X–Y</button><button id="yt" aria-pressed="false">Y–T</button><button id="model" aria-pressed="false">3D / OBJ</button></div><div class="sweep-setup" id="sweepSetup" hidden>
@@ -230,7 +230,7 @@ body:is([data-skin=ice],[data-skin=laboratory]) .bank .info{color:#294e61}
  <p class="wave-read" id="readY"></p>
  <div id="ratioY"></div>
 </div><div id="signals"></div></section>
-<section><div class="section-head"><h2>Pitch &amp; volume</h2></div><div id="audioControls"></div><p class="info" id="audioInfo">Optional stereo test signal. Start at low volume; the tone follows the selected signal or vector model.</p></section><section><div class="section-head"><h2>Beam &amp; motion</h2></div><div id="motion"></div><div class="action-row"><button id="freeze" aria-pressed="false">FREEZE</button><button id="clear">CLEAR TRACE</button></div></section>
+<section><div class="section-head"><h2>Pitch &amp; volume</h2></div><div id="audioControls"></div><label class="noise-switch" id="noiseSwitch" hidden><input type="checkbox" id="noiseCompanion"> Keep pitched companion with noise</label><label class="noise-switch"><input type="checkbox" id="tipsEnabled" checked> Learning tips</label><p class="info" id="audioInfo">Optional stereo test signal. Start at low volume; the tone follows the selected signal or vector model.</p></section><section><div class="section-head"><h2>Beam &amp; motion</h2></div><div id="motion"></div><div class="action-row"><button id="freeze" aria-pressed="false">FREEZE</button><button id="clear">CLEAR TRACE</button></div></section>
 </aside>
 </div>
 <footer class="foot"><span>Virtual instrument · Local OBJ processing · Optional stereo test signal · No hardware connection required.</span><span>TECH BENCH / EXPERIMENTAL INSTRUMENT</span></footer>
@@ -280,11 +280,15 @@ for(const [id,label,min,max,step,initial,format,group] of specs){
   div.append(l,fine,inp);outs.fine=fine;
  }else div.append(l,o,inp);$(group).append(div);inputs[id]=inp;outs[id]={element:o,format};inp.addEventListener('input',()=>set(id,id==='tone'?Math.round(Number(inp.value)):Number(inp.value)));
 }
-function set(id,v,paint=true){const i=inputs[id];i.value=clamp(v,Number(i.min),Number(i.max));values[id]=Number(i.value);outs[id].element.textContent=outs[id].format(values[id]);
+function set(id,v,paint=true){if(paint&&mode==='yt'&&['tone','fx','fy'].includes(id)&&!Number($('timeDiv').value)&&heldTime===null)heldTime=msPerDiv;const i=inputs[id];i.value=clamp(v,Number(i.min),Number(i.max));values[id]=Number(i.value);outs[id].element.textContent=outs[id].format(values[id]);
  if(id==='tone'){outs.fine.value=Number(values.tone.toFixed(6));i.setAttribute('aria-valuetext',hzText(values.tone));}
- read();if(id==='volume'&&gain&&audio)gain.gain.setTargetAtTime(playing?values.volume/100:0,audio.currentTime,.025);if(paint&&id!=='volume'&&(frozen||mode==='yt'||id==='dutyX'||id==='dutyY'))paintSignal();}
+ read();if(id==='volume'&&gain&&audio)gain.gain.setTargetAtTime(playing?values.volume/100:0,audio.currentTime,.025);if(paint){lesson(id);if(id==='volume'||id==='size'||frozen||mode==='yt'||id==='dutyX'||id==='dutyY')paintSignal();}}
 const shape={X:'sine',Y:'sine'};
-let solo=false,msPerDiv=1;
+let solo=false,msPerDiv=1,heldTime=null;
+const noiseOnly=ch=>mode!=='model'&&!$('noiseCompanion').checked&&shape[ch]!=='noise'&&shape[ch==='X'?'Y':'X']==='noise'&&!useSolo();
+function lesson(id){if(!$('tipsEnabled').checked)return;const p=1000/channelHz('X');const tips={volume:'Volume changes signal amplitude: taller waves mean greater simulated voltage.',tone:mode==='yt'?'Higher pitch means shorter cycles. CH 1: '+hzText(channelHz('X'))+' · '+p.toFixed(3)+' ms/cycle. A4 = 440 cycles per second.':'Pitch changes how quickly the beam repeats. Try Y–T to see cycles get closer together.',size:'Size changes display magnification, not audio voltage.',fx:'CH 1 frequency changes with its ratio. A fixed timebase reveals the shorter or longer period.',fy:'CH 2 frequency changes with its ratio. Compare the two periods.',phase:'Phase shifts one wave relative to the other, changing the XY figure.',dutyX:'Pulse width changes the fraction of each cycle spent high, not its pitch.',dutyY:'Pulse width changes the fraction of each cycle spent high, not its pitch.'};if(tips[id])$('lessonTip').textContent=tips[id];}
+$('tipsEnabled').onchange=()=>{$('lessonTip').hidden=!$('tipsEnabled').checked;};
+$('noiseCompanion').onchange=()=>{read();paintSignal();};
 const useSolo=()=>mode==='yt'&&solo;
 const channelHz=ch=>values.tone*(ch==='X'?values.fx:values.fy);
 const hzText=f=>Number(f.toFixed(2))+' Hz';
@@ -298,11 +302,15 @@ function read(){
  const one=useSolo(),yt=mode==='yt',anyPitch=shape.X!=='noise'||(!one&&shape.Y!=='noise');
  // Ten horizontal grid divisions. Auto displays three complete cycles.
  const refHz=shape.X!=='noise'?channelHz('X'):!one&&shape.Y!=='noise'?channelHz('Y'):300;
- msPerDiv=Number($('timeDiv').value)||300/refHz;
+ msPerDiv=Number($('timeDiv').value)||heldTime||300/refHz;
+ $('noiseSwitch').hidden=mode==='model'||one||!(shape.X==='noise'||shape.Y==='noise');
+ const scale=Math.min(viewW,viewH)*.47*values.size/(yt?1:Math.SQRT2),unit=scale>0?viewH/8/(scale*(yt&&!one?.43:1)):0;
+ $('axisNote').textContent=yt?'X: time · '+Number(msPerDiv.toFixed(4))+' ms/div | Y: '+unit.toFixed(2)+' virtual V/div'+(heldTime&&!Number($('timeDiv').value)?' · auto held':''): 'X: left / CH 1 · '+(viewW/10/scale).toFixed(2)+' virtual V/div | Y: right / CH 2 · '+unit.toFixed(2)+' virtual V/div';
+ if(mode==='model')$('axisNote').textContent='X / Y: vector coordinates · display magnification';
  channelRead('X');channelRead('Y');
  $('unitY').hidden=one;
  inputs.phase.parentElement.hidden=shape.X==='noise';
- inputs.tone.parentElement.hidden=mode!=='model'&&!anyPitch;
+ inputs.tone.parentElement.hidden=mode!=='model'&&(!anyPitch||(!one&& ! $('noiseCompanion').checked&&(shape.X==='noise'||shape.Y==='noise')));
  inputs.harmonic.parentElement.hidden=!anyPitch;
  $('ratioRead').textContent=values.fx.toFixed(2)+' : '+values.fy.toFixed(2);
  $('phaseRead').textContent=Math.round(values.phase)+'°';
@@ -322,7 +330,7 @@ function selectWave(ch,wave){
 }
 for(const ch of ['X','Y'])$('wave'+ch).onchange=()=>{selectWave(ch,$('wave'+ch).value);read();paintSignal();};
 $('channels').onchange=()=>{solo=$('channels').value==='solo';read();soundLabel();paintSignal();};
-$('timeDiv').onchange=()=>{read();paintSignal();};
+$('timeDiv').onchange=()=>{heldTime=null;read();paintSignal();};
 function soundLabel(){
  $('soundToggle').setAttribute('aria-pressed',String(playing));
  $('soundToggle').textContent=playing?'TONE ON':'TONE OFF';
@@ -338,7 +346,7 @@ function acceptPulse(){
 function all(obj){for(const k in obj)set(k,obj[k],false);if(frozen&&viewW>1){clear();preview();}}
 all(values);
 function clear(){ctx.clearRect(0,0,viewW,viewH);}
-function resize(){const r=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);if(!r.width||!r.height)return;viewW=r.width;viewH=r.height;canvas.width=Math.round(viewW*dpr);canvas.height=Math.round(viewH*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);preview();}
+function resize(){const r=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);if(!r.width||!r.height)return;viewW=r.width;viewH=r.height;canvas.width=Math.round(viewW*dpr);canvas.height=Math.round(viewH*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);read();preview();}
 function buildMesh(vertices,edges,name){
  if(vertices.length<2||!edges.length)throw new Error('No usable wireframe edges found.');
  if(vertices.length>10000||edges.length>5000)throw new Error('Model is too detailed; use a simplified mesh (up to 10,000 vertices and 5,000 unique edges).');
@@ -406,6 +414,7 @@ function waveSample(type,cycles,width,dt=0){
  return y;
 }
 function sampleChannel(ch,cycles,audible){
+ if(noiseOnly(ch))return 0;
  const type=shape[ch],isX=ch==='X',ratio=isX?values.fx:values.fy;
  const u=cycles*ratio+(isX?values.phase/360:0);
  const step=audible?Math.min(.49,ratio*values.tone/audio.sampleRate):0;
@@ -421,7 +430,7 @@ function signalPoint(t,channel=0){
   return [2*sweep-1,sampleChannel(channel?'Y':'X',sweep*values.tone*msPerDiv/100,false),0];
  }
  if(useSolo()){
-  const a=sampleChannel('X',cycles,true);return [a,a,0];
+  const a=sampleChannel('X',cycles,audible);return [a,a,0];
  }
  const xy=mode==='model'?modelPoint(t):[sampleChannel('X',cycles,audible),sampleChannel('Y',cycles,audible),0];
  if(mode==='yt')return xy;
@@ -433,20 +442,20 @@ function sweepResolution(){
  return Math.ceil(Math.min(12000,Math.max(1100,viewW*1.5,maxHz*msPerDiv/100*80)));
 }
 function point(t,channel=0){
- const q=signalPoint(t,channel),scale=Math.min(viewW,viewH)*.47*values.size/(mode==='yt'?1:Math.SQRT2);
+ const q=signalPoint(t,channel),amplitude=values.volume/35,scale=Math.min(viewW,viewH)*.47*values.size/(mode==='yt'?1:Math.SQRT2);
  if(mode==='yt'){
   // Separate the channels vertically while keeping a shared horizontal time scale.
   const y=useSolo()?viewH*.5:(channel ? .74 : .29)*viewH;
-  return [(q[0]+1)*viewW*.5,y-q[1]*scale*(useSolo()?1:.43),0];
+  return [(q[0]+1)*viewW*.5,y-q[1]*scale*amplitude*(useSolo()?1:.43),0];
  }
- return [viewW/2+q[0]*scale,viewH/2-q[1]*scale,q[2]];
+ return [viewW/2+q[0]*scale*amplitude,viewH/2-q[1]*scale*amplitude,q[2]];
 }
 function stroke(points,color){if(points.length<2)return;ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++){if((mode==='yt'&&points[i][0]<points[i-1][0])||(mode==='model'&&points[i][2]!==points[i-1][2]))ctx.moveTo(points[i][0],points[i][1]);else ctx.lineTo(points[i][0],points[i][1]);}ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=1.15;ctx.strokeStyle=color;ctx.shadowColor=color;ctx.shadowBlur=5+values.intensity*7;ctx.stroke();ctx.shadowBlur=0;}
 function traceRange(from,to,n){const pts=[],other=[];for(let i=0;i<=n;i++){const t=from+(to-from)*i/n;pts.push(point(t));if(mode==='yt'&&!useSolo())other.push(point(t,1));}stroke(pts,'rgba('+beam+','+(values.intensity*.9)+')');if(other.length)stroke(other,'rgba('+beam2+','+(values.intensity*.75)+')');const q=pts[pts.length-1];ctx.fillStyle='rgba('+tip+','+values.intensity+')';ctx.shadowColor=glow;ctx.shadowBlur=9;ctx.beginPath();ctx.arc(q[0],q[1],1.6,0,tau);ctx.fill();ctx.shadowBlur=0;}
 function preview(){if(mode==='yt'){traceRange(0,tau*(1-1e-9),sweepResolution());return;}traceRange(phaseT,phaseT+tau,mode==='model'?Math.max(800,Math.min(20000,mesh.segments.length*5)):900);}
 function frame(now){const dt=last?Math.min(.065,(now-last)/1000):1/60;last=now;if(!frozen){ctx.save();ctx.globalCompositeOperation='destination-out';ctx.fillStyle='rgba(0,0,0,'+(1-Math.exp(-dt/values.persistence))+')';ctx.fillRect(0,0,viewW,viewH);ctx.restore();rotation-=values.spin*rad*dt;const start=phaseT;phaseT+=tau*values.speed*dt;const n=mode==='yt'?Math.max(12,Math.ceil(sweepResolution()*(phaseT-start)/tau)):mode==='model'?Math.max(18,Math.min(2000,Math.ceil((phaseT-start)/tau*mesh.segments.length*5))):Math.max(12,Math.ceil((phaseT-start)*Math.max(values.fx,values.fy)*20));traceRange(start,phaseT,n);}requestAnimationFrame(frame);}
 function setMode(next){
- mode=next;
+ mode=next;heldTime=null;
  for(const key of ['xy','yt','model'])$(key).setAttribute('aria-pressed',String(mode===key));
  $('modelPanel').hidden=mode!=='model';$('signalPanel').hidden=mode==='model';
  $('sweepSetup').hidden=mode!=='yt';$('presets').hidden=mode==='yt';
@@ -476,7 +485,7 @@ if(window.PointerEvent){
 for(const type of ['touchstart','touchmove','gesturestart','gesturechange','gestureend'])screen.addEventListener(type,e=>{if(e.cancelable)e.preventDefault();},{passive:false});
 canvas.addEventListener('keydown',e=>{if(mode==='yt'||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();if(mode==='model'){if(e.key==='ArrowLeft'||e.key==='ArrowRight')set('yaw',wrapAngle(values.yaw+(e.key==='ArrowRight'?5:-5)));else set('pitch',wrapAngle(values.pitch+(e.key==='ArrowUp'?5:-5)));}else if(e.key==='ArrowLeft'||e.key==='ArrowRight')set('fx',values.fx+(e.key==='ArrowRight'?.05:-.05));else set('phase',(values.phase+(e.key==='ArrowUp'?5:355))%360);});
 $('xy').onclick=()=>setMode('xy');$('yt').onclick=()=>setMode('yt');$('model').onclick=()=>loadMesh(mesh);$('freeze').onclick=toggleFreeze;$('clear').onclick=clear;
-$('reset').onclick=()=>{if(frozen)toggleFreeze();selectWave('X','sine');selectWave('Y','sine');solo=false;$('channels').value='dual';$('timeDiv').value='0';for(const s of specs)set(s[0],s[5],false);rotation=phaseT=0;setMode('xy');};
+$('reset').onclick=()=>{if(frozen)toggleFreeze();$('noiseCompanion').checked=false;heldTime=null;selectWave('X','sine');selectWave('Y','sine');solo=false;$('channels').value='dual';$('timeDiv').value='0';for(const s of specs)set(s[0],s[5],false);rotation=phaseT=0;setMode('xy');};
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const p=b.dataset.preset;let state;if(p==='ellipse')state={fx:1,fy:1,phase:90,harmonic:0,spin:0,angle:0,size:.85};else if(p==='lissajous')state={fx:3,fy:2,phase:60,harmonic:0,spin:8,size:.88};else if(p==='flower')state={fx:5,fy:4,phase:45,harmonic:.35,spin:-9,size:.9};else state={fx:1+Math.random()*6.9,fy:1+Math.random()*6.9,phase:Math.random()*360,harmonic:Math.random()*.55,angle:Math.random()*360-180,spin:(Math.random()<.5?-1:1)*(5+Math.random()*35),size:.6+Math.random()*.33};if(p!=='chaos'){selectWave('X','sine');selectWave('Y','sine');}all(state);rotation=phaseT=0;setMode('xy');});
 function applySkin(name){const allowed=['green','amber','vector','ice','laboratory'];if(!allowed.includes(name))name='green';document.body.dataset.skin=name;$('skin').value=name;const c=getComputedStyle(document.body);beam=c.getPropertyValue('--beam').trim();beam2=c.getPropertyValue('--beam2').trim();tip=c.getPropertyValue('--tip').trim();glow=c.getPropertyValue('--beam-glow').trim();clear();preview();try{localStorage.setItem('tb-xy-skin',name);}catch(_){}}
 let chosen='green';try{chosen=localStorage.getItem('tb-xy-skin')||'green';}catch(_){}$('skin').onchange=()=>applySkin($('skin').value);
@@ -486,7 +495,7 @@ async function toggleSound(){
  if(!audio){
  const A=window.AudioContext||window.webkitAudioContext;if(!A)throw new Error('Web Audio is unavailable.');
  audio=new A();gain=audio.createGain();gain.gain.value=0;processor=audio.createScriptProcessor(1024,0,2);
- processor.onaudioprocess=e=>{const left=e.outputBuffer.getChannelData(0),right=e.outputBuffer.getChannelData(1),step=tau*values.tone/audio.sampleRate;for(let i=0;i<left.length;i++){const q=signalPoint(audioPhase,2);left[i]=clamp(q[0]*values.size*.55,-.8,.8);right[i]=clamp(q[1]*values.size*.55,-.8,.8);audioPhase=(audioPhase+step)%(tau*10000);}};
+ processor.onaudioprocess=e=>{const left=e.outputBuffer.getChannelData(0),right=e.outputBuffer.getChannelData(1),step=tau*values.tone/audio.sampleRate;for(let i=0;i<left.length;i++){const q=signalPoint(audioPhase,2);left[i]=clamp(q[0]*.55,-.8,.8);right[i]=clamp(q[1]*.55,-.8,.8);audioPhase=(audioPhase+step)%(tau*10000);}};
  processor.connect(gain);gain.connect(audio.destination);
  }
  if(playing){playing=false;gain.gain.setTargetAtTime(0,audio.currentTime,.025);const a=audio;setTimeout(()=>{if(!playing&&audio===a&&a.state==='running')a.suspend().catch(()=>{});},180);}
