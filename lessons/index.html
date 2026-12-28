@@ -467,7 +467,7 @@ body[data-world="study"][data-study-skin="oak"] select,body[data-world="study"][
 body[data-world="study"][data-study-skin="oak"] #practice .grid{background:var(--wood-grain);border-color:#93704a;box-shadow:0 3px 20px #0a0805bb}
 body[data-world="study"][data-study-skin="oak"] #practice .grid>.card{background:linear-gradient(145deg,#262729 0,#050708 30%,#090b0c 78%,#292b2b);border:1px solid #6b6e6d;border-left:5px solid #aaa9a0;border-right:5px solid #8a8b86;border-top:1px solid #888b87;border-radius:2px;box-shadow:inset 0 1px #6e7779,0 5px 12px #040504bd;color:#b1e7bc}
 body[data-world="study"][data-study-skin="oak"] #practice .grid>.card::before,body[data-world="study"][data-study-skin="oak"] #practice .grid>.card::after{background:#626d63}
-body[data-world="study"][data-study-skin="oak"] #practice .grid .card-head h3,body[data-world="study"][data-study-skin="oak"] #practice .grid .card-head strong{font-family:'Apple Chancery','URW Chancery L',Georgia,serif;font-style:italic;font-weight:600;letter-spacing:.015em;color:#9cf0b3;text-shadow:0 0 7px #4bdb7860}
+body[data-world="study"][data-study-skin="oak"] #practice .grid .card-head h3,body[data-world="study"][data-study-skin="oak"] #practice .grid .card-head strong{color:#9cf0b3;text-shadow:0 0 7px #4bdb7860}
 body[data-world="study"][data-study-skin="oak"] #practice .grid .card-head p,body[data-world="study"][data-study-skin="oak"] #practice .grid .small,body[data-world="study"][data-study-skin="oak"] #practice .grid .status,body[data-world="study"][data-study-skin="oak"] #practice .grid .meter-labels,body[data-world="study"][data-study-skin="oak"] #practice .grid .unit{color:#b8ddc5}
 body[data-world="study"][data-study-skin="oak"] #practice .grid .read-large{color:#9bdfb2;text-shadow:0 0 6px #4bdc7560}
 body[data-world="study"][data-study-skin="oak"] #practice .grid .pitch-display{background:#071414;border:2px solid #4e6d70;box-shadow:inset 0 0 11px #000,0 1px #4d5350}
@@ -519,6 +519,33 @@ body[data-world="noise"][data-noise-skin="arcade"] .chicken-egg{border-color:#77
 body[data-world="noise"][data-noise-skin="hazard"] .chicken-egg{border-color:#ffcb49;background:#392b1d}
 @media(max-width:720px){.world-picker #studySkin,.world-picker #studyMood{max-width:none;flex:1}.world-picker{flex-wrap:wrap}.chicken-egg{grid-template-columns:54px 1fr;gap:8px}.chicken-toy{font-size:40px}}
 
+
+/* Oak Salon display lettering. Use a conventional face for reading and measurement. */
+@font-face{font-family:"UnifrakturMaguntia";src:url("./fonts/UnifrakturMaguntia-Book.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+body[data-world="study"][data-study-skin="oak"] :is(.hero h1,.nav .brand,.portal strong,.section-title h2,h3,#eggTitle),
+body[data-world="study"][data-study-skin="oak"] #practice .grid .card-head :is(h3,strong){
+ font-family:"UnifrakturMaguntia","Old English Text MT",Georgia,serif;font-weight:400;font-style:normal;
+ line-height:1.14;letter-spacing:0;text-transform:none;font-synthesis:none
+}
+body[data-world="study"][data-study-skin="oak"] .nav .brand{font-size:22px}
+body[data-world="study"][data-study-skin="oak"] #practice .grid .card-head :is(h3,strong){font-size:clamp(24px,2.4vw,31px)}
+body[data-world="study"][data-study-skin="oak"] #practice .grid .card-head strong{font-size:23px}
+#pulsePanel[hidden]{display:none!important}
+#pulsePanel{margin:12px 0 16px;padding-top:2px;border-top:1px solid currentColor}
+#pulsePanel .control{margin-bottom:4px}
+#pulsePanel .small{margin:6px 0 0;line-height:1.4}
+#practice #pulseLink{
+ --phosphor:#a7ff94;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;
+ min-height:56px;background-color:#0b1918;background-image:linear-gradient(#84ecd315 1px,transparent 1px),linear-gradient(90deg,#84ecd315 1px,transparent 1px);
+ background-size:12px 12px;box-shadow:inset 0 2px 8px #000c,0 1px 1px #fff5;border:2px solid #303d38;border-radius:5px;
+ color:var(--phosphor);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif
+}
+#practice #pulseLink svg{flex:1;min-width:72px;max-width:100%;height:36px;filter:drop-shadow(0 0 4px currentColor)}
+#practice #pulseLink:is(:hover,:focus-visible){border-color:currentColor;text-shadow:0 0 7px currentColor}
+#practice #pulseTiming{display:block;font-variant-numeric:tabular-nums}
+body[data-study-skin=oak][data-world=study] #practice #pulseLink{--phosphor:#7df5ed}
+body[data-world=noise] #practice #pulseLink{--phosphor:#e0ff55}
+
 </style></head>
 <body>
 <header class="nav"><div class="wrap nav-inner"><span class="brand" id="worldBrand">The Music Conservatory</span><div class="world-picker"><label for="worldSelect">Choose your look</label><select id="worldSelect" aria-label="Choose your look"><option value="study">Conservatory</option><option value="noise">Noise Club</option></select><label for="studySkin" id="studySkinLabel">Room</label><select id="studySkin" aria-label="Conservatory room"><option value="maple">Frasurbane</option><option value="sewing">The Sewing Study</option><option value="oak">The Oak Salon</option></select><label for="studyMood" id="studyMoodLabel" hidden>Mood</label><select id="studyMood" aria-label="Sewing Study mood" hidden><option value="auto">Seasonal</option><option value="spring">Spring / Fresh</option><option value="summer">Summer / Sunny</option><option value="autumn">Autumn / Cozy</option><option value="winter">Winter / Quiet</option></select><label for="noiseSkin" id="noiseSkinLabel" hidden>Club look</label><select id="noiseSkin" aria-label="Noise Club look" hidden><option value="zine">Acid Zine</option><option value="arcade">Arcade Static</option><option value="hazard">Hazard Garage</option></select><button type="button" id="worldFx" aria-label="Interface sound effects" aria-pressed="false" hidden>FX off</button></div><nav class="nav-links" aria-label="Lessons navigation"><a href="#practice">Practice tools</a><a href="#ear">Ear training</a><a href="#library">Materials</a><a href="#noiseLab" id="labNav">Rhythm workshop</a></nav></div></header>
@@ -532,7 +559,17 @@ body[data-world="noise"][data-noise-skin="hazard"] .chicken-egg{border-color:#ff
 <div class="fields"><div class="field"><label for="meter">Beats per measure</label><select id="meter"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>12</option></select></div><div class="field"><label for="subdivision">Subdivision</label><select id="subdivision"><option value="1">Quarter notes</option><option value="2">Eighth notes</option><option value="3">Triplets</option><option value="4">Sixteenth notes</option></select></div></div>
 <div class="control"><label for="metroVolume">Click volume</label><output id="metroVolValue">25%</output><input id="metroVolume" type="range" min="0" max="100" value="25"></div><div class="actions"><button id="metroStart" class="primary" aria-pressed="false">Start</button><button id="tap">Tap tempo</button></div><p class="status" id="metroStatus" role="status">Tap a tempo or move the slider.</p><div class="egg-nooks" aria-label="Hidden musical discoveries"><button type="button" class="egg-glint" data-egg="tempo" aria-label="Explore a hidden musical discovery"><span aria-hidden="true">✧</span></button><button type="button" class="egg-glint" data-egg="echo" aria-label="Explore a hidden musical discovery"><span aria-hidden="true">◇</span></button><button type="button" class="egg-glint" data-egg="subdivision" aria-label="Explore a hidden musical discovery"><span aria-hidden="true">❋</span></button></div></article>
 <article class="card"><div class="card-head"><div><h3>Reference pitch &amp; tuner</h3><p>Listen and match</p></div><div class="disc clay" aria-hidden="true">♭</div></div><div class="pitch-display"><output id="noteRead" class="read-large">A4</output><span id="freqRead" class="small">440.00 Hz</span></div>
-<div class="fields"><div class="field"><label for="pitchNote">Concert pitch</label><select id="pitchNote"></select></div><div class="field"><label for="octave">Octave</label><select id="octave"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div><div class="field"><label for="calibration">A4 tuning (Hz)</label><input id="calibration" type="number" min="430" max="450" step="1" value="440"></div><div class="field"><label for="wave">Tone</label><select id="wave"><option value="sine">Pure sine</option><option value="triangle">Soft triangle</option></select></div></div>
+<div class="fields"><div class="field"><label for="pitchNote">Concert pitch</label><select id="pitchNote"></select></div><div class="field"><label for="octave">Octave</label><select id="octave"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div><div class="field"><label for="calibration">A4 tuning (Hz)</label><input id="calibration" type="number" min="430" max="450" step="1" value="440"></div><div class="field"><label for="wave">Tone</label><select id="wave"><option value="sine">Pure sine</option><option value="triangle">Soft triangle</option><option value="sawtooth">Sawtooth</option><option value="square">Square</option><option value="pulse">Pulse</option></select></div></div>
+<div id="pulsePanel" hidden>
+ <div class="control"><label for="pulseWidth">Pulse width</label><output id="pulseValue" for="pulseWidth">25%</output>
+ <input id="pulseWidth" type="range" min="5" max="95" step="1" value="25" aria-describedby="pulseTiming pulseTip"></div>
+ <a id="pulseLink" href="/techbench/xy/" target="_blank" rel="noopener" aria-label="Follow the pulse to the Tech Bench oscilloscope (opens in a new tab)">
+  <svg viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true"><path id="pulseTrace" vector-effect="non-scaling-stroke" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+  <span>Follow the pulse ↗</span>
+ </a>
+ <span class="small" id="pulseTiming"></span>
+ <p class="small" id="pulseTip">Try 50% for a square wave. Slide either way and listen to the color change while the pitch holds steady.</p>
+</div>
 <div class="control"><label for="pitchVolume">Tone volume</label><output id="pitchVolValue">15%</output><input id="pitchVolume" type="range" min="0" max="100" value="15"></div><div class="actions"><button id="toneStart" class="primary" aria-pressed="false">Play sustained pitch</button></div>
 <div class="int-display"><div class="card-head" style="margin-bottom:4px"><div><strong>Microphone tuner</strong><p class="small">Measures the pitch you play.</p></div><button id="micStart" aria-pressed="false">Enable mic</button></div><div class="analog-window" aria-hidden="true"><div class="analog-face"><div class="analog-arc"></div><i class="analog-tick major" style="--tick:-50deg"></i><i class="analog-tick " style="--tick:-40deg"></i><i class="analog-tick " style="--tick:-30deg"></i><i class="analog-tick " style="--tick:-20deg"></i><i class="analog-tick " style="--tick:-10deg"></i><i class="analog-tick major" style="--tick:0deg"></i><i class="analog-tick " style="--tick:10deg"></i><i class="analog-tick " style="--tick:20deg"></i><i class="analog-tick " style="--tick:30deg"></i><i class="analog-tick " style="--tick:40deg"></i><i class="analog-tick major" style="--tick:50deg"></i><div class="analog-labels"><span>−50</span><span>0</span><span>+50</span></div><div class="analog-pivot"><span id="needle" class="analog-pointer"></span><i></i></div><span class="analog-caption">PITCH DEVIATION / CENTS</span></div></div><div class="meter-labels"><span>Flat</span><span>In tune</span><span>Sharp</span></div><p class="status" id="micStatus" role="status">Microphone off. Use headphones for reference tone or stop it before measuring.</p><p class="small">Microphone analysis stays on your device. No recording or upload.</p></div><div class="egg-nooks" aria-label="Hidden musical discoveries"><button type="button" class="egg-glint" data-egg="tuningfork" aria-label="Explore a hidden musical discovery"><span aria-hidden="true">✧</span></button><button type="button" class="egg-glint" data-egg="unison" aria-label="Explore a hidden musical discovery"><span aria-hidden="true">◇</span></button><button type="button" class="egg-glint" data-egg="tonecolor" aria-label="Explore a hidden musical discovery"><span aria-hidden="true">❋</span></button><button type="button" class="egg-glint" data-egg="octaves" aria-label="Explore a hidden musical discovery"><span aria-hidden="true">✦</span></button></div></article>
 </div><div class="ext"><div><h3>Explore the human voice</h3><p class="small">Pink Trombone by Neil Thapen is an interactive model of the vocal tract. Move the tongue and lips to discover how sound is formed.</p></div><a class="external" href="https://dood.al/pinktrombone/" target="_blank" rel="noopener noreferrer">Open Pink Trombone</a><button type="button" class="egg-glint" data-egg="voice" aria-label="Explore a hidden musical discovery"><span aria-hidden="true">✧</span></button></div></section>
@@ -590,12 +627,47 @@ function tuning(){return clamp(Number($('calibration').value)||440,430,450)}
 function hz(midi){return tuning()*Math.pow(2,(midi-69)/12)}
 function selectedMidi(){return (Number($('octave').value)+1)*12+Number($('pitchNote').value)}
 function noteName(m){const n=((m%12)+12)%12;return names[n]+' '+(Math.floor(m/12)-1)}
-let tone=null,toneGain=null;
-function updatePitch(){const m=selectedMidi(),f=hz(m);$('noteRead').textContent=noteName(m);$('freqRead').textContent=f.toFixed(2)+' Hz';if(tone){tone.frequency.setTargetAtTime(f,audio.currentTime,.025);tone.type=$('wave').value;}}
-for(const id of ['pitchNote','octave','calibration','wave'])$(id).addEventListener('change',updatePitch);updatePitch();
+let tone=null,toneGain=null,lastShape='';
+function setToneShape(){
+ const wave=$('wave').value,width=Number($('pulseWidth').value);
+ const key=wave==='pulse'?wave+width:wave;
+ if(!tone||lastShape===key)return;
+ if(wave==='pulse'&&width!==50){
+  // Fourier series of a high pulse starting at phase zero. Leave DC at zero.
+  const real=new Float32Array(513),imag=new Float32Array(513);
+  for(let n=1;n<real.length;n++){
+   const a=2*Math.PI*n*width/100,scale=2/(Math.PI*n);
+   real[n]=scale*Math.sin(a);imag[n]=scale*(1-Math.cos(a));
+  }
+  tone.setPeriodicWave(audio.createPeriodicWave(real,imag));
+ }else tone.type=wave==='pulse'?'square':wave;
+ lastShape=key;
+}
+function updatePulse(f){
+ const width=Number($('pulseWidth').value),ms=1000/f;
+ $('pulseValue').textContent=width+'%';
+ $('pulseWidth').setAttribute('aria-valuetext',width+' percent of each cycle');
+ $('pulseTiming').textContent='High '+(ms*width/100).toFixed(3)+' ms · Full cycle '+ms.toFixed(3)+' ms';
+ let trace='M0 30';
+ for(let i=0;i<3;i++)trace+=' V6 h'+width+' V30 h'+(100-width);
+ $('pulseTrace').setAttribute('d',trace);
+ $('pulseLink').href='/techbench/xy/?from=tuner&wave=pulse&hz='+f.toFixed(6)+'&duty='+width;
+}
+function updatePitch(){
+ const m=selectedMidi(),f=hz(m),pulse=$('wave').value==='pulse';
+ $('noteRead').textContent=noteName(m);$('freqRead').textContent=f.toFixed(2)+' Hz';
+ $('pulsePanel').hidden=!pulse;
+ if(pulse)updatePulse(f);
+ if(tone){tone.frequency.setTargetAtTime(f,audio.currentTime,.025);setToneShape();}
+}
+for(const id of ['pitchNote','octave','calibration','wave'])$(id).addEventListener('change',updatePitch);
+$('calibration').addEventListener('input',updatePitch);
+$('pulseWidth').addEventListener('input',updatePitch);
+$('pulseLink').addEventListener('click',()=>{stopTone();if(micStream)stopMic();if(metro)stopMetro();});
+updatePitch();
 $('pitchVolume').oninput=()=>{$('pitchVolValue').textContent=$('pitchVolume').value+'%';if(toneGain)toneGain.gain.setTargetAtTime(Number($('pitchVolume').value)/100*.22,audio.currentTime,.025)};
 function stopTone(){if(tone){try{toneGain.gain.setTargetAtTime(0,audio.currentTime,.025);tone.stop(audio.currentTime+.12)}catch(_){}tone=null;toneGain=null;}$('toneStart').textContent='Play sustained pitch';$('toneStart').setAttribute('aria-pressed','false');}
-$('toneStart').onclick=async()=>{if(tone){stopTone();return}try{const ac=await getAudio();if(tone)return;tone=ac.createOscillator();toneGain=ac.createGain();tone.type=$('wave').value;tone.frequency.value=hz(selectedMidi());toneGain.gain.value=0;tone.connect(toneGain);toneGain.connect(ac.destination);tone.start();toneGain.gain.setTargetAtTime(Number($('pitchVolume').value)/100*.22,ac.currentTime,.04);$('toneStart').textContent='Stop sustained pitch';$('toneStart').setAttribute('aria-pressed','true');}catch(e){$('micStatus').textContent=e.message}};
+$('toneStart').onclick=async()=>{if(tone){stopTone();return}try{const ac=await getAudio();if(tone)return;tone=ac.createOscillator();toneGain=ac.createGain();lastShape='';setToneShape();tone.frequency.value=hz(selectedMidi());toneGain.gain.value=0;tone.connect(toneGain);toneGain.connect(ac.destination);tone.start();toneGain.gain.setTargetAtTime(Number($('pitchVolume').value)/100*.22,ac.currentTime,.04);$('toneStart').textContent='Stop sustained pitch';$('toneStart').setAttribute('aria-pressed','true');}catch(e){stopTone();$('micStatus').textContent=e.message}};
 let micStream=null,micSource=null,analyser=null,micTimer=null,micBusy=false;
 function detectPitch(samples,rate){const factor=4,n=Math.floor(samples.length/factor),buf=new Float32Array(n);let mean=0;for(let i=0;i<n;i++){let v=0;for(let j=0;j<factor;j++)v+=samples[i*factor+j];buf[i]=v/factor;mean+=buf[i]}mean/=n;let energy=0;for(let i=0;i<n;i++){buf[i]-=mean;energy+=buf[i]*buf[i]}if(Math.sqrt(energy/n)<.006)return null;rate/=factor;const min=Math.max(2,Math.floor(rate/1300)),max=Math.min(Math.floor(rate/45),Math.floor(n/2)-1),d=new Float64Array(max+1);let sum=0;d[0]=1;for(let lag=1;lag<=max;lag++){let val=0;for(let i=0;i<n-max;i++){const delta=buf[i]-buf[i+lag];val+=delta*delta;}sum+=val;d[lag]=sum?val*lag/sum:1;}let best=-1;for(let i=min;i<max;i++){if(d[i]<.14){while(i+1<=max&&d[i+1]<d[i])i++;best=i;break}}if(best<0){for(let i=min;i<=max;i++)if(best<0||d[i]<d[best])best=i;if(best<0||d[best]>.24)return null}const a=d[best-1],b=d[best],c=d[best+1];let lag=best;if(best>1&&best<max&&Number.isFinite(c)){const denom=a-2*b+c;if(Math.abs(denom)>1e-9)lag+=clamp((a-c)/(2*denom),-.5,.5)}const f=rate/lag;return Number.isFinite(f)&&f>40&&f<1500?f:null;}
 function measure(){if(!analyser||!audio)return;const s=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(s);const f=detectPitch(s,audio.sampleRate);if(!f){$('needle').style.setProperty('--angle','0deg');$('needle').style.opacity='.35';$('micStatus').textContent='Listening… play one steady note.';return}const midi=69+12*Math.log2(f/tuning()),closest=Math.round(midi),cents=Math.round((midi-closest)*100),label=Math.abs(cents)<=5?'in tune':cents<0?'flat':'sharp';$('needle').style.setProperty('--angle',clamp(cents,-50,50)+'deg');$('needle').style.opacity='1';$('micStatus').textContent=noteName(closest)+' · '+f.toFixed(1)+' Hz · '+(cents>0?'+':'')+cents+' cents ('+label+')';}
