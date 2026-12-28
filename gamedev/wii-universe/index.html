@@ -36,11 +36,53 @@ footer .action{padding:7px 12px}
 .project-links a:focus-visible{outline:3px solid white;outline-offset:3px}
 .project-links img{display:block;width:34px;height:28px;object-fit:contain;border-radius:3px}
 .topic .project-links{margin:10px 0 0}
-.game-forecast summary{min-height:44px;padding:12px 0;cursor:pointer;font-weight:bold}
-.game-forecast summary:focus-visible{outline:3px solid white;outline-offset:3px}
-.game-forecast ul{margin:0;padding-left:1.4rem}
-.game-forecast li{padding:4px 0;line-height:1.4}
-.game-forecast span{display:block;color:#c5e9f6;font-size:.875rem}
+.miiverse{
+  margin:0 0 12px;
+  border:1px solid #4d7960;
+  border-radius:12px;
+  background:#192b25;
+}
+.miiverse summary{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px;
+  list-style:none;
+  cursor:pointer;
+}
+.miiverse summary::-webkit-details-marker{display:none}
+.miiverse summary:hover{background:#243c31;border-radius:12px}
+.miiverse summary::after{content:'+' / '';margin-left:auto;color:#baf0c5;font-size:1.25rem}
+.miiverse[open] summary::after{content:'−' / ''}
+.miiverse summary:focus-visible,.miiverse-archive:focus-visible,.game-list summary:focus-visible{
+  outline:3px solid white;
+  outline-offset:3px;
+}
+.miiverse-logo{display:block;width:clamp(52px,18vw,72px);height:auto;border-radius:5px;flex:none}
+.miiverse-name{display:block;overflow-wrap:anywhere}
+.miiverse-origin{display:block;color:#baf0c5;font-size:.875rem}
+.miiverse-content{margin:0 10px 10px;padding-top:10px;border-top:1px solid #4d7960}
+.miiverse-content h3{margin:12px 0 8px}
+.miiverse-archive{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:6px 10px;
+  border:1px solid #659c79;
+  border-radius:8px;
+  color:#c7f1cf;
+  background:#14251e;
+  font-weight:bold;
+}
+.miiverse .project-links{margin:0}
+.miiverse .project-links a{background:#14251e;border-color:#659c79}
+.game-list summary{min-height:44px;padding:11px 0;cursor:pointer;font-weight:bold}
+.game-list ul{margin:0 0 8px;padding-left:1.4rem}
+.game-list li{padding:4px 0;line-height:1.4}
+.game-list mark{background:#ecd18d;color:#181b16}
+.game-platform{display:block;color:#c5e9f6;font-size:.875rem}
+.game-history-title{margin:12px 0 2px;font-size:1rem}
+.game-history .game-list + .game-list{border-top:1px solid #78c6e955}
 .project-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:8px}
 .project-intro p:last-child{margin-bottom:0}
 .project-cover{display:block;flex:none;width:56px;height:84px;object-fit:cover;border-radius:5px}
@@ -136,23 +178,32 @@ footer .action{padding:7px 12px}
     "name": "Now Playing",
     "symbol": "▶",
     "glow": "#29a38f",
-    "copy": "Follow my Wii U updates on X or revisit past posts in my Miiverse archive.",
-    "links": [
-      {
-        "label": "IOwnMyWiiULEGIT on X",
-        "href": "https://x.com/IOwnMyWiiULEGIT",
-        "image": "../../x/legit-mii.webp"
+    "copy": "My game lists and Wii U updates.",
+    "miiverse": {
+      "handle": "IOwnMyWiiULEGIT",
+      "logo": "../../x/miiverse.webp",
+      "copy": "IOwnMyWiiULEGIT began as my Nintendo Network ID on Miiverse. The gaming and tech accounts below carry that handle forward.",
+      "archive": {
+        "label": "Visit my original Miiverse profile",
+        "href": "https://archiverse.pretendo.network/users/IOwnMyWiiULEGIT"
       },
-      {
-        "label": "Miiverse archive",
-        "href": "https://archiverse.pretendo.network/users/IOwnMyWiiULEGIT",
-        "image": "../../x/miiverse.webp"
-      }
-    ],
+      "links": [
+        {
+          "label": "X",
+          "href": "https://x.com/IOwnMyWiiULEGIT",
+          "image": "../../x/legit-mii.webp"
+        },
+        {"label": "Reddit", "href": "https://www.reddit.com/user/IOwnMyWiiULEGIT/"},
+        {"label": "TikTok", "href": "https://www.tiktok.com/@iownmywiiulegit"},
+        {"label": "YouTube", "href": "https://www.youtube.com/@IOwnMyWiiULEGIT"},
+        {"label": "Twitch", "href": "https://www.twitch.tv/iownmywiiulegit"},
+        {"label": "Facebook", "href": "https://www.facebook.com/IOwnMyWiiULEGIT/"}
+      ]
+    },
     "topics": [
       [
         "Up Next",
-        "My original 2026 forecast.",
+        "My 2026 forecast and completed-game lists from previous years.",
         null,
         {
           "forecast": {
@@ -174,7 +225,95 @@ footer .action{padding:7px 12px}
               ["World of Goo", "Wii"],
               ["Fight Knight", "PC"]
             ]
-          }
+          },
+          "completed": [
+            {
+              "title": "Games beaten in 2025",
+              "note": "(b) = backlog",
+              "games": [
+                ["(b) Kirby’s Dream Land", "Game Boy on New 3DS XL"],
+                ["(b) Soul Calibur Legends", "Wii"],
+                ["(b) Ninja Gaiden", "NES on Wii VC, on Wii U"],
+                ["(b) Sonic the Hedgehog", "Genesis on GameCube"],
+                ["(b) Spider Man", "GameCube"],
+                ["(b) Crystalis", "NES on Analogue NT Mini Noir"],
+                ["Undercover Cops (bad ending)", "Arcade on Kinhank SBC"],
+                ["1943 (endless loop)", "Arcade on PC"],
+                ["(b) Mad Max", "PC"],
+                ["The Takeover (both endings)", "PC"],
+                ["(b) Severed", "Wii U"],
+                ["(b) Donkey Kong Country", "SNES on Analogue Super NT"],
+                ["Gunbird", "Arcade on Antstream Arcade on Atari VCS"],
+                ["(b) Majora’s Mask 3D", "N64 on New 3DS XL"]
+              ]
+            },
+            {
+              "title": "Games beaten in 2024",
+              "games": [
+                ["Streets of Rage", "Genesis on 3DS", true],
+                ["Streets of Rage 2", "Genesis on 3DS", true],
+                ["Double Dragon 2 The Revenge (arcade)", "Antstream Arcade on Atari VCS"],
+                ["Shadow Force", "Antstream Arcade on Atari VCS"],
+                ["Combatribes", "Antstream Arcade on Atari VCS"],
+                ["Mutation Nation", "Antstream Arcade on Atari VCS"],
+                ["Burning Fight", "Antstream Arcade on Atari VCS"],
+                ["Sengoku", "Antstream Arcade on Atari VCS"],
+                ["Bad Dudes VS Dragon Ninja", "Antstream Arcade on Atari VCS"],
+                ["P.O.W.", "Antstream Arcade on Atari VCS"],
+                ["Skinny and Franko Fists of Violence", "Atari VCS"],
+                ["Jumpman 64 (beginner mode)", "Steam"],
+                ["Growl", "Antstream Arcade on Atari VCS"],
+                ["Fresh Women", "Steam", true],
+                ["Doom 2016", "Steam", true],
+                ["Dark Seal", "Antstream Arcade on Atari VCS"],
+                ["Gun Force II", "Antstream Arcade on Atari VCS"],
+                ["Ogre Battle 64 Person of Lordly Caliber", "N64 on Wii U", true],
+                ["Steel Force", "Antstream Arcade on Atari VCS"],
+                ["Darksiders 2", "Wii U", true],
+                ["Mug Smashers", "Antstream Arcade on Atari VCS"],
+                ["Galaxy Force II", "Arcade on New 3DS XL", true],
+                ["Chain Reaction (Magical Drop)", "Antstream Arcade on Atari VCS"]
+              ]
+            },
+            {
+              "title": "Games beaten in 2023",
+              "games": [
+                ["Star Fox Guard", "Wii U"],
+                ["Mad World", "Wii disc on Wii U"],
+                ["New Super Mario Bros. U (story mode 100%)", "Wii U"],
+                ["New Super Luigi U (story mode 100%)", "Wii U"],
+                ["Double Dragon II (Warrior difficulty)", "NES on Wii U"],
+                ["Metroid Prime 2: Echoes", "GameCube / Wii Trilogy on Wii U"],
+                ["Bayonetta 2 (story mode)", "Wii U"],
+                ["80’s Overdrive", "3DS"],
+                ["Powerpuff Girls (100%)", "N64"],
+                ["Freedom Finger (both endings)", "Steam"],
+                ["Drill Dozer", "GBA on Wii U"],
+                ["Mortal Kombat Deadly Alliance (story mode)", "GameCube"]
+              ]
+            },
+            {
+              "title": "Games beaten in 2022",
+              "games": [
+                ["Metroid 2 Return of Samus", "Game Boy"],
+                ["Octodad", "Wii U"],
+                ["Pikmin 3", "Wii U"],
+                ["Inside My Radio", "Wii U"],
+                ["Super Mario Land 2, 6 Golden Coins", "Game Boy on 3DS"],
+                ["GunForce", "SNES"],
+                ["Mario Clock", "DS"],
+                ["The Legend of Zelda Oracle of Ages", "Game Boy Color on 3DS"],
+                ["Another World", "Wii U"],
+                ["Castlevania Aria of Sorrow", "GBA on Wii U"],
+                ["Undertale", "PC (Steam)"],
+                ["New Super Mario Bros. U", "Wii U"],
+                ["Super Mario Sunshine", "GameCube"],
+                ["Super Mario Land 3, Wario Land", "Game Boy on 3DS"],
+                ["Wario Land", "Virtual Boy"],
+                ["Star Fox 64 (100% completion)", "N64"]
+              ]
+            }
+          ]
         }
       ],
       [
@@ -292,29 +431,94 @@ function appendProjectLinks(parent, links) {
   parent.appendChild(group);
 }
 
-function appendTopicDetails(parent, details) {
-  if (!details) return;
-  appendProjectLinks(parent, details.links);
-  if (!details.forecast) return;
-
-  var forecast = document.createElement('details');
-  forecast.className = 'game-forecast';
+function appendMiiverse(parent, profile) {
+  if (!profile) return;
+  var group = document.createElement('details');
+  group.className = 'miiverse';
   var summary = document.createElement('summary');
-  summary.textContent = details.forecast.title;
-  forecast.appendChild(summary);
+  var logo = document.createElement('img');
+  logo.className = 'miiverse-logo';
+  logo.src = profile.logo;
+  logo.width = 2048;
+  logo.height = 1365;
+  logo.alt = '';
+  summary.appendChild(logo);
+  var label = document.createElement('span');
+  var handle = document.createElement('strong');
+  handle.className = 'miiverse-name';
+  handle.textContent = profile.handle;
+  label.appendChild(handle);
+  var origin = document.createElement('span');
+  origin.className = 'miiverse-origin';
+  origin.textContent = 'Born on Miiverse';
+  label.appendChild(origin);
+  summary.appendChild(label);
+  group.appendChild(summary);
+
+  var content = document.createElement('div');
+  content.className = 'miiverse-content';
+  var paragraph = document.createElement('p');
+  paragraph.textContent = profile.copy;
+  content.appendChild(paragraph);
+  var archive = document.createElement('a');
+  archive.className = 'miiverse-archive';
+  archive.href = profile.archive.href;
+  archive.textContent = profile.archive.label;
+  content.appendChild(archive);
+  var heading = document.createElement('h3');
+  heading.textContent = 'Where I post now';
+  content.appendChild(heading);
+  appendProjectLinks(content, profile.links);
+  group.appendChild(content);
+  parent.appendChild(group);
+}
+
+function appendGameList(parent, record) {
+  var details = document.createElement('details');
+  details.className = 'game-list';
+  var summary = document.createElement('summary');
+  summary.textContent = record.title;
+  details.appendChild(summary);
+  if (record.note) {
+    var note = document.createElement('p');
+    note.textContent = record.note;
+    details.appendChild(note);
+  }
 
   var list = document.createElement('ul');
-  for (var i = 0; i < details.forecast.games.length; i++) {
-    var game = details.forecast.games[i];
+  for (var i = 0; i < record.games.length; i++) {
+    var game = record.games[i];
     var item = document.createElement('li');
+    // The optional third value preserves highlighting from the original list.
+    var title = document.createElement(game[2] ? 'mark' : 'span');
+    title.textContent = game[0];
+    item.appendChild(title);
     var platform = document.createElement('span');
-    item.textContent = game[0];
+    platform.className = 'game-platform';
     platform.textContent = game[1];
     item.appendChild(platform);
     list.appendChild(item);
   }
-  forecast.appendChild(list);
-  parent.appendChild(forecast);
+  details.appendChild(list);
+  parent.appendChild(details);
+}
+
+function appendTopicDetails(parent, details) {
+  if (!details) return;
+  appendProjectLinks(parent, details.links);
+  if (details.forecast) appendGameList(parent, details.forecast);
+  if (!details.completed) return;
+
+  var history = document.createElement('div');
+  history.className = 'game-history';
+  var heading = document.createElement('h4');
+  heading.className = 'game-history-title';
+  heading.textContent = 'Completed games';
+  history.appendChild(heading);
+  for (var i = 0; i < details.completed.length; i++) {
+    appendGameList(history, details.completed[i]);
+  }
+  parent.appendChild(history);
 }
 
 function appendGalleryShots(parent, shots) {
@@ -365,6 +569,7 @@ function appendGalleryShots(parent, shots) {
     }
     entry.appendChild(intro);
     appendProjectLinks(entry, project.links);
+    appendMiiverse(entry, project.miiverse);
     for (var j = 0; j < project.topics.length; j++) {
       var topic = project.topics[j];
       var section = document.createElement('section');
@@ -435,6 +640,7 @@ function openProject(index) {
   const topics = byId('topics');
   topics.textContent = '';
   appendProjectLinks(topics, project.links);
+  appendMiiverse(topics, project.miiverse);
   for (const [title, copy, shots, details] of project.topics) {
     const section = document.createElement('section');
     section.className = 'topic';
