@@ -220,16 +220,60 @@ body[data-skin=laboratory] .scope .bezel .screen{background-size:2% 2%,2% 2%,10%
  .screen-hud{font-size:10px;left:4px;right:4px;top:4px}.screen-hud span{padding:2px 3px}
 }
 </style>
+<style>
+#math,#gate{font:14px/1.45 system-ui;color:var(--ink);overflow-wrap:anywhere;margin:10px 0}
+#math summary,#gate summary{cursor:pointer;color:var(--green);font-weight:650;padding:7px 0}
+#math button,#gate button{font:600 13px system-ui;text-transform:none;padding:7px;margin:3px 2px}
+#formula,#gate{border:1px solid var(--line);border-radius:9px;padding:10px;background:#0002}
+#formula,#overlay{white-space:pre-wrap;font:13px/1.45 monospace}
+#overlay{position:absolute;bottom:3%;left:4%;right:4%;padding:4px;background:#050808dd;color:rgb(var(--beam));pointer-events:none;overflow-wrap:anywhere;font-size:clamp(10px,1vw,14px);text-align:center;border-radius:5px;z-index:3}
+#overlay:empty,#gate[hidden]{display:none}
+body:is([data-skin=ice],[data-skin=laboratory]) :is(#math,#gate,#math summary){color:#13354a}
+body[data-edition]{--instrument-display:Georgia,serif;--instrument-label:system-ui;--instrument-control:system-ui;--instrument-readout:monospace;--ink:#fff4de;--muted:#dfd5bd;--green:rgb(var(--beam));--cyan:rgb(var(--beam2));--line:var(--case-border);--grid-rgb:var(--beam);--screen-bg:#05070c;--screen-glow:var(--panel);--beam-glow:rgb(var(--beam));--scope-border:var(--case-border);--bezel:#0b090b;background:var(--case-c)}
+body[data-edition] .top{border-bottom:3px double var(--line);padding-bottom:5px}
+body[data-edition] .bank{background:var(--panel);border:1px solid var(--line);padding:12px}
+body[data-edition] .bank h2,body[data-edition] .top h1{letter-spacing:.04em}
+body[data-edition] :is(button,select){background:var(--case-b);color:var(--ink);border:1px solid var(--line);box-shadow:inset 0 1px #fff2}
+body[data-edition] button[aria-pressed=true]{background:var(--green);color:#16151a}
+body[data-edition] .top h1:before{content:var(--sigil);color:var(--green);margin-right:.4em}
+body[data-skin=orbit]{--case-a:#ffefe0;--case-b:#483226;--case-c:#211812;--panel:#272329;--case-border:#d58855;--beam:255,188,81;--beam2:111,238,222;--instrument-display:'Trebuchet MS',sans-serif;--sigil:'◉'}
+body[data-skin=orbit] .shell{background:linear-gradient(115deg,#f6ecd6,#c8b699);border-radius:32px}
+body[data-skin=orbit] .top{background:linear-gradient(#ee782c 0 33%,#c43c21 33% 66%,#713323 66%) bottom/100% 9px no-repeat;border:0;padding:0 8px 14px}
+body[data-skin=orbit] .top :is(a,h1,.sub){color:#42281c;font-weight:900}
+body[data-skin=orbit] .top h1:before{color:#cb441b}
+body[data-skin=orbit] :is(.scope,.bank,.bezel){border-radius:24px;box-shadow:inset 0 0 0 3px #171214,0 2px 1px #fff8}
+body[data-skin=orbit] :is(button,select){border-radius:30px}
+body[data-skin=neon]{--case-a:#532870;--case-b:#282145;--case-c:#110e24;--panel:#19142d;--case-border:#a16cc1;--beam:255,125,197;--beam2:77,249,250;--sigil:'◢';--instrument-display:monospace}
+body[data-skin=neon] .top h1{text-shadow:2px 2px #cc287b,-2px -2px #007e98;font-style:italic}
+body[data-skin=hall]{--case-a:#74351d;--case-b:#412125;--case-c:#190e13;--panel:#25151b;--case-border:#c37640;--beam:255,165,85;--beam2:197,162,255;--sigil:'☾'}
+body[data-skin=wizard]{--case-a:#224575;--case-b:#16294b;--case-c:#070d23;--panel:#111c39;--case-border:#b39558;--beam:255,221,135;--beam2:123,212,255;--sigil:'✧'}
+body[data-skin=wizard] .shell{background:radial-gradient(circle,#ffdc9255 1px,transparent 1.5px) 0 0/37px 41px,radial-gradient(ellipse at top,#284b79,#0b1227)}
+body[data-skin=warlock]{--case-a:#543264;--case-b:#322139;--case-c:#130e18;--panel:#211527;--case-border:#9970b0;--beam:222,156,255;--beam2:125,254,211;--sigil:'⟐'}
+body[data-skin=warlock] .shell{background:repeating-conic-gradient(from 45deg at 25% 50%,#ffffff08 0deg 15deg,transparent 15deg 30deg),linear-gradient(140deg,#432558,#100d15)}
+body[data-skin=witch]{--case-a:#694329;--case-b:#473126;--case-c:#22180f;--panel:#172a24;--case-border:#b99666;--beam:163,245,182;--beam2:255,197,112;--sigil:'❧'}
+body[data-skin=witch] .shell{background:repeating-linear-gradient(2deg,#351f1544 0 2px,transparent 3px 8px),linear-gradient(120deg,#865a3b,#3b2319)}
+body:is([data-skin=witch],[data-skin=wizard],[data-skin=warlock]) #formula{background:#eedeb9;color:#35251a;border:4px double #907744}
+</style>
 </head><body>
 <main class="shell" id="instrument">
-<header class="top"><div><a href="../#tools">TECH BENCH / INSTRUMENTATION</a><h1>XY PHOSPHOR LAB</h1><p class="sub">Virtual signal experiment · inspired by the Tektronix 468</p></div><div class="top-actions"><select id="skin" class="skin-select" aria-label="Oscilloscope skin"><option value="green">Green / Field</option><option value="amber">Amber / Industrial</option><option value="vector">Red / Vector</option><option value="ice">Blue / Med Lab</option><option value="laboratory">Lab / Schematic</option></select><button id="expand">FULL SCREEN</button><button id="reset">RESET</button></div></header>
+<header class="top"><div><a href="../#tools">TECH BENCH / INSTRUMENTATION</a><h1>XY PHOSPHOR LAB</h1><p class="sub">Virtual signal experiment · inspired by the Tektronix 468</p></div><div class="top-actions"><select id="skin" class="skin-select" aria-label="Oscilloscope skin"><option value="phosphor">XY Phosphor Lab</option><option value="green">Military / Operator</option><option value="amber">Amber / Industrial</option><option value="vector">Red / Vector</option><option value="ice">Blue / Med Lab</option><option value="laboratory">Lab / Schematic</option></select><button id="expand">FULL SCREEN</button><button id="reset">RESET</button></div></header>
 <div class="work">
 <section class="scope" aria-label="Virtual oscilloscope">
-<div class="bezel"><div class="screen" id="screen"><canvas id="trace" tabindex="0" aria-label="XY chaos pad. Drag to change frequency ratio and phase. Arrow keys change ratio and phase."></canvas><div class="screen-hud"><span id="modeHud">X–Y / CH 1 × CH 2</span><span id="beamHud">BEAM LIVE</span></div></div></div>
+<div class="bezel"><div class="screen" id="screen"><canvas id="trace" tabindex="0" aria-label="XY chaos pad. Drag to change frequency ratio and phase. Arrow keys change ratio and phase."></canvas><div id="overlay" aria-hidden="true"></div><div class="screen-hud"><span id="modeHud">X–Y / CH 1 × CH 2</span><span id="beamHud">BEAM LIVE</span></div></div></div>
 <div class="readout"><span class="status" id="status"><i class="led"></i><span id="statusText">TRACE RUNNING</span></span><b id="sweepRead" hidden></b><span>CH 1 : CH 2 <b id="ratioRead">3.00 : 2.00</b></span><span>PHASE <b id="phaseRead">60°</b></span></div>
 <div class="axis-note" id="axisNote"></div><div class="lesson-tip" id="lessonTip" role="status" aria-live="polite">Try changing volume or pitch to explore the signal.</div><p class="help" id="hint">One finger: ratio / phase. Two fingers: pinch to resize, twist to rotate. Controls scroll independently.</p>
 </section>
 <aside class="bank" aria-label="Oscilloscope controls">
+<details id="gate" hidden open><summary>All Hallows · The sealed stair</summary>
+<p>The bell strikes at 220 Hz. Which frequency will ring one octave higher?</p>
+<button>330 Hz</button><button>440 Hz</button><button>110 Hz</button>
+<p id="answer" role="status">Hint ∙ Double the frequency to ascend.</p></details>
+<details id="math"><summary id="mathTitle">Show equations</summary>
+<div id="formula"></div>
+<details id="why"><summary>What does this mean?</summary>
+<div id="plain"></div>
+<button data-term="level">Amplitude A</button><button data-term="time">Time t</button><button data-term="wave">Wave shape</button><button data-term="phase">Phase</button><button data-term="extra">Harmonics</button>
+<p id="meaning"></p></details></details>
 <section><div class="section-head"><h2>Display mode</h2><button id="soundToggle" aria-pressed="false">TONE OFF</button></div><div class="seg three"><button id="xy" aria-pressed="true">X–Y</button><button id="yt" aria-pressed="false">Y–T</button><button id="model" aria-pressed="false">3D / OBJ</button></div><div class="sweep-setup" id="sweepSetup" hidden>
  <select id="channels" aria-label="Time sweep channels"><option value="dual">Dual trace</option><option value="solo">CH 1 only</option></select>
  <select id="timeDiv" aria-label="Time per horizontal division"><option value="0">Time · Auto</option><option value="0.02">0.02 ms/div</option><option value="0.05">0.05 ms/div</option><option value="0.1">0.1 ms/div</option><option value="0.2">0.2 ms/div</option><option value="0.5">0.5 ms/div</option><option value="1">1 ms/div</option><option value="2">2 ms/div</option><option value="5">5 ms/div</option><option value="10">10 ms/div</option><option value="20">20 ms/div</option></select>
@@ -334,6 +378,7 @@ function channelRead(ch){
   hzText(channelHz(ch))+' · '+period.toFixed(3)+' ms/cycle'+(pulse?' · '+(period*values['duty'+ch]/100).toFixed(3)+' ms high':'');
 }
 function read(){
+ equations();
  const one=useSolo(),yt=mode==='yt',anyPitch=shape.X!=='noise'||(!one&&shape.Y!=='noise');
  // Ten horizontal grid divisions. Auto displays three complete cycles.
  const refHz=shape.X!=='noise'?channelHz('X'):!one&&shape.Y!=='noise'?channelHz('Y'):300;
@@ -540,8 +585,94 @@ canvas.addEventListener('keydown',e=>{if(mode==='yt'||!['ArrowLeft','ArrowRight'
 $('xy').onclick=()=>setMode('xy');$('yt').onclick=()=>setMode('yt');$('model').onclick=()=>loadMesh(mesh);$('freeze').onclick=toggleFreeze;$('clear').onclick=clear;
 $('reset').onclick=()=>{if(frozen)toggleFreeze();$('noiseCompanion').checked=false;heldTime=null;selectWave('X','sine');selectWave('Y','sine');solo=false;$('channels').value='dual';$('timeDiv').value='0';xyReplay=sweepReplay=1.1;$('cycleAudition').checked=false;for(const s of specs)if(s[0]!=='speed')set(s[0],s[5],false);rotation=phaseT=0;setMode('xy');};
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const p=b.dataset.preset;let state;if(p==='ellipse')state={fx:1,fy:1,phase:90,harmonic:0,spin:0,angle:0,size:.85};else if(p==='lissajous')state={fx:3,fy:2,phase:60,harmonic:0,spin:8,size:.88};else if(p==='flower')state={fx:5,fy:4,phase:45,harmonic:.35,spin:-9,size:.9};else state={fx:1+Math.random()*6.9,fy:1+Math.random()*6.9,phase:Math.random()*360,harmonic:Math.random()*.55,angle:Math.random()*360-180,spin:(Math.random()<.5?-1:1)*(5+Math.random()*35),size:.6+Math.random()*.33};if(p!=='chaos'){selectWave('X','sine');selectWave('Y','sine');}all(state);rotation=phaseT=0;setMode('xy');});
-function applySkin(name){const allowed=['green','amber','vector','ice','laboratory'];if(!allowed.includes(name))name='green';document.body.dataset.skin=name;$('skin').value=name;const c=getComputedStyle(document.body);beam=c.getPropertyValue('--beam').trim();beam2=c.getPropertyValue('--beam2').trim();tip=c.getPropertyValue('--tip').trim();glow=c.getPropertyValue('--beam-glow').trim();clear();preview();try{localStorage.setItem('tb-xy-skin',name);}catch(_){}}
-let chosen='green';try{chosen=localStorage.getItem('tb-xy-skin')||'green';}catch(_){}$('skin').onchange=()=>applySkin($('skin').value);
+const editions={
+ orbit:'Orbit 1976',neon:'Midnight Arcade',hall:'Halloween / Castle',
+ wizard:'Wizard / Star Atlas',warlock:'Warlock / Observatory',witch:'Witch / Apothecary'
+};
+const towers={
+ wizard:'Star atlas · Follow the two frequencies across the heavens. Try the Lissajous preset.',
+ warlock:'Crystal observatory · Beware the third harmonic. Raise distortion slowly and watch the orbit fold.',
+ witch:'Apothecary · A measure of pulse, a measure of silence. Select Pulse and vary its width.'
+};
+let unlocked=false,term='level';
+try{unlocked=localStorage.getItem('tb-octave')==='yes';}catch(_){}
+function reveal(){
+ for(const [id,name] of Object.entries(editions)){
+  if((unlocked||!Object.hasOwn(towers,id))&&!Array.from($('skin').options).some(o=>o.value===id))
+   $('skin').add(new Option(name,id));
+ }
+}
+reveal();
+$('gate').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(b.textContent!=='440 Hz'){
+  $('answer').textContent=b.textContent==='110 Hz'?'You went down an octave. Try 220 × 2.':'That is a perfect fifth above the bell. Try 220 × 2.';
+  return;
+ }
+ unlocked=true;reveal();
+ let note='440 Hz doubles 220 Hz. Three rooms are now in the skin menu.';
+ try{localStorage.setItem('tb-octave','yes');}catch(_){note+=' Open for this visit only.';}
+ $('answer').textContent=note;
+ $('gate').querySelectorAll('button').forEach(el=>el.hidden=true);
+});
+const defaultTitle=document.querySelector('.top h1').textContent;
+function dress(name){
+ if(Object.hasOwn(editions,name))document.body.dataset.edition=name;
+ else delete document.body.dataset.edition;
+ document.querySelector('.top h1').textContent=editions[name]||defaultTitle;
+ $('gate').hidden=name!=='hall'&&!towers[name];
+ if(towers[name]||name==='hall'&&unlocked){
+  $('gate').querySelector('summary').textContent=towers[name]?'Grimoire · Field notes':'The stair is open';
+  $('gate').querySelector('p').textContent=towers[name]||'220 × 2 = 440 Hz. Choose Wizard, Warlock or Witch in the skin menu.';
+  $('gate').querySelectorAll('button').forEach(el=>el.hidden=true);
+  $('answer').textContent='';
+ }
+ $('mathTitle').textContent=towers[name]?'Show equations · Open the grimoire':'Show equations';
+}
+$('math').ontoggle=$('why').ontoggle=equations;
+document.querySelectorAll('[data-term]').forEach(b=>b.onclick=()=>{term=b.dataset.term;equations();});
+function equations(){
+ if(!$('math').open){$('overlay').textContent='';return;}
+ const model=mode==='model',v=values,h=v.harmonic;
+ $('why').hidden=model;
+ if(model){
+  $('formula').textContent='The beam follows projected mesh edges. Switch to X–Y or Y–T for oscillator equations.';
+  $('overlay').textContent='';return;
+ }
+ const lines=['A = '+v.volume+'/35   ·   t in seconds'],hud=[],notes=[];
+ for(const ch of useSolo()?['X']:['X','Y']){
+  const x=ch==='X',w=shape[ch],f=Number(channelHz(ch).toFixed(9)),offset=x?v.phase:0;
+  const label=mode==='xy'?ch:x?'CH1':'CH2';
+  if(noiseOnly(ch)||w==='noise'){
+   const mute=noiseOnly(ch);
+   lines.push(label+(mute?' = 0':' = A × random[−1, 1)'));
+   hud.push(lines.at(-1));notes.push(label+(mute?' is muted by the noise setting.':' draws a fresh random value per sample. It has no fixed period.'));continue;
+  }
+  const u=f+'t'+(offset?' + '+offset+'/360':'');
+  const d=w==='square'?.5:v['duty'+ch]/100;
+  const base={sine:'sin(2πu)',triangle:'1 − 4|frac(u + ¼) − ½|',sawtooth:'2 frac(u + ½) − 1',pulse:'1 if frac(u) < '+d+', else −1',square:'1 if frac(u) < 0.5, else −1'}[w];
+  const out=h?'A(B + '+h+' sin(6πu + '+(x?'0.7':'1.4')+')) / '+Number((1+h).toFixed(2)):'A × B';
+  lines.push(label+' · '+w+'\nu = '+u+'\nB = '+base+'\n'+label+' = '+out);
+  hud.push(label+' = '+(w==='sine'&&!h?'A sin(2π('+u+'))':'A·'+w+(w==='pulse'?'['+v['duty'+ch]+'%]':'')+'('+u+')'+(h?'*':'')));
+  notes.push(label+' repeats '+f+' times per second ('+(1000/f).toFixed(3)+' ms per cycle). '+v.tone+' Hz × '+(x?v.fx:v.fy)+' gives that rate.');
+ }
+ $('overlay').textContent='A = '+v.volume+'/35'+(h?' · * h = '+h:'')+'\n'+hud.join('\n');
+ $('formula').textContent=lines.join('\n\n')+'\n\nVirtual signals before rotation and zoom. Audio uses separate gain and may smooth edges or omit high harmonics.';
+ if(!$('why').open)return;
+ $('plain').textContent=notes.join(' ')+(v.volume?'':' Zero volume flattens the trace.')+' Try doubling a sine frequency in Y–T with time/div fixed. Twice as many cycles fit, one octave higher.';
+ $('meaning').textContent={
+ level:'A scales the trace to '+(100*v.volume/35).toFixed(1)+'% of its maximum height. Size magnifies the view. Neither retunes the note.',
+ time:'t is signal time. Multiply seconds by cycles per second to count cycles. Replay slows your view independently.',
+ wave:'B is the shape, u counts cycles. frac keeps just the part after the whole cycles. Sine uses 2π radians per turn. Vertical bars mean distance from zero. A pulse stays high for the selected fraction of each turn.',
+ phase:'CH1 starts '+v.phase+'° into its cycle. Divide by 360 to get turns. Compare two equal sine frequencies at 0° and 90° in X–Y.',
+ extra:'For pitched waves the slider adds a sine at three times the frequency. Its weight is '+h+'. Dividing by 1 plus that weight keeps the mix bounded. The last angle is in radians.'
+ }[term];
+ document.querySelectorAll('[data-term]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.term===term)));
+}
+function applySkin(name){
+ if(!Array.from($('skin').options).some(o=>o.value===name))name='phosphor';
+ dress(name);
+ document.body.dataset.skin=name;$('skin').value=name;const c=getComputedStyle(document.body);beam=c.getPropertyValue('--beam').trim();beam2=c.getPropertyValue('--beam2').trim();tip=c.getPropertyValue('--tip').trim();glow=c.getPropertyValue('--beam-glow').trim();clear();preview();try{localStorage.setItem('tb-xy-choice',name);}catch(_){}}
+let chosen='phosphor';try{chosen=localStorage.getItem('tb-xy-choice')||'phosphor';}catch(_){}$('skin').onchange=()=>applySkin($('skin').value);
 // Sample exactly one original-frequency cycle per replayed channel cycle.
 function auditionSample(ch,clock){
  const x=ch==='X',ratio=x?values.fx:values.fy;
