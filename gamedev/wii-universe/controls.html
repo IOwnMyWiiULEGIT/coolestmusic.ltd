@@ -25,7 +25,7 @@ footer{border-top:1px solid #32546b;margin-top:30px;padding-top:16px;color:#9dbd
 </head>
 <body><main>
 <nav><div class="eyebrow">Wii Universe / Project Plaza</div><a href="./">← Back to Project Plaza</a></nav>
-<header><h1>Wii Chii U — Controls</h1><p class="lead">Quick reference for playtesting the current Unity development build and proposed Wii U GamePad mappings.</p><span class="tag">Workshop 003 · Arrange Mode 1.0</span> <span class="tag">Updated December 24, 2026</span></header>
+<header><h1>Wii Chii U — Controls</h1><p class="lead">Quick reference for playtesting the current Unity development build and proposed Wii U GamePad mappings.</p><span class="tag">Workshop 003 · Arrange Mode 1.0</span> <span class="tag">Updated January 1, 2027</span></header>
 <section class="grid">
 <div class="panel"><h2>Unity Editor · Keyboard &amp; Mouse</h2>
 <table><thead><tr><th>Input</th><th>Action</th></tr></thead><tbody>
@@ -44,7 +44,7 @@ footer{border-top:1px solid #32546b;margin-top:30px;padding-top:16px;color:#9dbd
 <tr><td><kbd>Esc</kbd></td><td>Title screen placeholder after win / loss</td></tr>
 </tbody></table></div>
 <div class="panel"><h2>Wii U · Wii U GamePad</h2>
-<p class="note">Mappings from the reviewed input bridge and game loop. Hardware behavior has not all been verified.</p>
+<p class="note">Mappings from the reviewed input bridge and game loop. New Arrange Mode display switching and button combinations still require a development-hardware test.</p>
 <table><thead><tr><th>Input</th><th>Action</th></tr></thead><tbody>
 <tr><td>Left stick</td><td>Move</td></tr><tr><td>Right stick</td><td>Look around</td></tr>
 <tr><td><kbd>ZL</kbd></td><td>Left-side firing / charge input</td></tr>
@@ -52,12 +52,14 @@ footer{border-top:1px solid #32546b;margin-top:30px;padding-top:16px;color:#9dbd
 <tr><td><kbd>Y</kbd></td><td>Next projectile type</td></tr><tr><td><kbd>X</kbd></td><td>Previous projectile type</td></tr>
 <tr><td><kbd>A</kbd></td><td>Charge / special input exposed by bridge; actual use depends on caller</td></tr>
 <tr><td><kbd>B</kbd></td><td>Game ↔ Test (normal play); return to Test after win / loss</td></tr>
+<tr><td><kbd>+</kbd> + <kbd>B</kbd></td><td>Toggle Arrange Mode; returning from Arrange goes to Test — implemented in code, hardware verification pending</td></tr>
+<tr><td><kbd>−</kbd> + <kbd>B</kbd></td><td>Return directly to Test Mode — implemented in code, hardware verification pending</td></tr>
 <tr><td><kbd>L</kbd> · Arrange</td><td>Hold to grab / release to place — mapped in bridge; Wii U test pending</td></tr>
 <tr><td><kbd>R</kbd> after win / loss</td><td>Restart</td></tr>
 <tr><td><kbd>−</kbd> after win / loss</td><td>Return to Test</td></tr>
 <tr><td><kbd>+</kbd> after win / loss</td><td>Title screen placeholder</td></tr>
 </tbody></table>
-<p class="warning">GamePad entry into Arrange Mode and Reset Arrangement are <strong>not assigned yet</strong>. The L-button pickup mapping is pending hardware verification.</p>
+<p class="warning">GamePad Arrange Mode entry is assigned to <strong>Plus + B</strong> in code, but requires hardware verification with the new GamePad display router. GamePad Reset Arrangement remains unassigned; the L-button pickup mapping also awaits hardware verification.</p>
 </div>
 </section>
 <section class="panel"><h2>Mode transitions · Current prototype</h2>
@@ -67,6 +69,8 @@ footer{border-top:1px solid #32546b;margin-top:30px;padding-top:16px;color:#9dbd
 <tr><td>Arrange</td><td><kbd>Backspace</kbd></td><td>Game Mode</td></tr>
 <tr><td>Test</td><td><kbd>Backspace</kbd></td><td>Game Mode</td></tr>
 <tr><td>Game</td><td><kbd>Backspace</kbd></td><td>Test Mode</td></tr>
+<tr><td>Test or Game</td><td><kbd>+</kbd> + <kbd>B</kbd> on GamePad</td><td>Arrange Mode (hardware verification pending)</td></tr>
+<tr><td>Arrange</td><td><kbd>+</kbd> + <kbd>B</kbd> on GamePad</td><td>Test Mode (hardware verification pending)</td></tr>
 </tbody></table>
 <h3>Fast Arrange Mode test</h3><p><kbd>F6</kbd> → face a speaker → hold left mouse → move with WASD and mouse-look → release to place → <kbd>F7</kbd> to reset → <kbd>Backspace</kbd> to play.</p></section>
 <footer>Development reference, not a final retail control guide. Controls may change as Wii Chii U evolves. An in-game GamePad control screen is a planned feature, not yet implemented.</footer>
